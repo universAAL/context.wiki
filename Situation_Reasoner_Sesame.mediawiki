@@ -1,0 +1,78 @@
+==Black-box Description==
+A general-purpose reasoner that uses the database of CHE (and the possibility of ontological reasoning of its storage engine) and builds up new contextual information using the power of the RDF query language SPARQL. It stores “situation queries” persistently and indexes them based on context events that must trigger its evaluation – as they are not meant as a one-time query that are answered and then forgotten, but they must generate related situational events whenever appropriate, depending on changes in the context.
+In this conjunction, the CM expert group believes that there is need for a graphically interactive tool to facilitate the definition and editing of rules based on the knowledge about available providers and / or loaded ontologies. This development task is however assumed to be done in Task 3.5.
+
+==Responsible partner(s)==
+Lead: Fraunhofer IGD (1.5PM)
+
+Support: ITACA (1PM)
+
+Optional Support: FZI, UPM
+
+==Development agenda==
+* 02/21/2011-02/27/2011: Install and configure the artifact with the available platform for uaal. 
+* 02/21/2011-02/27/2011: Define a set of rules for defining situations to test the SR. For this a set of sample context providers will have to be developed.
+* 02/28/2011-03/06/2011: Perform tests and measure performance. 
+* 03/07/2011-04/03/2011: Identify missing requirements and implement the most urgent/mandatory ones.
+* 04/04/2011-04/10/2011: Perform tests and measure performance.
+* 04/11/2011-04/24/2011: Complete the documentation for alpha release and check overall integration with the final components.
+* 09/03/2011-09/28/2011: Adapt to the storage system selected / implemented in the Context Storage provide services on the service bus
+
+==Current Status==
+There exists a reasoner ready to run together with the CHE based on Sesame. The reasoner provides it services at the context-bus. To make the handling of the reasoner more easy a client for simplified use of the calls and a client with a basic graphical user interface is provided.
+
+==Artefact description==
+In the current version the reasoner consists of four artifacts. First there is the ontology used for the reasoner. This is provided at the Ontology-SVN with the name "ont.situation.reasoner". Second is the reasoner itself. It manage the rules and provide the services to change them. You can find the according artifact with the name "ctxt.situation.reasoner" in the SVN of the context-group like the following two. The next artifact is a client that provide common methods to easy add elements to the reasoner using the service-bus. It have the name "ctxt.situation.reasoner.client". The last provided artifact is "ctxt.situation.reasoner.client.example". Here you have a (very) basic graphical editor to get/add/remove elements from/to the reasoner. Following we will spend some more words to each artifact.
+
+=== The Reasoner Ontology ===
+The ontology of the Reasoner already determines its basic concepts. First there is an object "Persistent". This is the base for the other three used elements to indicate if it should be saved permanently or not. This offer the possibility to create dynamically behavior that is valid only at the current run-time or also in the following one. A "Situation" is currently given by one or up to three URI's. This URI's are used to create patterns for a subscription at the context-bus. The first URI is for the restriction of the subject of events and it need to be given. It can either be a URI of a type or also of an instance. The other two URIs are optional. They are for the predicate that need to be a valid property of the given subject and for the object that if it is given need to be a valid property value for the given predicate of the subject. The object can also be a URI of a type or an instance.
+A Situation is used to trigger a "Query". The Query need to be a valid SPARQL construct-query and is performed at the CHE. A construct-query consists of a condition-part and construct-part that build up an OWL-Object. If the condition is matched in the database this Object will be the result. To make the creation of the queries easier it is also possible to create a Query-Object by giving a Context-Event and the condition part of the SPARQL-Query.
+Finally a "Rule" combines a Situation with a Query (Situations and Queries can be reused in different Rules). This means that every time the Situation of the Rule is matched by an event at the context-bus the resulting Query is performed at the CHE and if the condition of it matches the resulting Context-Event is send out at the bus.
+Also you find a class "ElementModel" within the Ontolgoy-Bundle. This is a class reused in the Reasoner as well as in the Client to save/load elements of the ontology at the file system.
+
+=== The Reasoner ===
+The basic task of the Reasoner itself is to manage Situations, Queries and Rules like given before. This mean to provide services at the Service-Bus to add/remove/get Situations/Queries/Rules. If a rule is successfully added the resulting pattern from the Situations is added to the Context-Bus. Therefore a class "CSubsMulti" is used that is based on ContextSubscriber. For every Rule/Pattern an instance of this class is generated and in its "handleContextEvent" method the given query is handled if the pattern matches. All managed elements that are persistent will be saved in folders of the config-home from the bundle. To get access to the CHE also a class is available that offers methods to perform SPARQL-Calls at there. Since this functionality is strongly needed by the Reasoner the CHE based on Sesame need to included into your OSGi run-configuration.
+
+=== The Reasoner Client ===
+To call universAAL services is not always easy or at least not as good known as classical syntactic interfaces. To help everyone who prefer more the classical approach this client provide the basic methods to use the services provided by the Reasoner. This means you can easily add, remove and get Situations, Queries and Rules by using the methods given in the class "ReasoningCaller". To give support for creating elements for the Reasoner the "ContextEventRecorder" provides methods to get used URI's and events during the last run-times. Redundancies here are avoided. Also in the Client you can get an object of the type "CHECaller" to perform SPARQL-Queries at the CHE.
+
+=== The Reasoner GUI-Client ===
+Finally there is also a basic graphical user-interface provided that take use of the Reasoner-Client. A first impression of the main-view you can get from the following figure:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/context/SituationReasonerMainView.png|frame|border|center|Main View of the Reasoners GUI]]
+
+Basically here are the three control-areas to manage Situations, Queries and Rules. Using the three buttons at the top you can get the current elements saved in the Reasoner, add new one or remove existing one. If there are entries in the list you can get more detailed information using the tool-tips. While the the remove and get functionality is more or less the same for the three element types, to add new one is quite different. If you want to add a Situation you get a resulting window like in the following:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/context/SituationReasonerAddSituation.png|frame|border|center|View to add a Situation to the Reasoner]]
+
+At the top there is a URI for the new Situation generated. This is just a suggestion and can be changed as you need (as long as it remains a valid URI for sure). Below there are the three fields to add a URI as the Subject, Predicate and Object like described above for the ontology. The suggested URI's are the one like recorded from the Context-Bus from previous events, but you can also add arbitrary one. The check-box at the bottom can be used to indicate if the Situation is permanently saved or not. Please keep in mind that a persistent Rule can be only created out of a persistent Situation.
+If you want to add a new Query you get a dialogue like the one below:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/context/SituationReasonerAddQuery.png|frame|border|center|View to add a Query to the Reasoner]]
+
+At the top you find again a possibility to define a URI for the new element. But the crucial part is the text-field at the right. The query-string given here will be used to be performed at the CHE. Above this field you find a drop-box. This can be used to add URI's to the query (just to support the process of building the query). Also you can check if the query is valid by performing it at the CHE. Please keep here in mind that currently only is checked if the CONTRUCT query returns a valid ContextEvent. So an error during the query can either mean that there is an syntactic error in the query, the condition part of the query is not matched in the CHE or the created ContextEvent is not valid (e.g. the subject to not have a registered type). To support the creation of a valid query a little bit at the left there are some more elements provided. The drop-box contains recorded events from the context-bus. You can select one to be used in the query and give only the condition part of the SPARQL-CONSTRUCT query in the text-field below. By then use the button in the middle of the window and the resulting query will be added to the text-field at the right. Again you can decide with the check-box at the bottom if the query should be saved permanently.
+As last additional view there is the window to add a new rule. An example for this is the figure below:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/context/SituationReasonerAddRule.png|frame|border|center|View to add a Rule to the Reasoner]]
+
+Here all you have to do is to give a URI for the rule and select an existing Situation as well as a Query. Below the drop-boxes you can see some information about the elements selected above. If you want to save the rule permanently you need to make sure that the selected Situation and Query are saved permanent also.
+
+=== Run the Reasoner ===
+The Reasoner is included into the SVN of the Context-Group at ''uaal_context\trunk\ctxt.situation.reasoner''. This project also contains a valid run-configuration for Eclipse to run the Reasoner, the Client and the Lighting-Example. Generally you need to have a run-configuration including all needed bundles for the up-to-date universAAL run-time and the CHE. Then additionally you need to add the following bundles:
+* mvn:org.universAAL.ontology/ont.situation.reasoner/
+* mvn:org.universAAL.context/ctxt.situation.reasoner/
+* mvn:org.universaal.context/ctxt.situation.reasoner.client/
+* mvn:org.universaal.context/ctxt.situation.reasoner.client.example/
+Please make sure that you give the bundles in the list above start-levels with increasing numbers like given by the order in the list. For sure the last two bundles are not strongly needed, but could be helpful anyway. In particular the last bundle only contains the GUI based on the client. If you want to create your own graphical client the first three bundles contains all you need.
+
+=== Work to be done ===
+* Extend the Reasoner/Client to make the change of objects possible
+* Add some more checks for the plausibility of added elements as well of remove commands
+* Extend the save-concept of rules (e.g. valid in a given time-interval or some kind of time-pattern)
+* Extend the concept of a Situation (e.g. many Situations that need to be matched in a given amount of time)
+* Simplify the creation of SPARQL queries to be running at the CHE (abstract in a way that a user do not need to know about SPARQL --> maybe a part of D3.5-D!?)
+
+==Testcases==
+* Basic tests: Define, configure and recognize a situation. Determine under which circumstances the situation is not properly rtecognized.
+* Performance tests: By sending a predefined set of bursts of related events, determine the capability of the SR of detecting multiple situations and its speed in recognizing them or if some saturation is produced.  
+* Size tests: Determine how the amount of stored information in the CHe database and te amount of stored situation rules affect the performance of the artifact.

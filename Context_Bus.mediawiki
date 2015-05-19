@@ -1,0 +1,31 @@
+==Black-box Description==
+The Context Bus is built on the middleware providing publish-subscribe mechanism for peers of the AAL Space where they can forward Context Events, built with ontological descriptions. Artefacts deliver these events by extending the abstract class ContextPublisher and using its event publishing capabilities; they can register for listening to events based on patterns by extending the abstract class ContextSubscriber and using the provided subscription mechanism. 
+
+==Responsible partner(s)==
+Lead: ITACA (2PM)
+
+Support: Fraunhofer IGD (0.5PM)
+
+==Development agenda==
+* 01/24/2011-01/30/2011: Install and configure the artifact with the available platform for uaal. 
+* 02/14/2011-02/27/2011: Perform tests and measure performance. 
+* 02/28/2011-03/27/2011: Identify missing requirements and implement the most urgent/mandatory ones.
+* 04/04/2011-04/10/2011: Perform tests and measure performance.
+* 04/11/2011-04/24/2011: Complete the documentation for alpha release and check overall integration with the final components.
+* M21: Enhance matchmaking to incorporate permissions.
+* M24: Provide support for activating and deactivating context publishers depending on available subscriptions and Situation Reasoner rules (considering “always-on” cases) -> enhance the ContextProvider ontology to force context publishers to also provide info about the patterns that apply to their context events.
+
+
+==Current Status==
+The bus is in charge of the semantic matchmaking between published events and the registered patterns from the listeners. There can be as many instances of the same bus in an AAL space as there are AAL-aware nodes running the universAAL middleware. When a context provider publishes an event to one these bus instances, the event will be broadcast to all instances of the middleware, then each instance of the context bus performs the matchmaking locally and delivers the appropriate event to the matching local subscribers.
+
+==Artefact description==
+It contains three packages. The main one contains the basic components that are used by artifacts interacting with the Context Bus: Events, Patterns, Publishers and Subscribers.
+
+An implementatin package contains the actual engine behind the matchmaking of the bus (ContextBusImpl and ContextStrategy) and the Activator
+
+A final package contains commonly used ontological language concepts used by most context-interacting artifacts: ContextProvider, ContextProviderType, DimensionMeasure and MultiDimensionMeasure.
+
+==Testcases==
+* Basic tests: All tests of context management related components will use, inevitably, this component to work, so every test of any other context-related component works as a basic test for the Contex Bus. All these tests can be considered thorough enough to check the bus operativeness. Identify and perform other tests if any feature remains without testing.
+* Performance tests & stress conditions: By sending a predefined set of bursts of context events, determine the capability of the bus to deliver properly all the events. Measure its speed and determine saturation values, if applicable.

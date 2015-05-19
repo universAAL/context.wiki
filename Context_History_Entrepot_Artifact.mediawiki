@@ -1,0 +1,233 @@
+<font size="6">Context History Entrepot Reference</font>
+
+==Required bundles==
+To get the CHE working currently you only need to include the ctxt.che bundle in your running configuration, in addition to all its dependencies, which are the basic middleware (CHE uses Context and Service bus and '''data serialization'''), its ontology, and Sesame storage engine. That would be:
+* ...Middleware bundles (with mw.data.serialization)...
+* org.openrdf.sesame/sesame-runtime-osgi/2.6.0 (newer versions may need additional own dependencies)
+* org.universAAL.ontology/ont.che/x.y.z
+* org.universAAL.context/ctxt.che/x.y.z
+
+The version of uAAL bundles is not shown, as this changes with every release. Another way to uinclude the CHE is to use its composite URL.
+
+==Configuration==
+CHE is configured through a properties file called '''CHe.properties''' placed in folder '''ctxt.che''' in the configuration folder. The default values shown below are used if no configuration file is put. The properties that can be configured are:
+
+{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Property
+! align="left" bgcolor="#DDDDDD" | Unit
+! align="left" bgcolor="#DDDDDD" | Default
+! align="left" bgcolor="#DDDDDD" | Value
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.KEEP
+|Months
+|2
+|Period of time from which context information is kept when auto-removing old events. A value of 2 means that only events older than 2 months will be removed when auto-removing
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.DATE
+|Unix Timestamp-Milliseconds
+|0
+|Date at which auto-removal takes place. If the date has has passed when the CHE starts, it is scheduled at that day at the configured hour. When auto-removal happens, this property is automatically set to DATE+KEEP.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.HOUR
+|PM Hour
+|22
+|Hour at which auto-removal takes place, when the DATE arrives. If DATE and HOUR have passed when CHE starts, it is scheduled for the next day.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.DEBUG
+|Boolean
+|False
+|For temporary debug purposes only. When true, it makes the CHE remove all its stored data when it is stopped. Set to false or remove option so that data is persisted across executions (this property will be removed in the final release).
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.FILE
+|File name with extension
+|Mobile-Events.txt
+|File where the mobile event where stored, in order to be synchronized. It must be placed in the CHE configuration folder to be read.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.FLAG
+|Text expression
+|<nowiki><!--CEv--></nowiki>
+|Text expression used to delimit context events stored in the FILE. This hould not be changed.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.LAST
+|Unix Timestamp-Milliseconds
+|None
+|Date of the last synchronized event from the mobile, to avoid repetition. This is automatically set, do not set it manually.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.IMPL
+|Class name, with package
+|org. universAAL. context. che. database. impl. SesameBackend
+|Implementation of the Backend interface that wraps the storage engine for the CHE. Depending on its value it might need extra properties!''''' See below.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOGALIVE
+|Boolean
+|False
+|Determines if Keep-alive events (SystemInfo - alive - true) are logged by the CHe or not.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.OVERWRITEOWL
+|Boolean
+|False
+|Determines if the OWL file for each registered ontology in OntologyManagement should be recreated every time. It is useful to set it to true if ontologies are expected to change over time (although currently the data stored in the CHE would not change).
+|}
+
+The STORE.IMPL parameter is the most important one as it can be used to select the implementation of the CHE and the store it uses (which we can call "the engine"). By default the CHe includes 2 implementations that can be selected, without having to add any new bundle. Each implementation may add new configuration parameters (shown below each one), and may require to install independent tools or engines. The default engines included with the CHe are:
+
+* '''org.universAAL.context.che.database.impl.SesameBackend''': This is the default. It uses Sesame Native Store based on the filesystem to store all arriving events and their data as statement triples. It provides good performance but does not perform any kind of reasoning other than Forward-Chaining.
+
+{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Property
+! align="left" bgcolor="#DDDDDD" | Unit
+! align="left" bgcolor="#DDDDDD" | Default
+! align="left" bgcolor="#DDDDDD" | Value
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOCATION
+|Path 
+|None 
+|Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.PRELOAD
+|Boolean 
+|None (understood as false) 
+|Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
+|-
+|}
+
+* '''org.universAAL.context.che.database.impl.SesameBackendWithConfidence''': Does the same than the default, but every time an event arrives it checks its Confidence value and if it is lower than a threshold, it will only store the events statements but not the reified ones (If an event says ''User IsInPlace Room'' with confidence < threshold, then the statement ''User IsInPlace Room'' is not stored).
+{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Property
+! align="left" bgcolor="#DDDDDD" | Unit
+! align="left" bgcolor="#DDDDDD" | Default
+! align="left" bgcolor="#DDDDDD" | Value
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOCATION
+|Path   
+|None   
+|Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.PRELOAD
+|Boolean 
+|None (understood as false) 
+|Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.CONFIDENCE
+|Percentage   
+|None (understood as 0 = Disabled)   
+|Threshold for confidence value, 0 to 100, representing percentage. If the property is not present, which happens by deafult, it does not check confidence.
+|-
+|}
+
+==Extensions==
+You can add more implementations for CHe store that add new functionalities or different engines. To do so, you just need to add bundle-fragments known as CHE modules. Currently there are 2 more modules developed, only one to be released: '''ctxt.che.module.cardinality''', available in http://forge.universaal.org/svn/uaal_context/trunk/ctxt.che.module.cardinality/. It requires at least Java 1.5.
+
+Its main goal is to add cardinality reasoning, as this feature is a rare find in most RDF stores out there. It only requires one extra library bundle to work: '''sesame.uaal.store''' in http://forge.universaal.org/svn/uaal_context/trunk/sesame.uaal.store/, which by the way also enables encryption. So you need:
+* org.bouncycastle/jce.jdk13/144 (this is necessary also for sesame.uaal.store)
+* ...Middleware bundles...
+* org.openrdf.sesame/sesame-runtime-osgi/2.6.0
+* org.universAAL.ontology/ont.che/x.y.z
+* org.universAAL.context/sesame.uaal.store/x.y.z
+* org.universAAL.context/ctxt.che.module.cardinality/x.y.z
+* org.universAAL.context/ctxt.che/x.y.z
+
+Just add those 2 extra bundles to your configuration and you can use it by choosing the right implementation in STORE.IMPL. Take into account that sesame.uaal.store is not a bundle but a jar, so you need to precede "wrap". The included implementations are:
+
+* '''org.universAAL.context.che.database.impl.SesameBackendCrd''': Adds cardinality check to the default engine of CHE. If a property  of a statement to be stored has maxCardinality=1 it will remove all previous values and store only the new one. Of course this does not check all possible values of cardinality, only if maxCardinality=1, which is the most useful and compliant with OWL Lite.
+* '''org.universAAL.context.che.database.impl.SesameBackendCrdCnf''': Adds confidence check to the above, just like SesameBackendWithConfidence in the default CHE.
+* '''org.universAAL.context.che.database.impl.SesameBackendCrdClc''': In addition to maxCardinality=1 check, it checks if the stored value is a multi-value closed collection. If so, it removes previous values and store only the new multi-value one.
+* '''org.universAAL.context.che.database.impl.SesameBackendCrdClcCnf''': Adds the confidence check to the above.
+* '''org.universAAL.context.che.database.impl.SesameBackendCrdClc2''': An alternative that adds a check looking fro previous stored statements. If these were Closed Collections, it removes them, no matter the new value or cardinality.
+* '''org.universAAL.context.che.database.impl.SesameBackendCrdClc2Cnf''': The same as the above but with confidence check.
+
+The configuration values they use are the same than the default engines: STORE.LOCATION, STORE.PRELOAD and also STORE.CONFIDENCE if you choose a confidence implementation. The sesame.uaal.store also has an additional parameter (sesame.uaal.store.keyfolder) to specify which configuration folder the encryption key is in, if not the default "mw.bus.model.osgi". The cardinality module also includes an additional configuration parameter:
+
+{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Property
+! align="left" bgcolor="#DDDDDD" | Unit
+! align="left" bgcolor="#DDDDDD" | Default
+! align="left" bgcolor="#DDDDDD" | Value
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.ENCRYPT
+|Boolean   
+|None (understood as false)
+|Determines whether the values stored in the engine would be encrypted. This option must be consistent: a store created with encryption enabled can only work properly if encryption is enable in subsequent executions. Performance is affected.
+|-
+|}
+
+There is a second module, '''ctxt.che.module.virtuoso''' in preparation but it has not been uploaded to SVN because of licenses problems (it´s GPL). It uses the Virtuoso storage engine over Sesame, which is reported to be faster. However it would require some modifications not allowed. We´ll have to wait to the release of Sesame 3.0.0 to see if it´s possible to use it without modifications. More modules can easily be made in the future for more engines.
+
+==Provided services==
+CHE provides a handful of services in the Service Bus so that applications can interact with the Context Store (If you want to store an event in the store, you don´t need to deal with services, they are all stored when forwarded through he Context Bus). The main services of CHE are for retrieving context events that match a given description, but there are a couple of them that allow for more flexibility and can be really helpful if you know SPARQL. Refer to the Javadoc of CHE for more information.
+
+* '''GET EVENTS FROM/TO/BETWEEN TIMESTAMPS''': These are 3 different services. All of them take a ContextEvent as input, which works as an incomplete description of the Event you want, but be warned! This ContextEvent that you must use to build the input is not the classic one. You must use the ContextEvent in CHE package '''org.universAAL.context.che.ontology'''. This one you can use it to leave properties null, as wildcards, so if you define an input ContextEvent with all properties null but with Subject "S", you will retrieve all events with subject "S". The timestamp inputs you can add to this service work as time delimiters. For instance if you define inputs for both TIMESTAMP FROM and TIMESTAMP TO, you will get matching events that were stored between those two instants.
+
+* '''GET EVENTS BY SPARQL''': With this you can retrieve events that match a custom direct SPARQL Query, if you think the above method is too complex... You just need to make sure that the query is a SELECT query that will return ContextEvents in a variable "?c", that is, the query starts with "SELECT ?c WHERE...".
+
+* '''SPARQL QUERY''': This is the most powerful service. You can perform any kind of SPARQL query passed as a String input, and recover a serialized String result, that of course you will have to process on your own. Unless the result output tells you otherwise, you can perform any kind of SPARQL query. However the serialized result will be formatted in different ways:
+** SELECT: Results are serialized in RDF XML results format.
+** ASK: Result is the string "true" or "false".
+** CONSTRUCT: Results are serialized in Turtle, so you can use MessageContentSerializer to turn it back into uAAL code.
+** DESCRIBE: Like above, in Turtle.
+** UPDATE: You can even perform SPARQL UPDATE operations (expect security measures to be applied in the future). The result is the String "true" if the update could be performed.
+
+If you are interested in implementing your own additional short-term context history module, you will have to use the Context History service ontology. It is available in the CHE artifact, in the package ''org.universAAL.context.che.ontology''. It has concepts that allow you to define context history services restricted to a delimited time period.
+
+Remember that for more details on how to build you requests or services you can refer to the Javadoc of CHe.
+
+===Code samples===
+* Service request for '''GET EVENTS FROM TIMESTAMP'''
+ ServiceRequest getEvents = new ServiceRequest(
+    new ContextHistoryService(null), null);
+  MergedRestriction r = MergedRestriction.getFixedValueRestriction(
+    ContextHistoryService.PROP_MANAGES, matchEvent);
+    getEvents.getRequestedService().addInstanceLevelRestriction(r,
+    new String[] { ContextHistoryService.PROP_MANAGES });
+ MergedRestriction tstr1 = MergedRestriction.getFixedValueRestriction(
+     ContextHistoryService.PROP_TIMESTAMP_FROM,
+     new Long(tstFrom));
+ getEvents.getRequestedService().addInstanceLevelRestriction(tstr1,
+     new String[] { ContextHistoryService.PROP_TIMESTAMP_FROM });
+ getEvents.addSimpleOutputBinding(new ProcessOutput(
+    OUTPUT_LIST_OF_EVENTS), new PropertyPath(null, false,
+    new String[] { ContextHistoryService.PROP_MANAGES })
+    .getThePath());
+
+* Service request for '''GET EVENTS BY SPARQL'''
+ ServiceRequest getQuery = new ServiceRequest(new ContextHistoryService(
+    null), null);
+ MergedRestriction r = MergedRestriction.getFixedValueRestriction(
+    ContextHistoryService.PROP_PROCESSES, query);
+ getQuery.getRequestedService().addInstanceLevelRestriction(r,
+    new String[] { ContextHistoryService.PROP_PROCESSES });
+ getQuery.addSimpleOutputBinding(
+    new ProcessOutput(OUTPUT_LIST_OF_EVENTS), new PropertyPath(
+        null, false,
+        new String[] { ContextHistoryService.PROP_MANAGES })
+        .getThePath());
+
+* Service request for '''SPARQL QUERY'''
+ ServiceRequest getQuery = new ServiceRequest(new ContextHistoryService(
+    null), null);
+ MergedRestriction r = MergedRestriction.getFixedValueRestriction(
+    ContextHistoryService.PROP_PROCESSES, query);
+ getQuery.getRequestedService().addInstanceLevelRestriction(r,
+    new String[] { ContextHistoryService.PROP_PROCESSES });
+ getQuery.addSimpleOutputBinding(
+    new ProcessOutput(OUTPUT_RESULT_STRING), new PropertyPath(null,
+        true,
+        new String[] { ContextHistoryService.PROP_RETURNS })
+        .getThePath());
+
+==Context events==
+The context history entrepot does not provide any context information through the context bus. It just consumes it. All of it.
+===Code samples===
+* The subscription pattern of the CHE
+ new ContextEventPattern[] { new ContextEventPattern() }
+==User interaction==
+The context history entrepot does not provide any user interface.
+
+==Links of interest==
+* The context bus tester features an easy-to-use client for CHE services: http://forge.universaal.org/svn/support/trunk/samples/integration.tests/test.ctxt.bus/
+* GForge forums discussing the CHE: 
+** http://forge.universaal.org/gf/project/uaal_context/forum/?action=ForumBrowse&forum_id=154
+** http://forge.universaal.org/gf/project/uaal_context/forum/?action=ForumBrowse&forum_id=96
+* The SPARQL Language specification: http://www.w3.org/TR/rdf-sparql-query/
+* The default context store uses OpenRDF Sesame: http://www.openrdf.org/
+* Additional store modules use Openlink Virtuoso: http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/

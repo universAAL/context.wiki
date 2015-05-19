@@ -1,0 +1,692 @@
+<span style="font-size: small">
+[[Context_Modeling_Building_Block|<< prev]] 
+</span> <span style="font-size: medium"> | 
+[[Home|1]] 
+[[Design_Decisions|2]] 
+[[Context_Modeling_Building_Block|3]] 
+['''4''']  
+[[AAL Space Manager Tools|5]] 
+[[RulesAndProviders|6]] 
+| </span> <span style="font-size: small"> 
+[[AAL Space Manager Tools|next >>]]</span> 
+<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download Context Expert Group wiki pages as a PDF book]</p>
+
+<font size="6">Context Management in universAAL</font>
+
+
+__TOC__
+
+
+==Black box description==
+As described in D1.3C(IV): "''This building block is supposed to provide for adequate communication (both push- and pull-based) between providers and consumers of context data, according to a common model for the representation of such information. Hence, it must (1) provide an appropriate brokering for a push-based communication between providers and consumers of context that makes it possible to keep the communication peers independent from each other, (2) guarantee a certain level of persistence both for reflecting the latest state and for making sure that the history of such data does not go lost as long as it might be needed, and (3) facilitate access to its own storage through appropriate support for querying the gathered context data.''". This is the same in D1.3D.
+
+The part of the "common model" was addressed in the previous section. The rest of the description refers to the "management" part of the context, which can be associated to 3 points mentioned in the description: '''point 1''' is the brokerage of peers, namely the '''Context Brokerage''' component, '''points 2''' and '''3''' from the definition are assigned to another component: '''Context Storage''', while another aspect included in the architecture, the reasoning, has another component: The '''Generic Reasoner'''. Note that this Reasoner component is a generic one, but the Context Management and the Context Storage components can perform other kind of reasoning themselves.
+
+From the requirements and building blocks we can assure that the Context Management components must provide a basic set of features common in most node communication infrastructures. Nodes, to what matters to context, can be either providers or consumers of context information, or both. The context information flow between providers and consumers can be either "push" or "pull" based.
+
+The "push" infrastructure that must be provided must allow publishers to throw context information towards interested consumers. For this purpose a subscription mechanisms should be implemented that delivers the right context data published to the consumers that have manifested interest on it. Another option, although not recommended, could be that this data is broadcast to all consumers connected to the context management infrastructure.
+
+The "pull" infrastructure must allow consumers to ask for specific context information to context providers directly. Following the dynamic requests philosophy expressed as an objective, we cannot rely on a direct 1 to 1 data request infrastructure being implemented, that is, that any consumer can issue a request to an specific provider. Such behaviour would need to keep track of context consumers registered at any time. Although this is a requirement and in fact is needed for the operation of the context management, the possibility of not having all providers up and running all the time disallows this feature (direct requests to providers) from being considered mandatory. Instead we recommend that context data requests are issued in a generic manner, asking for the desired data to the context management system, and asking directly to a specific single provider which originated it. For this purpose the storage of context history or maintenance of a model representing current context is required. See the Context Storage section for details about this.
+
+We decided that the format in which the context information is exchanged between consumers and providers is Context Events (see the Context Modelling section). The forwarding of this data through the "push" mechanism can use this format without problem, but it may not be suitable for the "pull" mechanism. Even though it is recommended to follow this format. See the Context Storage section for some descriptions on how context data can be exchanged in this manner.
+
+Finally one of the requirements of universAAL is providing a reasoning facility for applications to use it in a generic manner. This led to having the Generic Reasoner that was introduced above. A Reasoner is an architectural component that delivers aggregated/derived context information in terms of context ontology. Normally registers to the providers of context information in order to use context data from lower levels and produce context data on a higher level and publish it through the appropriate channel. There are two kinds of Reasoners: 
+* Special-purpose reasoners: That act as "experts" for deriving a specific (set of) context information. 
+* General-purpose reasoners: That can derive high-level context information from low-level data based on a rule repository.
+The Generic Reasoner would be of the second kind.
+
+==Requirements==
+* '''RC1_R1''' ''Easy Access to Context Information:'' The Reference Architecture shall define a way for software applications that provide services to the end user to access context information so that they can dynamically adapt to situation changes.
+* '''RC1_R2''' ''Provision of Useful Context Information:'' The Reference Architecture shall define to provide context information that is useful for services to adapt themselves according to the needs, preferences and situation of the user.
+* '''RC1_TR1''' ''Context Information API:'' The system shall provide a publish-subscribe and query-response API.
+* '''RC1_TR3''' ''Reasoning Extendibility:'' The system shall allow for integration of several different context reasoning mechanisms based on different algorithm types.
+* '''RC1_TR5''' ''Uncertain Context Information:'' The system shall provide a framework for handling of uncertain and imprecise context information.
+* '''RC1_TR8''' ''Conflicting Context Information:'' The system shall provide means for resolving conflicting context information coming from different context sources.
+
+====Related Requirements====
+* '''RC2_R1''' ''Confidentiality:'' It is the way how the information disclosed or managed by the system are treated.
+* '''RC2_TR3''' ''Confidentiality and Integrity:'' System components must protect data in storage or communication to ensure confidentiality and integrity of this data.
+
+==Design decisions==
+As was introduced at the blackbox description of the building block, it has some differentiated features to accomplish: (1) Brokerage of communication of context information among peers, (2) maintenance of context history and status and querying facilities, and (3) provision of generic configurable reasoning capabilities.
+
+===Division into components===
+This leads to the decomposition into three different components in the scope of the concrete architecture. Each of them would account for certain sub-blocks that were defined in the Context Management block in the concrete architecture:
+* '''Brokerage''' (covered blocks: Publish, Subscribe, Brokering, Querying)
+* '''Storage''' (covered blocks: Storage, Querying, Reasoning)
+* '''Reasoning''' (covered blocks: Reasoning)
+
+These are the components which implementation in terms of software artifacts is addressed here.
+<!-- old links
+This building block can be decomposed into several others grouped as a result from the design decisions into:
+* Context Management [this page]
+* [[uaal context:Context Storage Building Block|Context Storage]]
+* [[uaal context:Generic Reasoner Building Block|Generic Reasoner]]
+-->
+
+==Context brokerage: the context bus==
+<!-- old links [[Context_Bus|'''mw.bus.context''']]-->
+===Black box description===
+The Context Bus is built on the middleware providing publish-subscribe mechanism for peers of the AAL Space where they can forward Context Events, built with ontological descriptions. Artefacts deliver these events by extending the abstract class ContextPublisher and using its event publishing capabilities; they can register for listening to events based on patterns by extending the abstract class ContextSubscriber and using the provided subscription mechanism.
+
+There can be as many instances of the same bus in an AAL space as there are AAL-aware nodes running the universAAL middleware. When a context provider publishes an event to one these bus instances, the event will be broadcast to all instances of the middleware, then each instance of the context bus performs the matchmaking locally and delivers the appropriate event to the matching local subscribers.
+
+The context bus also contains the metamodel of the context information itself, that is, the part of the Context Modelling that concerns to context data sharing. In other words: the ontology of the Context Event and all its related concepts and metadata. The reason for this is that this metamodel is tightly related to the operation of the bus itself. This was already introduced in the previous Context Modelling section. More information can be found there.
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Context Bus''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.bus.context {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.bus.context.osgi/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.context.core/ ''<svn>''/middleware/trunk/middleware.core/mw.bus.context.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.context.osgi/ ''<svn>''/middleware/trunk/middleware.osgi/mw.bus.context.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.context.core/ ''<ci-middleware>''/org.universAAL.middleware$mw.bus.context.core/]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.context.osgi/ ''<ci-middleware>''/org.universAAL.middleware$mw.bus.context.osgi/]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/mw.bus.context.core/apidocs/index.html ''<ci-middleware>''/site/mw.bus.context.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/mw.bus.context.osgi/apidocs/index.html ''<ci-middleware>''/site/mw.bus.context.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.context.core/ ''<maven-release-middleware>''/mw.bus.context.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.context.osgi/ ''<maven-release-middleware>''/mw.bus.context.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.context.core/ ''<maven-snapshots-middleware>''/mw.bus.context.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.context.osgi/ ''<maven-snapshots-middleware>''/mw.bus.context.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| [http://universaal.org/images/stories/deliverables/d2.3-d.pdf D2.3D(III)]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| Enterprise Architect: 10- Context View/WP2 subsection/mw.bus.context <br/>Enterprise Architect: 10- Context View/universAAL platform use cases/Runtime support use cases/Context/Context Management
+|-
+|}
+
+===Requirements===
+* '''RC1_R1''' ''Easy Access to Context Information''
+* '''RC1_R2''' ''Provision of Useful Context Information
+* '''RC1_TR1''' ''Context Information API
+* '''RC1_TR5''' ''Uncertain Context Information
+* '''RC1_TR8''' ''Conflicting Context Information
+* '''RC2_R1''' ''Confidentiality
+* '''RC2_TR3''' ''Confidentiality and Integrity
+
+===Features===
+<!-- old link Current implementation is available in http://forge.universaal.org/svn/middleware/trunk/bus.context -->
+* Model & implementation for: Events, Patterns, Publishers, Subscribers, ContextProvider, ContextProviderType.
+* Publish & receive event
+** Register/Unregister as subscriber
+** Register/Unregister as publisher (with specific events to publish)
+** Publish/Receive event
+* Dynamic publishers
+** Auto-activate/Auto-shutdown publisher
+** Auto-activate/Auto-shutdown subscriber
+* Security: Permissions
+
+===Design decisions & specification===
+All the design decisions concerning the metadata for context sharing can be found in the Context Modelling section. Once the format of transferred data is defined, the channel through which it is shared must be established. As it is going to be based in the middleware components, it will be a bus, and hence this Brokerage component can be also called the Context Bus. This provides the communication capabilities needed for the transfer of context information across peers.
+
+In addition to providing the communication channel, the Brokerage component (the Context Bus) must also coordinate and keep track of the peers using the bus, and provide a matchmaking mechanism among them for the delivered information. This is actually what is called "brokerage". It implies providing the capabilities for peers to "publish" Context Events and "subscribe" to those being delivered. The first part requires registering into the bus as publisher and send it an constructed event. The second part, the subscription, must allow subscribers to define a pattern for the kind of events they are interested in. Then the Context Bus must match published events to registered subscriptions and forward event to subscribers accordingly. Details on this pattern can also be found in the Context Modelling section.
+
+Some improvements have also been identified that could help the bus run in different environments more efficiently. One of them is registering not only the event patterns of the subscribers but also those of the publishers, describing what kind of events they publish. This would allow to enable or disable dynamically the logic of subscribers and publishers depending on what information is consumed or published in each node. However this would represent an issue with subscribers that need all types of events or publishers (like reasoners) that don´t know in advance what information they will publish (which would require to say they publish all kind of events).
+
+Another advantage of having this information is that it would allow identifying the needed permissions of a publisher or subscriber, that is, what context information it is allowed to handle.
+
+====Context event patterns====
+Context bus can only be interfaced by applications by extending context publishers and context subscribers, and starting them. To do so it is necessary to also create context event patterns, either to define publishable events or desired subscriptions. The following is a context event pattern sample code for an event with a Light as subject published by a Reasoner:
+ cep = new ContextEventPattern();
+ cep.addRestriction(MergedRestriction.getAllValuesRestriction(
+     ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
+ cep.addRestriction(MergedRestriction.getFixedValueRestriction(
+     ContextProvider.PROP_CONTEXT_PROVIDER_TYPE,ContextProviderType.reasoner).appendTo(
+         MergedRestriction.getAllValuesRestriction(
+             ContextEvent.PROP_CONTEXT_PROVIDER, ContextProvider.MY_URI),
+             new String[] { ContextEvent.PROP_CONTEXT_PROVIDER,
+                 ContextProvider.PROP_CONTEXT_PROVIDER_TYPE }));
+Adding restrictions to the same pattern acts in an AND fashion for the matchmaking, while adding new patterns to the publisher or subscriber results in an OR combination. For more detailed instructions on how to compose patterns and how to create context publishers and subscribers refer to the [http://depot.universaal.org/hudson/job/middleware/site/mw.bus.context.core/apidocs/index.html context bus Javadoc] or the [http://forge.universaal.org/wiki/support:RD_Managing_Context_Information Reference Documentation].
+
+===Implementation===
+====Initial implementation from selected input projects====
+Like the rest of buses the initial implemetation was taken from PERSONA but was upgraded in universAAL.
+
+====Work division====
+* Lead: UPVLC (2PM)
+* Support: Fraunhofer IGD (0.5PM)
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+| Install and configure the artifact with the available platform for universAAL.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+| Perform tests and measure performance.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+| Identify missing requirements and implement the most urgent/mandatory ones.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Perform tests and measure performance.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Complete the documentation for alpha release and check overall integration with the final components.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| Enhance matchmaking to incorporate permissions.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+| Enhance the ContextProvider ontology to force context publishers to also provide info about the patterns that apply to their context events.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+| Provide support for activating and deactivating context publishers.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | Halted
+|-
+|}
+
+===Test cases===
+* Basic tests: All tests of context management related components will use, inevitably, this component to work, so every test of any other context-related component works as a basic test for the Context Bus. All these tests can be considered thorough enough to check the bus operativeness.
+* Features tests: Test the proper operation of each feature implemented with a simple test case.
+* Performance tests & stress conditions: By sending a predefined set of bursts of context events, determine the capability of the bus to deliver properly all the events. Measure its speed and determine saturation values, if applicable, for one and multiple interconnected instances.
+
+==Context storage: The context history entrepôt==
+
+===Black box description===
+Stores all context events forwarded through the middleware into an ontological database in RDF statements format. Then it allows access to this data by several methods, like retrieving events stored from, to or between timestamps. Reasoning for maintaining the current status context is possible. Query for current context must be performed using a SPARQL query service, introducing the appropriate restrictions and filters in the query.
+
+===Bundles===
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Context History Entrepot''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.context / ctxt.che
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.context/ctxt.che/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.che ''<svn>''/uaal_context/trunk/ctxt.che]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.che ''<ci-context>''/org.universAAL.context$ctxt.che]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/context/site/ctxt.che/apidocs/index.html ''<ci-context>''/site/ctxt.che/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.che/ ''<maven-release-context>''/ctxt.che]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.che/ ''<maven-snapshots-context>''/ctxt.che]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| [http://universaal.org/images/stories/deliverables/d2.3-d.pdf D2.3D(III)]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| Enterprise Architect: 10- Context View/WP2 subsection/ctxt.che <br/>Enterprise Architect: 10- Context View/universAAL platform use cases/Runtime support use cases/Context/Context Management
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+| [http://forge.universaal.org/wiki/Context_History_Entrepot_Artifact ''<wiki>''/Context_History_Entrepot_Artifact]
+|-
+|}
+
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Context History Entrepot Mobile'' - to be deprecated
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.context / ctxt.che.mobile
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.context/ctxt.che.mobile/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.che.mobile ''<svn>''/uaal_context/trunk/ctxt.che.mobile]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.che.mobile ''<ci-context>''/org.universAAL.context$ctxt.che.mobile]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/context/site/ctxt.che.mobile/apidocs/index.html ''<ci-context>''/site/ctxt.che.mobile/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.che.mobile/ ''<maven-release-context>''/ctxt.che.mobile]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.che.mobile/ ''<maven-snapshots-context>''/ctxt.che.mobile]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| [http://universaal.org/images/stories/deliverables/d2.3-d.pdf D2.3D(III)]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| Enterprise Architect: 10- Context View/WP2 subsection/ctxt.che.mobile <br/>Enterprise Architect: 10- Context View/universAAL platform use cases/Runtime support use cases/Context/Context Management
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+| [http://forge.universaal.org/wiki/Context_History_Entrepot_Mobile_Artifact ''<wiki>''/Context_History_Entrepot_Mobile_Artifact]
+|-
+|}
+
+===Requirements===
+* '''RC1_TR1''' ''Context Information API''
+* '''RC1_TR4''' ''Context History''
+* '''RC2_R1''' ''Confidentiality''
+* '''RC2_TR3''' ''Confidentiality and Integrity''
+* '''RC2_R4''' ''Privacy''
+
+===Features===
+* Store context event
+* Retrieve event matching some criteria
+* Query/Modify context
+** Execute SPARQL query
+** Execute SPARUL command
+* Remove old context information
+* Model: Context history services for short-term storage provision
+* Encrypted storage
+* Mobile-Stationary synchronization
+** Transfer select context from stationary to mobile
+** Synchronize transferred data into mobile
+** Transfer context from mobile to stationary
+** Synchronize transferred data into stationary
+
+===Design decisions & specification===
+What the component stores is literally any Context Event that is sent through the context bus. The store used by the CHE is accessible only to the CHE component and no other. Other components or applications that want to access stored context information must use the interfacing capabilities of CHE.
+
+It is assumed that this context information has some timestamp associated. Such timestamp information is stored with it in the storage component. The information is stored in the format of context events, as it is the original format for the transmission of the context information. There is no problem because the context events are themselves statements.
+
+Only well-constructed information is stored. This means that at some point prior to the storage some reasoning to check the conformance of the ontological representation of context data must be performed. This reasoning will be made by the time the context information is "built" or forwarded using the Context Brokerage.
+
+No other reasoning is required in the storage component (aggregation, accuracy, confidence, conflict resolution...), although it may be set up. For conflict resolution when conflicting information has been stored, the component will provide enough query facilities to enable querying components to discern and filter between these conflicting informations. For these purposes confidence and other metadata associated to context information that helps in this matter must be also stored, whatever the value.
+
+The storage of the information in this way must enable querying components to ask for the '''current''' context information, that is, information that represents the current status of all context items in the environment. It is recommended, though, that querying for this current information is made as easy as possible for querying components, either by storing current information and history in separate models, performing some reasoning about it, or publishing convenient services for this purpose. It is recommended that there is some facility to allow querying components to use SPARQL over the stored ontological context data.
+
+Deriving from the main design decisions, a mobile version of this component had to be developed. Given the limited resources of mobile environments it was decided that the mobile version running in the mobile scenario should only provide the capability of storing the context history. This history would then be synchronized when the mobile device is back at the stationary space. However the possibility of further components (Remote Interoperability) to keep remote nodes in contact with the home space rendered this mobile version unneeded.
+<!--START HERE-->
+====Required bundles====
+* ...Middleware bundles (with mw.data.serialization)...
+* org.openrdf.sesame/sesame-runtime-osgi/2.6.0 (newer versions may need additional own dependencies)
+* org.universAAL.ontology/ont.che/x.y.z
+* org.universAAL.context/ctxt.che/x.y.z
+
+====Configuration====
+CHE is configured through a properties file called '''CHe.properties''' placed in folder '''ctxt.che''' in the configuration folder. The default values shown below are used if no configuration file is put. The properties that can be configured are:
+
+{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Property
+! align="left" bgcolor="#DDDDDD" | Unit
+! align="left" bgcolor="#DDDDDD" | Default
+! align="left" bgcolor="#DDDDDD" | Value
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.KEEP
+|Months
+|2
+|Period of time from which context information is kept when auto-removing old events. A value of 2 means that only events older than 2 months will be removed when auto-removing
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.DATE
+|Unix Timestamp-Milliseconds
+|0
+|Date at which auto-removal takes place. If the date has has passed when the CHE starts, it is scheduled at that day at the configured hour. When auto-removal happens, this property is automatically set to DATE+KEEP.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.HOUR
+|PM Hour
+|22
+|Hour at which auto-removal takes place, when the DATE arrives. If DATE and HOUR have passed when CHE starts, it is scheduled for the next day.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.DEBUG
+|Boolean
+|False
+|For temporary debug purposes only. When true, it makes the CHE remove all its stored data when stopped. Set to false or remove it so that data is persisted across executions (this property will be removed in the final release).
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.FILE
+|File name with extension
+|Mobile-Events.txt
+|File where the mobile event where stored, in order to be synchronized. It must be placed in the CHE configuration folder to be read.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.FLAG
+|Text expression
+|<nowiki><!--CEv--></nowiki>
+|Text expression used to delimit context events stored in the FILE. This hould not be changed.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.LAST
+|Unix Timestamp-Milliseconds
+|None
+|Date of the last synchronized event from the mobile, to avoid repetition. This is automatically set, do not set it manually.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.IMPL
+|Class name, with package
+|org. universAAL. context. che. database. impl. SesameBackend
+|Implementation of the Backend interface that wraps the storage engine for the CHE. Depending on its value it might need extra properties!''''' See below.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOGALIVE
+|Boolean
+|False
+|Determines if Keep-alive events (SystemInfo - alive - true) are logged by the CHe or not.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.OVERWRITEOWL
+|Boolean
+|False
+|Determines if the OWL file for each registered ontology in OntologyManagement should be recreated every time. It is useful to set it to true if ontologies are expected to change over time (although currently the data stored in the CHE would not change).
+|}
+
+The STORE.IMPL parameter is the most important one as it can be used to select the implementation of the CHE and the store it uses (which we can call "the engine"). By default the CHe includes 2 implementations that can be selected, without having to add any new bundle. Each implementation may add new configuration parameters (shown below each one), and may require to install independent tools or engines. The default engines included with the CHe are:
+
+* '''org.universAAL.context.che.database.impl.SesameBackend''': This is the default. It uses Sesame Native Store based on the filesystem to store all arriving events and their data as statement triples. It provides good performance but does not perform any kind of reasoning other than Forward-Chaining.
+
+{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Property
+! align="left" bgcolor="#DDDDDD" | Unit
+! align="left" bgcolor="#DDDDDD" | Default
+! align="left" bgcolor="#DDDDDD" | Value
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOCATION
+|Path 
+|None 
+|Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.PRELOAD
+|Boolean 
+|None (understood as false) 
+|Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
+|-
+|}
+
+* '''org.universAAL.context.che.database.impl.SesameBackendWithConfidence''': Does the same than the default, but every time an event arrives it checks its Confidence value and if it is lower than a threshold, it will only store the events statements but not the reified ones (If an event says ''User IsInPlace Room'' with confidence < threshold, then the statement ''User IsInPlace Room'' is not stored).
+{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Property
+! align="left" bgcolor="#DDDDDD" | Unit
+! align="left" bgcolor="#DDDDDD" | Default
+! align="left" bgcolor="#DDDDDD" | Value
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOCATION
+|Path   
+|None   
+|Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.PRELOAD
+|Boolean 
+|None (understood as false) 
+|Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.CONFIDENCE
+|Percentage   
+|None (understood as 0 = Disabled)   
+|Threshold for confidence value, 0 to 100, representing percentage. If the property is not present, which happens by deafult, it does not check confidence.
+|-
+|}
+
+====Extensions====
+You can add more implementations for CHe store that add new functionalities or different engines. To do so, you just need to add bundle-fragments known as CHE modules. Currently there are 2 more modules developed, only one to be released: '''ctxt.che.module.cardinality''', available in http://forge.universaal.org/svn/uaal_context/trunk/ctxt.che.module.cardinality/. It requires at least Java 1.5.
+
+Its main goal is to add cardinality reasoning, as this feature is a rare find in most RDF stores out there. It only requires one extra library bundle to work: '''sesame.uaal.store''' in http://forge.universaal.org/svn/uaal_context/trunk/sesame.uaal.store/, which by the way also enables encryption. So you need:
+* org.bouncycastle/jce.jdk13/144 (this is necessary also for sesame.uaal.store)
+* ...Middleware bundles...
+* org.openrdf.sesame/sesame-runtime-osgi/2.6.0
+* org.universAAL.ontology/ont.che/x.y.z
+* org.universAAL.context/sesame.uaal.store/x.y.z
+* org.universAAL.context/ctxt.che.module.cardinality/x.y.z
+* org.universAAL.context/ctxt.che/x.y.z
+
+Just add those 2 extra bundles to your configuration and you can use it by choosing the right implementation in STORE.IMPL. Take into account that sesame.uaal.store is not a bundle but a jar, so you need to precede "wrap". The included implementations are:
+
+* '''org.universAAL.context.che.database.impl.SesameBackendCrd''': Adds cardinality check to the default engine of CHE. If a property  of a statement to be stored has maxCardinality=1 it will remove all previous values and store only the new one. Of course this does not check all possible values of cardinality, only if maxCardinality=1, which is the most useful and compliant with OWL Lite.
+* '''org.universAAL.context.che.database.impl.SesameBackendCrdCnf''': Adds confidence check to the above, just like SesameBackendWithConfidence in the default CHE.
+* '''org.universAAL.context.che.database.impl.SesameBackendCrdClc''': In addition to maxCardinality=1 check, it checks if the stored value is a multi-value closed collection. If so, it removes previous values and store only the new multi-value one.
+* '''org.universAAL.context.che.database.impl.SesameBackendCrdClcCnf''': Adds the confidence check to the above.
+* '''org.universAAL.context.che.database.impl.SesameBackendCrdClc2''': An alternative that adds a check looking fro previous stored statements. If these were Closed Collections, it removes them, no matter the new value or cardinality.
+* '''org.universAAL.context.che.database.impl.SesameBackendCrdClc2Cnf''': The same as the above but with confidence check.
+
+The configuration values they use are the same than the default engines: STORE.LOCATION, STORE.PRELOAD and also STORE.CONFIDENCE if you choose a confidence implementation. The sesame.uaal.store also has an additional parameter (sesame.uaal.store.keyfolder)to specify which configuration folder the encryption key is in, if not the default "mw.bus.model.osgi". The cardinality module also includes an additional configuration parameter:
+
+{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Property
+! align="left" bgcolor="#DDDDDD" | Unit
+! align="left" bgcolor="#DDDDDD" | Default
+! align="left" bgcolor="#DDDDDD" | Value
+|-
+| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.ENCRYPT
+|Boolean   
+|None (understood as false)
+|Determines whether the values stored in the engine would be encrypted. This option must be consistent: a store created with encryption enabled can only work properly if encryption is enable in subsequent executions. Performance is affected.
+|-
+|}
+
+There is a second module, '''ctxt.che.module.virtuoso''' in preparation but it has not been uploaded to SVN because of licenses problems (it´s GPL). It uses the Virtuoso storage engine over Sesame, which is reported to be faster. However it would require some modifications not allowed. We´ll have to wait to the release of Sesame 3.0.0 to see if it´s possible to use it without modifications. More modules can easily be made in the future for more engines.
+
+====Provided services====
+* '''GET EVENTS FROM/TO/BETWEEN TIMESTAMPS''': These are 3 different services. All of them take a ContextEvent as input, which works as an incomplete description of the Event you want, but be warned! This ContextEvent that you must use to build the input is not the classic one. You must use the ContextEvent in CHE package '''org.universAAL.context.che.ontology'''. This one you can use it to leave properties null, as wildcards, so if you define an input ContextEvent with all properties null but with Subject "S", you will retrieve all events with subject "S". The timestamp inputs you can add to this service work as time delimiters. For instance if you define inputs for both TIMESTAMP FROM and TIMESTAMP TO, you will get matching events that were stored between those two instants. Sample request:
+ ServiceRequest getEvents = new ServiceRequest(
+    new ContextHistoryService(null), null);
+  MergedRestriction r = MergedRestriction.getFixedValueRestriction(
+    ContextHistoryService.PROP_MANAGES, matchEvent);
+    getEvents.getRequestedService().addInstanceLevelRestriction(r,
+    new String[] { ContextHistoryService.PROP_MANAGES });
+ MergedRestriction tstr1 = MergedRestriction.getFixedValueRestriction(
+     ContextHistoryService.PROP_TIMESTAMP_FROM,
+     new Long(tstFrom));
+ getEvents.getRequestedService().addInstanceLevelRestriction(tstr1,
+     new String[] { ContextHistoryService.PROP_TIMESTAMP_FROM });
+ getEvents.addSimpleOutputBinding(new ProcessOutput(
+    OUTPUT_LIST_OF_EVENTS), new PropertyPath(null, false,
+    new String[] { ContextHistoryService.PROP_MANAGES })
+    .getThePath());
+
+* '''GET EVENTS BY SPARQL''': With this you can retrieve events that match a custom direct SPARQL Query, if you think the above method is too complex... You just need to make sure that the query is a SELECT query that will return ContextEvents in a variable "?c", that is, the query starts with "SELECT ?c WHERE...". Sample request:
+ ServiceRequest getQuery = new ServiceRequest(new ContextHistoryService(
+    null), null);
+ MergedRestriction r = MergedRestriction.getFixedValueRestriction(
+    ContextHistoryService.PROP_PROCESSES, query);
+ getQuery.getRequestedService().addInstanceLevelRestriction(r,
+    new String[] { ContextHistoryService.PROP_PROCESSES });
+ getQuery.addSimpleOutputBinding(
+    new ProcessOutput(OUTPUT_LIST_OF_EVENTS), new PropertyPath(
+        null, false,
+        new String[] { ContextHistoryService.PROP_MANAGES })
+        .getThePath());
+* '''SPARQL QUERY''': This is the most powerful service. You can perform any kind of SPARQL query passed as a String input, and recover a serialized String result, that of course you will have to process on your own. Unless the result output tells you otherwise, you can perform any kind of SPARQL query. However the serialized result will be formatted in different ways:
+** SELECT: Results are serialized in RDF XML results format.
+** ASK: Result is the string "true" or "false".
+** CONSTRUCT: Results are serialized in Turtle, so you can use MessageContentSerializer to turn it back into universAAL code.
+** DESCRIBE: Like above, in Turtle.
+** UPDATE: You can even perform SPARQL UPDATE operations (expect security measures to be applied in the future). The result is the String "true" if the update could be performed. Sample request:
+ ServiceRequest getQuery = new ServiceRequest(new ContextHistoryService(
+    null), null);
+ MergedRestriction r = MergedRestriction.getFixedValueRestriction(
+    ContextHistoryService.PROP_PROCESSES, query);
+ getQuery.getRequestedService().addInstanceLevelRestriction(r,
+    new String[] { ContextHistoryService.PROP_PROCESSES });
+ getQuery.addSimpleOutputBinding(
+    new ProcessOutput(OUTPUT_RESULT_STRING), new PropertyPath(null,
+        true,
+        new String[] { ContextHistoryService.PROP_RETURNS })
+        .getThePath());
+If you are interested in implementing your own additional short-term context history module, you will have to use the Context History service ontology. It is available in the CHE artifact, in the package ''org.universAAL.context.che.ontology''. It has concepts that allow you to define context history services restricted to a delimited time period.
+
+====Links of interest====
+* The context bus tester features an easy-to-use client for CHE services: http://forge.universaal.org/svn/support/trunk/samples/integration.tests/test.ctxt.bus/
+* GForge forums discussing the CHE: 
+** http://forge.universaal.org/gf/project/uaal_context/forum/?action=ForumBrowse&forum_id=154
+** http://forge.universaal.org/gf/project/uaal_context/forum/?action=ForumBrowse&forum_id=96
+* The SPARQL Language specification: http://www.w3.org/TR/rdf-sparql-query/
+* The default context store uses OpenRDF Sesame: http://www.openrdf.org/
+* Additional store modules use Openlink Virtuoso: http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/
+<!--END HERE-->
+
+===Implementation===
+====Initial implementation from selected input projects====
+Like many other components, the initial implementation was taken from PERSONA, but due to the low performance it presented, the implementation was completely changed to include a new storage engine. It is now practically like a new component.
+
+====Work division====
+* Lead: UPVLC (1.5PM)
+* Optional Support: FZI, Fraunhofer IGD, UPM
+* Mobile: UPVLC (1.5PM)
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+| Install and configure the artifact with the available platform for universAAL.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+| Perform tests and measure performance.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Identify missing requirements and implement the most urgent/mandatory ones.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+| Test the synchronization with mobile version once that is implemented.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Perform tests and measure performance.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Complete the documentation for alpha release and check overall integration with the final components.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| Adapt to the storage system selected / implemented under Jena Converter section.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+| Implement and test the synchronization of the mobile version with the stationary version. Enhance the stationary synchronization with mobile version once that is implemented.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | to be deprecated
+|-
+|}
+
+===Test cases===
+* Basic tests: Store an event, a set of events, and/or different kinds of events. Then issue different correct and incorrect queries to examine the result.
+* Performance tests: Send a burst of events to determine the maximum storage rate in events per second or bytes per second.
+* Query tests: Test complex queries response time with a small, medium and bug amount of stored information.
+* Size tests: Try to determine the usual amount of information a system can generate and store in the long term, and establish a limit for the maximum size from which ol information will have to be removed (or moved), taking into account the balance between relevancy of stored past information and effect of the size in the performance.
+* Synchronization tests: Test different situations for the synchronization process.
+
+==Generic reasoner: The situation reasoner==
+===Black box description===
+A general-purpose reasoner uses existing information from the context-bus and builds up new contextual information. For example you can assume from several switch-off events for lamps that a living area is dark now and send out an according context-event. To allow such a behavior we need to realize three different parts. First is a situation (in terms of a trigger at the bus) that indicates to check for a reasonable change. Next is a query at the existing data to be performed if the trigger matches. At last we need to know the event or new situation to send out as a result of a successful query. Such three elements together builds one rule that should be able to be dynamically added/removed to/from the system.  
+
+Situations can be expressed in form of logical expressions (a set of conditions) asserting the contextual state of the user. With this definition for situations, we consider a situation as a higher level context element whose value may be derived from the states of other context elements as a result of some sort of reasoning, namely checking the corresponding conditions. Such context elements are of a higher level than the context elements they depend on and provide an abstract view hiding the details of the context elements in the lower levels.
+
+To make the handling of the reasoner more easy and in-line with the universAAL architecture there is also a client provided to use, for interfaces for developers (client) as well as a basic graphical user-interface (client-example).
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Situation Reasoner''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.context / ctxt.situation.reasoner
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle 
+| scan-composite:mvn:org.universAAL.context/ctxt.situation.reasoner/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/ontologies/trunk/ont.situation.reasoner ''<svn>''/ontologies/trunk/ont.situation.reasoner]<br/>[http://forge.universaal.org/svn/uaal_context/trunk/ctxt.situation.reasoner ''<svn>''/uaal_context/trunk/ctxt.situation.reasoner]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.situation.reasoner/ ''<ci-context>''/org.universAAL.context$ctxt.situation.reasoner]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/context/site/ctxt.situation.reasoner/apidocs/index.html ''<ci-context>''/site/ctxt.situation.reasoner/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.situation.reasoner/ ''<maven-release-context>''/ctxt.situation.reasoner]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.situation.reasoner/ ''<maven-snapshots-context>''/ctxt.situation.reasoner]
+|-
+|}
+
+===Requirements===
+* '''RC1_R2''' ''Provision of Useful Context Information''
+* '''RC1_TR2''' ''Reasoning API''
+* '''RC1_TR3''' ''Reasoning Extendibility''
+
+===Features===
+* Execute situation rule
+* Rule edition
+** Add situation rule
+** Remove situation rule
+
+===Design decisions & specification===
+The Generic Reasoner will need to define a rule language that enables client components to specify which low level context events are taken into account to produce high level events, and how those high level events are composed. How reasoning or aggregation is performed inside the Reasoner depends on the modelling language finally selected. For the description of the rules the usage of SPARQL is selected.
+
+It must be taken into account that low level events from which new events are built will come with a certain temporal difference between them, so some kind of historic storage of events must be performed, either locally or taking advantage from the Context Storage component.
+
+The Generic Reasoner must provide appropriate methods for the management of the rules so that client components can register or unregister their rules. In consequence a proper storage system for the rules must be implemented.
+
+The expert group believes that there is need for a graphically interactive tool to facilitate the definition and editing of rules based on the knowledge about available providers and / or loaded ontologies. This development task is however assumed to be done as part of AAL Space Manager Tools.
+
+===Implementation===
+====Initial implementation from selected input projects====
+The intital implementation, coming from PERSONA, can be observed in this [[uaal context:Situation Reasoner|wiki page]]. The updated implementation is based at the new CHE with Sesame at its core. An addition to the previous version it make the functionality of the reasoner available as services and also provides a client to change rules during run-time more easily. More information about the new implementation you can get from this [[uaal context:Situation Reasoner Sesame|wiki page]].
+
+====Work division====
+* Lead: Fraunhofer IGD (1.5PM)
+* Support: UPVLC (1PM)
+* Optional Support: FZI, UPM
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+| Install and configure the artifact with the available platform for universAAL.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+| Define a set of rules for defining situations to test the SR. For this a set of sample context providers will have to be developed.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+| Perform tests and measure performance.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Identify missing requirements and implement the most urgent/mandatory ones.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Perform tests and measure performance.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Complete the documentation for alpha release and check overall integration with the final components.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| Adapt to the storage system selected / implemented in the Context Storage & provide services on the service bus.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+|}
+
+===Test cases===
+* Basic tests: Define, configure and recognize a situation. Determine under which circumstances the situation is not properly recognized.
+* Performance tests: By sending a predefined set of bursts of related events, determine the capability of the SR of detecting multiple situations and its speed in recognizing them or if some saturation is produced.
+* Size tests: Determine how the amount of stored information in the CHe database and the amount of stored situation rules affect the performance of the artifact.
+
+== Chapters ==
+
+*[[Home|1 - Introduction to the Context Management Expert Group]]
+*[[Design_Decisions|2 - General Design Decisions from Consolidation Process]]
+*[[Context_Modeling_Building_Block|3 - Context Modelling in universAAL]] 
+*[[Context_Management_Building_Block|4 - Context Management in universAAL]] 
+*[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
+*[[RulesAndProviders|6 - Platform Information Rules and Providers]]

@@ -1,0 +1,2 @@
+==Definition of Automatic Situational Assistance==
+Also known and referred to in this wiki as "Automatic System Reaction", it is described in D1.3B(III) as: ''This building block represents the reactivity and proactively features of AAL spaces leading to automatic provision of situational assistance. It must enable AAL spaces to automatically react to certain situations in an adaptive (context-aware and personalized) way, as well as perform actions that are anticipatory and aim at getting prepared for future situations.''

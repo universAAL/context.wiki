@@ -1,0 +1,146 @@
+==Required bundles==
+To get the Profiling server working currently you need to include the CHE first, and make sure you included the Profiling ontology (and their dependencies). The Profiling server and the CHE use data serialization so you will have to include it in the middleware. That would be:
+*...Middleware bundles (with mw.data.serialization)...
+*(Ont) org.universAAL.ontology/ont.profile/x.y.z
+*(Ont) org.universAAL.ontology/ont.che/x.y.z
+*(CHE) org.openrdf.sesame/sesame-runtime-osgi/2.6.0
+*(CHE) org.universAAL.context/ctxt.che/x.y.z
+* org.universAAL.context/ctxt.prof.server/x.y.z
+
+The Profiling server is currently not deployed in Nexus, so you will have to download and Maven-install it.
+
+==Configuration==
+The Profiling server does not require any configuration at the time being. However, for all services to be available and properly working, the preload of ontologies '''must''' be activated in the Context History Entrepot, with the parameter STORE.PRELOAD=true.
+
+==Service utilities==
+The Profiling server was initially made using the Service Utilities API by Alvaro. Although it is now translated to use the middleware native API directly, you can still use those Service Utilities to get short-cuts to obtain the ServiceRequests for its services. You just need to get the requests you want by using the static methods of SimpleEditor. But make sure you use the right parameters, which are described below in the Services section.
+
+The Service Utilities can be found in http://forge.universaal.org/svn/support/trunk/utilities/uAAL.utils/ , but remember that its usage is completely optional.
+
+==Provided services==
+The Profiling server implements service profiles over the ProfilingService ontology given by ont.profile. This is a service ontology which has a handle over the concept Profilable. From there, the Profiling server provides a handful of services for handling users, profiles and related stuff. It provides the typical editor services: GET, ADD, CHANGE and REMOVE, over the 3 levels of "profilability" in the profiling ontology: Profilable entities, Profiles and Subprofiles. Thus all combinations of the following are provided:
+
+{| border="1"
+|GET
+
+ADD
+
+CHANGE
+
+REMOVE
+|<>
+|PFOFILABLE
+
+PROFILE
+
+SUBPROFILE
+|}
+
+Since the meaning of the typical editor services may be a bit imprecise in some aspects, here is an explanation:
+*'''GET''': Takes a parameter (PROFILABLE, PROFILE or SUBPROFILE) as input, but it is only interested in its URI. It returns the same parameter (the Resource with he same URI) but with all its information that was stored into the context store. This is meant to be used when you only know the URI of such a Resource but want all its information. For instance, you have a User with URI :user1 and you want to get its UserProfile.
+*'''ADD''': Plain simple, it adds the parameter to the context store. Take into account that it will store all the information it carries along. That is, if you just pass a User with its URI, only that will be stored. But if you set its UserProfile before sending it, it will also be stored (''as long as the serialization type allows it!'').
+*'''CHANGE''': This could have several meanings. What the server currently does is removing the information about the Resource with the same URI as the passed one, and then add it as it is passed. It´s like a concatenation of REMOVE and then ADD, with the difference of keeping "third party" information (all references to the parameter made by already stored information are kept).
+*'''REMOVE''': It cleanses the store from any reference to the passed parameter. Take into account however that its properties will remain: e.g. If you remove a User that had a UserProfile, the UserProfile will remain. Notice as well that this may affect other stored information that had references to the removed Resource.
+
+The Profiling server also includes other helpful services to get the information you want faster:
+*'''GET USERS''': It does not take any input. It just returns all stored User resources in the store. Take into account that these Users only contain their URI, and no other additional property. Each returned resource may be of different User type (User, AP, Caregiver). Make sure you use check its type before casting.
+
+There are many other services that are built as a GET and ADD of a Resource for a given upper-level "owner" Resource:
+
+{| border="1"
+|GET
+
+ADD
+|<>
+|a PROFILE
+
+a SUBPROFILE
+|<>
+|to a PFOFILABLE
+
+to a PROFILE
+|}
+
+So you can for instance get all subprofiles of a user profile, or add a specific subprofile to a user.
+
+===Code samples===
+*Service request for GET a Resource (Profilable, Profile or SubProfile)
+ ServiceRequest req = new ServiceRequest(new ProfilingService(null),null);
+ req.addValueFilter(new String[] { <PATH> }, <INSTANCE>);
+ req.addRequiredOutput(ARG_OUT, new String[] { <PATH> });
+
+*Service request for ADD a Resource (Profilable, Profile or SubProfile)
+ ServiceRequest req = new ServiceRequest(new ProfilingService(null),null);
+ req.addAddEffect(new String[] { <PATH> }, <INSTANCE>);
+
+*Service request for CHANGE a Resource (Profilable, Profile or SubProfile)
+ ServiceRequest req = new ServiceRequest(new ProfilingService(null),null);
+ req.addChangeEffect(new String[] { <PATH> },<INSTANCE>);
+
+*Service request for REMOVE a Resource (Profilable, Profile or SubProfile)
+ ServiceRequest req = new ServiceRequest(new ProfilingService(null),null);
+ MergedRestriction r1 = MergedRestriction.getFixedValueRestriction(<PATHLAST>, <INSTANCE>);
+ req.getRequestedService().addInstanceLevelRestriction(r1,new String[] { <PATH> });
+ req.addRemoveEffect(new String[] { <PATH> });
+
+*Service request for GET USERS
+ ServiceRequest req = new ServiceRequest(new ProfilingService(null),null);
+ req.addRequiredOutput(ARG_OUT, new String[] { ProfilingService.PROP_CONTROLS });
+
+*Service request for GET a Resource (Profile or SubProfile) that is "owned" by an above Resource (Profilable or Profile)
+ ServiceRequest req = new ServiceRequest(new ProfilingService(null),null);
+ req.addValueFilter(new String[] { <PATH-owner> }, <INSTANCE-owner>);
+ req.addRequiredOutput(ARG_OUT, new String[] { <PATH-owned> });
+
+*Service request for ADD a Resource (Profile or SubProfile) that is "owned" by an above Resource (Profilable or Profile)
+ ServiceRequest req = new ServiceRequest(new ProfilingService(null),null);
+ req.addValueFilter(new String[] { <PATH-owner> }, <INSTANCE-owner>);
+ req.addAddEffect(new String[] { <PATH-owned> }, <INSTANCE-owned>);
+
+Where <INSTANCE> represents the instance of the Resource (Profilable, Profile or SubProfile) you want to pass as parameter.
+
+<PATH> represents the path from the service root to the parameter:
+
+For Profilable: ProfilingService.PROP_CONTROLS
+
+For Profile: ProfilingService.PROP_CONTROLS, Profilable.PROP_HAS_PROFILE
+
+For Subprofile: ProfilingService.PROP_CONTROLS, Profilable.PROP_HAS_PROFILE, Profile.PROP_HAS_SUB_PROFILE
+
+And <PATHLAST> is the last comma-separated value of the <PATH> used.
+
+==Context events==
+The Profiling server is not connected to the Context bus. At least not yet.
+
+==User interaction==
+The Profiling server does not provide a UI by itself. However a GUI editor using uAAL UI framework is planned to be developed.
+
+==Links of interest==
+*The profiling ontology, which ProfilingService is implemented by this server: http://forge.universaal.org/wiki/ontologies:Profile
+*The Context History Entrepot, which services the Profiling server interfaces: http://forge.universaal.org/wiki/Context_History_Entrepot_Artifact
+*The Service Utility helper bundle that can help you get ServiceRequests for calling this server:  http://forge.universaal.org/svn/support/sandboxes/alfiva/service.utils/
+*GForge forums discussing profiling:
+**User model choice Forum: http://forge.universaal.org/gf/project/uaal_context/forum/?_forum_action=ForumMessageBrowse&thread_id=38&action=ForumBrowse&forum_id=154
+**New concepts in profiling ontology Forum: http://forge.universaal.org/gf/project/uaal_context/forum/?_forum_action=ForumMessageBrowse&thread_id=67&action=ForumBrowse&forum_id=154
+**Configurability profiling Forum: http://forge.universaal.org/gf/project/support/forum/?_forum_action=ForumMessageBrowse&thread_id=51&action=ForumBrowse&forum_id=156
+*Proposals for Profile parameters: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_69195
+*Links hub for Profiling discussions history: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_57b84
+
+<!-- old content
+==Responsible partner(s)==
+Lead: UPM
+
+Support: ITACA, FZI, Fraunhofer IGD
+
+==Development agenda==
+* X-X-20XX: Install and configure the artifact with the available platform for uaal. 
+* X-X-20XX: Perform tests and measure performance. 
+* X-X-20XX: Identify missing requirements and implement the most urgent/mandatory ones. Icludes refactoring/integration with security components
+* X-X-20XX: Perform tests and measure performance.
+==Artefact description==
+The artifact contains two packages, one with the activator and the description of the services provided thorugh the Service Bus and another one with the actual implementation, which ues SQL and encryption mechanisms to generate and manage credentials, and other classes that handle SPARQL with Jena to get direct access to the context database and manage the profile data stored there.
+
+==Testcases==
+* Usability tests: Developers examine how easy and convenient is this tool, and also if it fits in the final design of the platform.
+* Security test: Check how vulnerable te current solution might be and then test again after merging with secrity components.
+-->

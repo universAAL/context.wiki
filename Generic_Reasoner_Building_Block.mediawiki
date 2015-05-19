@@ -1,0 +1,43 @@
+This block was initially part of the Context Management Building Block, but given the design decissions and that there isn´t such a component in most input projects, it has been separated.
+
+==Definition of the Generic Reasoner Building Block==
+A Reasoner is an architectural component that delivers aggregated/derived context information in terms of context ontology. Normally registers to the providers of context information in order to use context data from lower levels and produce context data on a higher level and publish it thorugh the appropriate channel. 
+
+There are two kinds of Reasoners: 
+
+* Special-purpose reasoners: That act as “experts” for deriving a specific (set of) context information. 
+
+* General-purpose reasoners: That can derive high-level context information from low-level data based on a rule repository.
+
+The Generic Reasoner would be of the second kind.
+
+Situations can be expressed in form of logical expressions (a set of conditions) asserting the contextual state of the user. With this definition for situations, we may consider a situation as a higher level context element whose value may be derived from the states of other context elements as a result of some sort of reasoning, namely checking the corresponding conditions. Such context elements are of a higher level than the context elements they depend on and provide an abstract view hiding the details of the context elements in the lower levels.
+
+==Blackbox Description==
+The Generic Reasoners main purpose is to produce high level context events by aggregating and reasoning upon lower level context events. For this it will need to define a rule language that enables client components to specify which low level context events are taken into account to produce high level events, and how those high level events are composed.
+
+It must be taken into account that low level events from which new events are built will come with a certain temporal difference between them, so some kind of historic storage of events must be performed, either locally or taking advantage from the Context Storage component.
+
+How reasoning or aggregation is performed inside the Reasoner will depend on the modelling language finally selected. For the description of the rules the usage of SPARQL is recommended, although not mandatory.
+
+The Generic Reasoner must provide appropriate methods for the management of the rules so that client components can register or unregister their rules. In consequence a proper storage system for the rules must be implemented.
+
+==Consolidated Requirements==
+
+* R 4.2.3.5 - '''Context reasoning:''' Provide a general framework for reasoning about context (estimating the state of some context elements by combining different known information and applying certain methods of aggregation, statistical analysis, and / or logical deduction).
+
+* R 2.1.5.07 - '''Activity and behaviour recognition:''' System should incorporate and support activity and behaviour recognition based on sensor information.
+
+* R 2.4.1.4 - '''Composability:''' It must be a matter of configuration to introduce new value that can be achieved through aggregation over existig values.
+
+* R 2.2.01.03 - '''Event-triggered Message Transfer:''' The transfer of messages based on the occurrence of an event with guaranteed bandwidth and latency shall be supported by the architecture.
+
+==Refined Requirements==
+* Context.R2. '''Provision of Useful Context Information:''' The Reference Architecture shall define to provide context information that is useful for services to adapt themselves according to the needs, preferences and situation of the user.
+
+* Context.TR 2: The system shall provide a reasoning framework for semantic abstraction from low-level sensor information to high-level AP-centric information.
+
+* Context.TR 3: The system shall allow for integration of several different context reasoning mechanisms based on different algorithm types.
+
+==Software Artifacts==
+[[uaal context:Situation Reasoner|'''ctxt.reason.gen''']]:  The PERSONA Situation Reasoner (SR) is a general-purpose reasoner that uses the database of the CHE and infers new contextual info using the logical power of the RDF query language SPARQL. It stores "situation queries" persistently and indexes them based on context events that must trigger their evaluation.

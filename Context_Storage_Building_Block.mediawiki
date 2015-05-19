@@ -1,0 +1,65 @@
+This block was initially part of the Context Management Building Block, but given the design decissions and the characteristics of this component in the input projects, it has been separated.
+
+==Definition of the Context Storage Building Block==
+The task of the Context Storage is described in this D1.3B(III) excerpt: "''...(2) guarantee a certain level of persistence both for reflecting the latest state and for making sure that the history of such data does not go lost as long as it might be needed, and (3) facilitate access to its own storage through appropriate support for querying the gathered context data...''". This was part of the description of the Context Management building block, which the Storage initially belonged to, but now has been splitted into a separate component, as explained in the design decissions and the [[uaal context:Context Management Building Block|Context Management]] page.
+
+==Blackbox Description==
+The component stores all context information that has been validated and circulated through the system (published, communicated, sent between components or any other interaction with original context information that implies making it available to other components other than the one that originated it). It is assumed that this context information has some timestamp associated. Such timestamp information must be stored with it in the storage component. It is recommended that such information is stored in the format of context events, as it is the original format for the transmission of the context information, but no restriction is made about it.
+
+Only well-constructed information is stored. This means that at some point prior to the storage some reasoning to check the conformance of the ontological representation of context data must be performed. This reasoning will be made by the storage component if it has not been done before by the components in charge of communicating context information (Context Management Block).
+
+No other resoning is required in the storage component (aggregation, accuracy, confidence, conflict resolution...). For conflict resolution when conflicting information has been stored, the component will provide enough query facilities to enable querying components to discern and filter between these conflicting informations. For this purposes accuracy, confidence and other metadata associated to context information that helps in this matter must be also stored.
+
+The storage of the information in this way must enable querying components to ask for the '''current''' context information, that is, information that represents the current status of all context items in the environment. It is recommended, though, that querying for this current information is made as easy as possible for querying components, either by storing current information and history in separate models, performing some reasoning about it, or publishing convenient services for this purpose. This is implementation dependent. It is recommended that there is some facility to allow querying components to use SPARQL over the stored ontological context data.
+
+It is foreseen that a mobile version of this component will have to be developed. Also the appropriate measures for the protection of the stored data must be adopted, such as encryption.
+
+==Consolidated Requirements==
+
+===Direct Requirements===
+These requirements are directly fulfilled by this component:
+
+* R 4.2.3.4 - '''Availability of context data:''' Guarantee the availability of contextual data independently from the abilities of their original providers to keep a history or answer queries.
+
+* R 2.2.17.7 - '''Data integrity:''' System should support integrity protection of sensitive personal data while it is stored.
+
+===Supported Requirements===
+These requirements were aimed at other components or applications, but they can be fulfilled with the storage component or it can help with them:
+
+* R 2.1.1.10 - '''Medical Health Record:''' Medical Health Record including medication history should be available on demand.
+
+* R 2.1.8.11 - '''Past messages:''' The system should enable the review of past messages send to users.
+
+* R 2.1.5.12 - '''User location outside:''' System should be able to store and provide loctations coordinates (GPS) and/or symbolic location of the users outside the home.
+
+* R 2.1.5.14 - '''History location information:''' Available history of resident location should be stored and provided to applications.
+
+* R 2.2.9.11 - '''Event Logging:''' The system should keep a log of important events for traceability purpose.
+
+===Related Requirements===
+These are requirements that are not directly related to the storage but must be especially taken into account for it:
+
+* R 4.2.3.1 - '''Shared context data:''' A shared understanding of context data, a unique language for the exchange of such data, and a brokering mechanism are needed in order to reduce interdependencies at the development time.
+
+* R 4.2.4.5 - '''Mobile devices for user interaction:''' Smart phones/pda/tablet should be supported as a communication platform.
+
+==Refined Requirements==
+* Context.TR 1: The system shall provide a publish-subscribe and query-response API.
+
+* Context.TR 4: The system shall provide access to past/historic context information.
+
+===Related Refined Requirements===
+* Security.R1. '''Confidentiality:''' It is the way how the information disclosed or managed by the system are treated.
+
+* Security.R2. '''Integrity:''' Each part of the system must be aware to protect the information that is stored and exchanged from unauthorized changes.
+
+* Security.R4. '''Privacy:''' Privacy is the right of individuals to keep information about themselves from being disclosed.
+
+* Security.TR3. System components must protect data in storage or communication to ensure confidentiality and integrity of this data.
+
+* EXTRA: Query processing across all context info provided by different providers while considering that the set of context providers is not determined.
+
+==Software Artifacts==
+[[uaal context:Context History Entrepot Artifact|'''ctxt.che''']]: It is the Context History Entrepôt: Stores all context events forwarded through the middleware into an ontological database in RDF statements format. Then it allows access to this data by several methods, like retrieving events stored from, to or between timestamps. Reasoning for maintaining the current status context is possible but not implemented. Query for current context must be performed now using a SPARQL quey service, introducing the appropriate restrictions and filters in the query.
+ 
+[[uaal context:Context History Entrepot Mobile Artifact|'''ctxt.che.mobile''']]: It is the same component but in mobile version: It stores events in xml files that are later synchronized with the main CHE component at home. It does not allow for queries.

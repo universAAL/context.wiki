@@ -1,0 +1,514 @@
+<span style="font-size: small">
+[[Design_Decisions|<< prev]] 
+</span> <span style="font-size: medium"> | 
+[[Home|1]] 
+[[Design_Decisions|2]] 
+['''3'''] 
+[[Context_Management_Building_Block|4]] 
+[[AAL Space Manager Tools|5]] 
+[[RulesAndProviders|6]] 
+| </span> <span style="font-size: small"> 
+[[Context_Management_Building_Block|next >>]]</span>
+<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download Context Expert Group wiki pages as a PDF book]</p>
+
+<font size="6">Context Modelling in universAAL</font>
+
+
+__TOC__
+
+
+==Black box description==
+According to D1.3C(IV) the full Context Management building block should "''...provide for adequate communication ... between providers and consumers of context data, according to a common model for the representation of such information.''" This "common model" in which information is represented is what the Context Modelling consists of. Because of the design decisions, it also includes User Model, and thus it also covers this part as described in D1.3C(IV): "''Manages shared data representing user preferences and characteristics, ... It will be necessary to provide a model for representing such shared data.''" Finally D1.3C(IV) describes the Model Extensions as "''Additional pluggable components that add new representations of data, new information model items, vocabulary and descriptions ...''". This represents additions of new domains to the Context Model. In fact in the concrete architecture they are treated the same (context model + user model + model extensions). The essence and functionality remains unchanged and the architecture is not altered. D1.3D maintains these concepts.
+
+Therefore we have that data representation is handled by means of ontologies. The ontologies will follow an OWL-like approach: concepts are represented like classes, which inherit from other and have properties that link to other ones, and the properties are concepts themselves. There will be an ontology for Context domain, another for User domain, and then the possibility to add further ontologies modelling domains as they are needed:
+
+* The '''Context''' domain represents how the data is shared: The Context Events (and their metadata). We decided before that Context is shared using Context Events with the form of S-p-O statements. Subject and Object can be any ontology concept of the available domains, but must be linked through one of the Subject´s properties, acting as the predicate. This is what the publishers push to the bus and the subscribers get from it in the "push" feature required for Context Management (to be explained in its section).
+
+* The '''User''' domain represents user preferences and characteristics. Because it is already a "data domain", not a "metamodel" like the Context model, it can be regarded as a basic Model Extension.
+
+* The '''Extensions''' represent any other domain that can be added further, although some basic domains will be provided by default. 
+
+These default domains (required by management components at lower or equal layers) together with the user and context models are mandatory in all nodes, and are called the "Upper Ontology", because all further domains will build on top of these.
+
+When adding new domains, these must be able to be added after the setup of the platform. These extensions should be loadable at runtime without the need of restarting the platform, although it is not mandatory. What is mandatory is that at least it is enough with stopping the platform, adding the new models, and restart the platform, without needing to re-compile or re-write any code of platform components. All other models are optional and considered as model extensions, even if they are required by upper components that are mandatory.
+
+Finally take into account that the strategy towards data representation and how this and its ontologies are implemented is handled by the Middleware group. Here only the representation of context information is addressed.
+
+==Requirements==
+* '''RC1_TR5''' ''Uncertain Context Information:'' The system shall provide a framework for handling of uncertain and imprecise context information.
+* '''RC1_TR6''' ''Context Model:'' The system shall provide a shared, extendable, formal and human-readable context model based on a well-defined context modeling language.
+* '''RC1_TR7''' ''Context Information Domains:'' The system shall include context information capturing user profiles, vital signs, device status information, user location, user id, health status information and user activities.
+* '''RC1_TR8''' ''Conflicting Context Information:'' The system shall provide means for resolving conflicting context information coming from different context sources.
+
+===Related Requirements===
+* '''RC4_R3''' ''Enabling semantic interoperability:'' The reference architecture shall define a framework that enables semantic interoperability.
+* '''RC4_TR2''' ''Service Description:'' The service infrastructure shall support service description based on a shared, formal and explicit domain model.
+* '''RC6_R2''' ''Provision and Collection of User Profile Information and AAL Space Profile Information:'' The Reference Architecture shall define what information about the user of an AAL System and the AAL Space is needed.
+
+==Design decisions==
+'''Note:''' for understanding the theoretical basis of the design decisions, please refer to [http://forge.universaal.org/gf/project/uaal_context/docman/?action=DocmanFileEdit&id=11 this paper], especially the following sections are still very much valid for getting the big picture related to context management in universAAL, although the paper was written during the preceding project PERSONA:
+* High-level requirements: four bullets in the very end of section [http://forge.universaal.org/gf/download/docmanfileversion/14/525/CASF1.pdf 2 Related Work]
+* Section [http://forge.universaal.org/gf/download/docmanfileversion/15/526/CASF2.pdf 3.2 Basic Concepts]
+* Section [http://forge.universaal.org/gf/download/docmanfileversion/16/527/CASF3.pdf 3.3 The Role of the Middleware]
+* Section [http://forge.universaal.org/gf/download/docmanfileversion/17/528/CASF4.pdf 3.5 Special Components]
+===Particularities of sharing context events===
+To provide context information to the system (to the rest of interested peers), such information must be properly built into a Context Event. The first and most important step is building the Subject-predicate-Object statement. It is possible to include more statements (more properties with more values) to both Subject and Object to describe them further, and pack these into the event, but only the statement linking Subject, predicate and Object can be considered relevant and its transmission is 100% assured.
+
+This means that when building an event that states User-isInLocation-Kitchen this statement is the only relevant information that the provider wants to transmit, and the only one that can be extracted for certain by a subscriber. It is possible to add further statements describing the User or the Kitchen (like the user name or the kitchen temperature) that could be packed within the event "embedded" in the Subject or Object but there is no guarantee by the bus that this information is going to be delivered, as it depends on other factors like serialization level.
+
+Once the main statement S-p-O has been built, a set of metadata can be added to the Event, like the Timestamp, the Provider information, the confidence and temporal validity.
+
+Regarding the Context Provider Information, it is an ontological description of the provider (the concepts of Provider and Provider Type are included as part of the Context model domain). It can be used as part of the subscription patterns (see below) or later in the storage and querying, to discriminate between providers of information (provenance). The Timestamp defines the exact time at which the event was sent. The confidence determines how reliable the information is, and finally the temporal validity declares for how long this information is to be considered valid.
+
+===Subscribing for context via context event patterns===
+To receive Context Events, and only the Context Events a Subscriber is interested in, it must register to the publish/subscribe mechanism with a certain set of Event Patterns. Patterns describe limitations and restrictions over Events, describing what Events will match our interests. Any part of the event can be restricted to the Subscriber interest, and those not restricted are regarded as wildcard. Thus it is possible to receive only events with a certain type of subject, from a certain provider, or with a confidence  greater than certain value.
+
+It is also possible to define restrictions on Subject and Object over additional properties that are not the predicate that links them, but it must be taken into account the particularities of this commented above. This is also an issue when receiving the events, because a Subscriber could try to extract such additional information, but there is no certainty that this has been included, unless it has been explicitly stated in the subscription patterns.
+
+===The Context Bus artifact and the metamodel ontology===
+All the Context metamodel described above (Context Events, Patterns, Metadata and so on) is implemented in the Context Bus artifact, which takes care of the brokerage part of the Context Management. This is because the Context metamodel is inherent to the operation of the brokerage (the bus). The information of this artifact however can be found in the [[Context_Management_Building_Block#Context_brokerage:_The_context_bus|Context Management]] section.
+
+===Division into components===
+The models ("Upper Ontology" context, user... but also any other) themselves are represented by ontologies, each describing a domain. These ontology domains will be addressed here as "components", and each of them can be implemented in an artifact. It is a convenient way to isolate domains per artifact. However other ontology artifacts are created for universAAL for different purposes. The actual artifacts being used are reported in the ontologies project wiki page: http://forge.universaal.org/wiki/ontologies:Home, which includes both the "Upper Ontology" and the rest of extensions. Note as well that the ontologies do not provide features on their own, because they are just a model. The features represented here mean the sub-domains or concepts each ontology models. In this section only the domains of the "Upper Ontology" will be presented.
+
+'''Note:''' ''The development agendas shown in the next sections describing the Upper Ontology list the development that has already finished. However, the initial set of ontologies introduced here can be modified (change, replacement, extension, deprecation) depending on the demands in all other development threads in universAAL. This is a continuous maintenance task, listed as the last point in each agenda. The development agendas of the other ontologies (the extensions) are responsibility of whatever component introduced (needed) them.''
+
+<!-- old links
+[[uaal context:RDF Serializer|'''mw.data.serialization''']]: It is in charge of serializing and de-serializing ontological data of the models through the buses of the middleware (this is a redirect to content of the middleware expert group). 
+[[uaal context:Jena Conversion|'''ctxt.jena.converter''']]: This artifact converts ontological models managed by Jena into Java classes representations and vice-versa.
+-->
+
+==Physical World ontology==
+===Black box description===
+This is the upper ontology defining the most general concepts from the physical world as opposed to the virtual realm. It is in fact the "root" for any ontology extension that wants to model physical things (Remember that the actual root for '''all''' ontologies in uAAL is in the Middleware expert group data representation artifacts).
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Physical World Ontology''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.ontology / ont.phWorld
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ontology/ont.phWorld/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/ontologies/trunk/physical.world ''<svn>''/ontologies/trunk/physical.world]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/ontologies/org.universAAL.ontology$ont.phWorld ''<ci-ontologies>''/org.universAAL.ontology$ont.phWorld]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/ontologies/site/ont.phWorld/apidocs/index.html ''<ci-ontologies>''/site/ont.phWorld/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ontology/ont.phWorld ''<maven-release-ontology>''/ont.phWorld]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ontology/ont.phWorld ''<maven-snapshots-ontology>''/ont.phWorld]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| [http://universaal.org/images/stories/deliverables/d2.3-d.pdf D2.3D(III)]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| http://forge.universaal.org/wiki/ontologies:Physical_World <br/>Enterprise Architect: 10- Context View/WP2 subsection/ontologies/ont.phWorld
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+| http://forge.universaal.org/wiki/ontologies:Physical_World
+|-
+|}
+
+===Requirements===
+* See this building block requirements.
+
+===Features===
+The physical world ontology models the following domains:
+* Physical things, root device concepts
+* Location, address, indoor, outdoor, position
+* Shapes, geometry
+
+===Design decisions & specification===
+When importing to universAAL, we started to split the original artefact of PERSONA into several smaller ontology modules to be able to work on their improvement more effectively while supporting a better management of ontological dependencies (e.g., generally resolving the possible problems with cyclic references) and facilitating the efficient deployment of ontology modules. Many of these modules are new developments for uAAL inspired from several sources. All of them can be found on the [http://forge.universaal.org/wiki/ontologies:Home ontologies page]. Also some of the domains of phWorld were re-implemented when the code from PERSONA was not proficient.
+
+===Implementation===
+====Initial implementation from selected input projects====
+The initial implementation was taken for the PERSONA Context Awareness Support ontology: an eclectic set of ontology domains, such as the most basic "physical thing" concepts, like Device, and other general domains such as location or address.
+
+====Work division====
+* Lead: Fraunhofer IGD
+* Support: FZI, UPVLC
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+| Split contents into separate artifacts per domain if appropriate.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+| Install and configure the artifact with the available platform for uaal.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+| Perform tests and measure performance of components using it.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+| Identify missing requirements, concepts and properties and implement the most urgent/mandatory ones.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Perform tests and measure performance of components using it.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Complete the missing documentation and finalize the integration with the final components (if needed).
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Decide about which location ontology to use in universAAL.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M16
+| Complete the modularization task for all parts of the PERSONA artefacts casf.ont, casf.ont.ext.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| Adapt the existing ontologies to the changes planned by the middleware group for mw.data.representation, improve them (e.g., add the ‘Service’ classes), and complete their documentation.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+| Continuously add new ontologies as need arises.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | continuous
+|-
+|}
+
+===Test cases===
+* All tests of context management related components must use, as much as possible, this component for their tests.
+* Check with developers how easy it is to instantiate information with this ontology.
+* If possible, check the advantages of having different included domains in splitted artifacts.
+* Check that the artifact correctly registers all its concepts to the data representation.
+
+==Unit ontology==
+===Black box description===
+This ontology represents the different units of measurement in universAAL, such as units or dimensions. Since this is a common concept that can be used by any other extending ontology, it is considered part of the Upper Ontology.
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Unit Ontology''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.ontology / ont.unit
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ontology/ont.unit/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/ontologies/trunk/unit ''<svn>''/ontologies/trunk/ont.unit]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/ontologies/org.universAAL.ontology$ont.unit ''<ci-ontologies>''/org.universAAL.ontology$ont.unit]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/ontologies/site/ont.unit/apidocs/index.html ''<ci-ontologies>''/site/ont.unit/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ontology/ont.unit ''<maven-release-ontology>''/ont.unit]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ontology/ont.unit ''<maven-snapshots-ontology>''/ont.unit]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| http://forge.universaal.org/wiki/ontologies:Unit
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+| http://forge.universaal.org/wiki/ontologies:Unit
+|-
+|}
+
+===Requirements===
+* See this building block requirements.
+
+===Features===
+The unit ontology models the following domains:
+
+*Measurement Units, Multipliers and Unit Systems concepts.
+
+===Design decisions & specification===
+The design that came from PERSONA was not satisfactory and a new one was addressed, taking into account several standards as inspiration and addressing a sound ontological design. Also it was decided to separate the Unit concepts domain from the Measurement concepts domain, and, although they are related, they are now implemented in two different artifacts.
+
+===Implementation===
+====Initial implementation from selected input projects====
+In PERSONA it was integrated in the CASF ontology, together with physical world concepts, but it was not completely developed and had a different design.
+====Work division====
+* Lead: <!--Fraunhofer IGD-->UPM
+* Support: Fraunhofer IGD, FZI, UPVLC
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+| Split contents into separate artifacts per domain if appropriate.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+| Install and configure the artifact with the available platform for universAAL.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+| Perform tests and measure performance of components using it.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+| Identify missing requirements, concepts and properties and implement the most urgent/mandatory ones.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Perform tests and measure performance of components using it.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Complete the missing documentation and finalize the integration with the final components (if needed).
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M16
+| Complete the modularization task for all parts of the PERSONA artefacts casf.ont, casf.ont.ext.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| Adapt the existing ontologies to the changes planned by the middleware group for mw.data.representation, improve them (e.g., add the 'Service' classes), and complete their documentation.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M22
+| Separate Unit concepts from Measurement Ontology
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+| Continuously add new ontologies as need arises.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | continuous
+|-
+|}
+
+===Test cases===
+* All tests of context management related components must use, as much as possible, this component for their tests.
+* Check with developers how easy it is to instantiate information with this ontology.
+* Check that the artifact correctly registers all its concepts to the data representation.
+
+==Measurement ontology==
+===Black box description===
+This ontology represents the different measurement capabilities in universAAL, such as measurement, signal or measurement error. Since this is a common concept that can be used by any other extending ontology, it is considered part of the Upper Ontology.
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Measurement Ontology''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.ontology / ont.measurement
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ontology/ont.measurement/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/ontologies/trunk/ont.measurement ''<svn>''/ontologies/trunk/ont.measurement]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/ontologies/org.universAAL.ontology$ont.measurement ''<ci-ontologies>''/org.universAAL.ontology$ont.measurement]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/ontologies/site/ont.measurement/apidocs/index.html ''<ci-ontologies>''/site/ont.measurement/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ontology/ont.measurement ''<maven-release-ontology>''/ont.measurement]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ontology/ont.measurement ''<maven-snapshots-ontology>''/ont.measurement]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| http://forge.universaal.org/wiki/ontologies:Measurement <br/>Enterprise Architect: 10- Context View/WP2 subsection/ontologies/ont.measurement
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+| http://forge.universaal.org/wiki/ontologies:Measurement
+|-
+|}
+
+===Requirements===
+* See this building block requirements.
+
+===Features===
+The measurement ontology models the following domains:
+
+*Concepts covering the measurement of dimensions.
+
+===Design decisions & specification===
+The design that came from PERSONA was not satisfactory and a new one was evolved from it, addressing a sound ontological design. Also it was decided to separate the Measurement concepts domain from the Unit concepts domain, and, although they are related, they are now implemented in two different artifacts.
+
+===Implementation===
+====Initial implementation from selected input projects====
+In PERSONA it was integrated in the CASF ontology, together with physical world concepts, but it was not completely developed and had a preliminary design.
+====Work division====
+* Lead: <!--Fraunhofer IGD-->UPM
+* Support: Fraunhofer IGD, FZI, UPVLC
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+| Split contents into separate artifacts per domain if appropriate.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+| Install and configure the artifact with the available platform for universAAL.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+| Perform tests and measure performance of components using it.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+| Identify missing requirements, concepts and properties and implement the most urgent/mandatory ones.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Perform tests and measure performance of components using it.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Complete the missing documentation and finalize the integration with the final components (if needed).
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M16
+| Complete the modularization task for all parts of the PERSONA artefacts casf.ont, casf.ont.ext.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| Adapt the existing ontologies to the changes planned by the middleware group for mw.data.representation, improve them (e.g., add the 'Service' classes), and complete their documentation.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+| Continuously add new ontologies as need arises.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | continuous
+|-
+|}
+
+===Test cases===
+* All tests of context management related components must use, as much as possible, this component for their tests.
+* Check with developers how easy it is to instantiate information with this ontology.
+* Check that the artifact correctly registers all its concepts to the data representation.
+
+==Profiling ontology==
+===Black box description===
+The profiling ontology covers the concepts needed originally by the User Model building block, but adds a twist to its final purpose. Not only it models users and their characteristics, but also any other basic concept which characteristics are of interest to the universAAL platform: The AAL Services and the AAL Space themselves. This way the ontology is dedicated to model profiles of entities that can be further described through these profiles and further sub-profiles.
+<!-- old link [[uaal context:Profiling Ontology|'''ont.profile''']]: Java representation of the profiling ontology, including all the user-related data.-->
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Profiling Ontology''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.ontology / ont.profile
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ontology/ont.profile/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/ontologies/trunk/ont.profile ''<svn>''/ontologies/trunk/ont.profile]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/ontologies/org.universAAL.ontology$ont.profile ''<ci-ontologies>''/org.universAAL.ontology$ont.profile]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/ontologies/site/ont.profile/apidocs/index.html ''<ci-ontologies>''/site/ont.profile/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ontology/ont.profile ''<maven-release-ontology>''/ont.profile]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ontology/ont.profile ''<maven-snapshots-ontology>''/ont.profile]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| http://forge.universaal.org/wiki/ontologies:Profile <br/>Enterprise Architect: 10- Context View/WP2 subsection/ontologies/ont.profile
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+| http://forge.universaal.org/wiki/ontologies:Profile
+|-
+|}
+
+===Requirements===
+* See this building block requirements.
+
+===Features===
+The profiling ontology models the following domains:
+
+* Profilable entities, Users, AAL Spaces, AAL Services
+* Specific extendible profiles for entities
+* Extendible sub-profiles for profiles
+
+===Design decisions & specification===
+User model depends greatly on the implemented platform and thus must be completely developed to match 100% the needs of universAAL. That means that the user model must be designed to enable interactions with uStore, for instance, or connect profiles among AAL Spaces. There have been 3 different kind of profiles identified, the user profile (defining the users of the system), the AAL Space profile (defining the appliances, capabilities and software in the environment) and the AAL Service profile (describing an AAL Service details). These profiles must be harmonised and be fully compatible, as they are a key feature to be used for the proper configuration and operation of the platform.
+
+For this reason the definition of the user model (and its profile) is a coordinated task with WP3. From this Work Package, an initial new design was defined representing the basic stakeholders of universAAL that could have a profile as well as the other concepts that needed profiles (the AAL Space and the AAL Service). A hierarchy of profiles and sub-profiles was determined as well. However the appearance of the new implementation of the data representation required a revised design of this initial proposal. Finally it was simplified to represent the basic concepts that can have a profile, and the basic abstract representation of the associated profiles.
+
+These profiles and sub-profiles are mostly empty, with only basic characteristic or parameter to define the profilable entities that can have them. Extra parameters will have to be defined later and added via the extension capability of the new data representation. If some of these parameters come to be considered thoroughly used and stable, it can be decided to include them by default in the profiling ontology itself.
+
+===Implementation===
+====Initial implementation from selected input projects====
+In PERSONA the profiling ontology contained all data related to user model. It was based on the CASF ontology and defined multiple user types and accordingly profiles, each with specific additional information such as identification, preferences, impairments and illnesses. It was completely abandoned and a new Profiling ontology was created following the design decisions. The previous implementation can be found in [[uaal context:Profiling Ontology|this wiki]].
+
+====Work division====
+* Lead: <!--Fraunhofer IGD-->UPVLC
+* Support: Fraunhofer IGD, FZI<!--, UPVLC-->
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+| Install and configure the artifact with the available platform for uaal.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+| Perform tests and measure performance of components using it.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+| Identify missing requirements, concepts and properties and implement the most urgent/mandatory ones.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Perform tests and measure performance of components using it.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Complete the missing documentation and finalize the integration with the final components (if needed).
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| Stabilize the user model and adapt to the changes planned by the middleware group for mw.data.representation, improve them (e.g., add the 'Service' classes), and complete their documentation.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+| Continuously add new ontologies as need arises.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | continuous
+|-
+|}
+
+===Test cases===
+* All tests of context management related components must use, as much as possible, this component for their tests.
+* Check with developers how easy it is to instantiate information with this ontology.
+* Check that the artifact correctly registers all its concepts to the data representation.
+
+== Chapters ==
+
+*[[Home|1 - Introduction to the Context Management Expert Group]]
+*[[Design_Decisions|2 - General Design Decisions from Consolidation Process]]
+*[[Context_Modeling_Building_Block|3 - Context Modelling in universAAL]] 
+*[[Context_Management_Building_Block|4 - Context Management in universAAL]] 
+*[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
+*[[RulesAndProviders|6 - Platform Information Rules and Providers]]

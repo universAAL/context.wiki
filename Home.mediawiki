@@ -1,0 +1,115 @@
+<span style="font-size: small">
+<< prev 
+</span> <span style="font-size: medium"> | 
+['''1'''] 
+[[Design_Decisions|2]] 
+[[Context_Modeling_Building_Block|3]]  
+[[Context_Management_Building_Block|4]] 
+[[AAL Space Manager Tools|5]] 
+[[RulesAndProviders|6]] 
+| </span> <span style="font-size: small"> 
+[[Design_Decisions|next >>]]</span>
+<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download Context Expert Group wiki pages as a PDF book]</p>
+
+<font size="6">Introduction to the Context Management Expert Group</font>
+
+
+__TOC__
+
+==ID Card==
+{| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Context''
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
+| http://forge.universaal.org/gf/project/uaal_context/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | SVN Root Repository
+| http://forge.universaal.org/svn/uaal_context
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
+| http://forge.universaal.org/wiki/Home
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
+| http://forge.universaal.org/gf/project/uaal_context/tracker/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forums
+| http://forge.universaal.org/gf/project/uaal_context/forum/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| http://depot.universaal.org/hudson/job/context/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| http://depot.universaal.org/hudson/job/context/site/ctxt.pom/apidocs/index.html
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| http://depot.universaal.org/maven-repo/releases/org/universAAL/context/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/
+|}
+
+==Definition==
+The context group deals with the provision of context information: the information that represents the situation of the environment and the user(s). In general, context information can be used by applications to adapt themselves to the current situation and provide a tailored service, or to know about some characteristics of the physical world.
+
+==Relationship to the Concrete Architecture==
+This group covers several building blocks of the architecture. The following figure represents which building blocks are related to the context expert group (highlighted ones). It can be noted that the context group covers more blocks than other groups usually do.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/context/archContextHighlight.jpg|800px]]
+
+Take into account that these blocks are only the initial arrangement as defined in the concrete architecture. In an ongoing process of architectural design, the blocks have been rearranged. These changes have only been organizational, and have no influence on the roles of the blocks: the building blocks were reordered in preparation of the concrete implementation, as depicted below.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/context/archContextNewBlocks.jpg|700px]]
+
+It will be these blocks the ones used to structure the work of the expert group, and the content of this documentation.
+
+==Concerns & Requirements==
+These are the requirements related to context as of D1.2D. This is only for information purposes. To see how these, and also others related to other groups, are addressed by the context expert group blocks, refer to each specific block section and its implementation.
+
+* '''RC1_R1''' ''Easy Access to Context Information:'' The Reference Architecture shall define a way for software applications that provide services to the end user to access context information.
+* '''RC1_R2''' ''Provision of Useful Context Information:'' The Reference Architecture shall define a way to provide context information that is useful for services to adapt themselves according to the needs, preferences and situation of the user.
+* '''RC1_TR1''' ''Context Information API:'' The system shall provide a publish-subscribe and query-response API.
+* '''RC1_TR2''' ''Reasoning API:'' The system shall provide a reasoning framework for semantic abstraction from low-level sensor information to high-level AP-centric information.
+* '''RC1_TR3''' ''Reasoning Extendibility:'' The system shall allow for integration of several different context reasoning mechanisms based on different algorithm types.
+* '''RC1_TR4''' ''Context History:'' The system shall provide access to past/historic context information.
+* '''RC1_TR5''' ''Uncertain Context Information:'' The system shall provide a framework for handling of uncertain and imprecise context information.
+* '''RC1_TR6''' ''Context Model:'' The system shall provide a shared, extendable, formal and human-readable context model based on a well-defined context modeling language.
+* '''RC1_TR7''' ''Context Information Domains:'' The system shall include context information capturing user profiles, vital signs, device status information, user location, user id, health status information and user activities.
+* '''RC1_TR8''' ''Conflicting Context Information:'' The system shall provide means for resolving conflicting context information coming from different context sources.
+
+== Chapters ==
+
+*[[Home|1 - Introduction to the Context Management Expert Group]]
+*[[Design_Decisions|2 - General Design Decisions from Consolidation Process]]
+*[[Context_Modeling_Building_Block|3 - Context Modelling in universAAL]] 
+*[[Context_Management_Building_Block|4 - Context Management in universAAL]] 
+*[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
+*[[RulesAndProviders|6 - Platform Information Rules and Providers]]
+
+<!-- old links:
+*[[Profiling_Building_Block|Profiling in universAAL]] 
+
+[http://forge.universaal.org/wiki/Context_Modeling_Building_Block Context Modeling]
+[http://forge.universaal.org/wiki/Context_Management_Building_Block Context Management (CM)]
+[http://forge.universaal.org/wiki/Profiling_Building_Block Profiling]
+[http://forge.universaal.org/wiki/rulesAndProviders Common Context Rules and Providers]
+[http://forge.universaal.org/wiki/AAL_Space_Manager_Tools Admin Tools]
+
+1st set
+
+* [[uaal context:Context Management Building Block|Context Management]]
+* [[uaal context:Context Modeling Building Block|Context Model and Extensions]]
+* [[uaal context:Context Storage Building Block|Context Storage]]
+* [[uaal context:Generic Reasoner Building Block|Generic Reasoner]]
+
+2nd set
+
+* [[uaal context:Profiling Building Block|Profiling Component]]
+* [[uaal context:Common Up-lifters & Providers Building Blocks|Common Up-lifters & Providers]]
+* [[uaal context:Automatic Situational Assistance Building Blok|Automatic Situational Assistance]]
+* [[uaal context:Common Rules Building Block|Common Rules]]
+* [[AAL_Space_Manager_Tools|AAL Space Manager Tools]]
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/context/contextBlocksSWuAAL.jpg]]
+
+-->

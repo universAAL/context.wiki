@@ -1,0 +1,27 @@
+== Black-box description ==
+This artefact has been imported but may not be required in the end because the performance of the Jena database for RDF data was not satisfactory. However, it serves as a placeholder for design decision about the new RDF database and the associated data conversion (in both directions) among the middleware implementation of RDF+OWL and the target model, no matter which other existing implementation is taken. If the expert group decides to implement its own database model from scratch, the effort needed for the implementation of the new database model (while having the middleware implementation of RDF+OWL in mind) substitutes the development effort for a new conversion.
+
+== Responsible partner(s) ==
+Lead: ITACA (1.5PM)
+
+Optional Support: FZI, UPM
+
+== Development agenda ==
+* 02/14/2011-02/20/2011: Decide if we maintain this artifact for uAAL.
+* 02/21/2011-02/27/2011: Install and configure the artifact with the available platform for uaal.
+* 02/28/2011-03/06/2011: Perform tests and measure performance of components using it.
+* 03/07/2011-03/27/2011: Identify missing requirements, concepts and properties and implement the most urgent/mandatory ones.
+* 04/04/2011-04/10/2011: Perform tests and measure performance of components using it.
+* 04/11/2011-04/24/2011: Complete the missing documentation and finalize the integration with the final components (if needed).
+* M18: Finalize design decisions on the RDF database with SPARQL engine (contribution by ENT, Fh-IGD, and UPM)
+* M21: perform the resulted development task (either an own DB schema with own implementation for working with the DB, or a new conversion software)
+
+== Current Status ==
+The module for converting the middleware implementation of RDF+OWL to Jena implementation and vice versa. Both are Java implementations but not compatible. The Jena implementation was needed because of using the Jena database for persistent storage of context events. The middleware had avoided using Jena implementation because it is too complete and general-purpose and hence too big with many features not needed at all. The middleware implementation was very compact, targeted towards specific needs, and also runs under Java 1.3 without the need for external libraries.
+
+== Artefact description ==
+The artifact contains two packages, one with the interface of the parser and the other with thte activator and the implementation.
+
+== Testcases ==
+* All tests of context management related components must use this component for their tests.
+* Test how much delay this component introduces and try with other alternatives.
