@@ -1,9 +1,9 @@
 <span style="font-size: small">
-[[Context_Modeling_Building_Block|<< prev]] 
+[[Context Modeling Building Block|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
-[[Design_Decisions|2]] 
-[[Context_Modeling_Building_Block|3]] 
+[[Design Decisions|2]] 
+[[Context Modeling Building Block|3]] 
 ['''4''']  
 [[AAL Space Manager Tools|5]] 
 [[RulesAndProviders|6]] 
@@ -65,7 +65,7 @@ This building block can be decomposed into several others grouped as a result fr
 -->
 
 ==Context brokerage: the context bus==
-<!-- old links [[Context_Bus|'''mw.bus.context''']]-->
+<!-- old links [[Context Bus|'''mw.bus.context''']]-->
 ===Black box description===
 The Context Bus is built on the middleware providing publish-subscribe mechanism for peers of the AAL Space where they can forward Context Events, built with ontological descriptions. Artefacts deliver these events by extending the abstract class ContextPublisher and using its event publishing capabilities; they can register for listening to events based on patterns by extending the abstract class ContextSubscriber and using the provided subscription mechanism.
 
@@ -685,8 +685,8 @@ The intital implementation, coming from PERSONA, can be observed in this [[uaal 
 == Chapters ==
 
 *[[Home|1 - Introduction to the Context Management Expert Group]]
-*[[Design_Decisions|2 - General Design Decisions from Consolidation Process]]
-*[[Context_Modeling_Building_Block|3 - Context Modelling in universAAL]] 
-*[[Context_Management_Building_Block|4 - Context Management in universAAL]] 
+*[[Design Decisions|2 - General Design Decisions from Consolidation Process]]
+*[[Context Modeling Building Block|3 - Context Modelling in universAAL]] 
+*[[Context Management Building Block|4 - Context Management in universAAL]] 
 *[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
 *[[RulesAndProviders|6 - Platform Information Rules and Providers]]

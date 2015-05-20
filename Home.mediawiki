@@ -2,13 +2,13 @@
 << prev 
 </span> <span style="font-size: medium"> | 
 ['''1'''] 
-[[Design_Decisions|2]] 
-[[Context_Modeling_Building_Block|3]]  
-[[Context_Management_Building_Block|4]] 
+[[Design Decisions|2]] 
+[[Context Modeling Building Block|3]]  
+[[Context Management Building Block|4]] 
 [[AAL Space Manager Tools|5]] 
 [[RulesAndProviders|6]] 
 | </span> <span style="font-size: small"> 
-[[Design_Decisions|next >>]]</span>
+[[Design Decisions|next >>]]</span>
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download Context Expert Group wiki pages as a PDF book]</p>
 
 <font size="6">Introduction to the Context Management Expert Group</font>
@@ -79,20 +79,20 @@ These are the requirements related to context as of D1.2D. This is only for info
 == Chapters ==
 
 *[[Home|1 - Introduction to the Context Management Expert Group]]
-*[[Design_Decisions|2 - General Design Decisions from Consolidation Process]]
-*[[Context_Modeling_Building_Block|3 - Context Modelling in universAAL]] 
-*[[Context_Management_Building_Block|4 - Context Management in universAAL]] 
+*[[Design Decisions|2 - General Design Decisions from Consolidation Process]]
+*[[Context Modeling Building Block|3 - Context Modelling in universAAL]] 
+*[[Context Management Building Block|4 - Context Management in universAAL]] 
 *[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
 *[[RulesAndProviders|6 - Platform Information Rules and Providers]]
 
 <!-- old links:
-*[[Profiling_Building_Block|Profiling in universAAL]] 
+*[[Profiling Building Block|Profiling in universAAL]] 
 
-[http://forge.universaal.org/wiki/Context_Modeling_Building_Block Context Modeling]
-[http://forge.universaal.org/wiki/Context_Management_Building_Block Context Management (CM)]
-[http://forge.universaal.org/wiki/Profiling_Building_Block Profiling]
+[http://forge.universaal.org/wiki/Context Modeling Building Block Context Modeling]
+[http://forge.universaal.org/wiki/Context Management Building Block Context Management (CM)]
+[http://forge.universaal.org/wiki/Profiling Building Block Profiling]
 [http://forge.universaal.org/wiki/rulesAndProviders Common Context Rules and Providers]
-[http://forge.universaal.org/wiki/AAL_Space_Manager_Tools Admin Tools]
+[http://forge.universaal.org/wiki/AAL Space Manager Tools Admin Tools]
 
 1st set
 
@@ -107,7 +107,7 @@ These are the requirements related to context as of D1.2D. This is only for info
 * [[uaal context:Common Up-lifters & Providers Building Blocks|Common Up-lifters & Providers]]
 * [[uaal context:Automatic Situational Assistance Building Blok|Automatic Situational Assistance]]
 * [[uaal context:Common Rules Building Block|Common Rules]]
-* [[AAL_Space_Manager_Tools|AAL Space Manager Tools]]
+* [[AAL Space Manager Tools|AAL Space Manager Tools]]
 
 
 [[https://raw.githubusercontent.com/wiki/universAAL/context/contextBlocksSWuAAL.jpg]]

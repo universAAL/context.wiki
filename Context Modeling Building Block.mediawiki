@@ -1,14 +1,14 @@
 <span style="font-size: small">
-[[Design_Decisions|<< prev]] 
+[[Design Decisions|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
-[[Design_Decisions|2]] 
+[[Design Decisions|2]] 
 ['''3'''] 
-[[Context_Management_Building_Block|4]] 
+[[Context Management Building Block|4]] 
 [[AAL Space Manager Tools|5]] 
 [[RulesAndProviders|6]] 
 | </span> <span style="font-size: small"> 
-[[Context_Management_Building_Block|next >>]]</span>
+[[Context Management Building Block|next >>]]</span>
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download Context Expert Group wiki pages as a PDF book]</p>
 
 <font size="6">Context Modelling in universAAL</font>
@@ -66,7 +66,7 @@ To receive Context Events, and only the Context Events a Subscriber is intereste
 It is also possible to define restrictions on Subject and Object over additional properties that are not the predicate that links them, but it must be taken into account the particularities of this commented above. This is also an issue when receiving the events, because a Subscriber could try to extract such additional information, but there is no certainty that this has been included, unless it has been explicitly stated in the subscription patterns.
 
 ===The Context Bus artifact and the metamodel ontology===
-All the Context metamodel described above (Context Events, Patterns, Metadata and so on) is implemented in the Context Bus artifact, which takes care of the brokerage part of the Context Management. This is because the Context metamodel is inherent to the operation of the brokerage (the bus). The information of this artifact however can be found in the [[Context_Management_Building_Block#Context_brokerage:_The_context_bus|Context Management]] section.
+All the Context metamodel described above (Context Events, Patterns, Metadata and so on) is implemented in the Context Bus artifact, which takes care of the brokerage part of the Context Management. This is because the Context metamodel is inherent to the operation of the brokerage (the bus). The information of this artifact however can be found in the [[Context Management Building Block#Context brokerage: The context bus|Context Management]] section.
 
 ===Division into components===
 The models ("Upper Ontology" context, user... but also any other) themselves are represented by ontologies, each describing a domain. These ontology domains will be addressed here as "components", and each of them can be implemented in an artifact. It is a convenient way to isolate domains per artifact. However other ontology artifacts are created for universAAL for different purposes. The actual artifacts being used are reported in the ontologies project wiki page: http://forge.universaal.org/wiki/ontologies:Home, which includes both the "Upper Ontology" and the rest of extensions. Note as well that the ontologies do not provide features on their own, because they are just a model. The features represented here mean the sub-domains or concepts each ontology models. In this section only the domains of the "Upper Ontology" will be presented.
@@ -507,8 +507,8 @@ In PERSONA the profiling ontology contained all data related to user model. It w
 == Chapters ==
 
 *[[Home|1 - Introduction to the Context Management Expert Group]]
-*[[Design_Decisions|2 - General Design Decisions from Consolidation Process]]
-*[[Context_Modeling_Building_Block|3 - Context Modelling in universAAL]] 
-*[[Context_Management_Building_Block|4 - Context Management in universAAL]] 
+*[[Design Decisions|2 - General Design Decisions from Consolidation Process]]
+*[[Context Modeling Building Block|3 - Context Modelling in universAAL]] 
+*[[Context Management Building Block|4 - Context Management in universAAL]] 
 *[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
 *[[RulesAndProviders|6 - Platform Information Rules and Providers]]

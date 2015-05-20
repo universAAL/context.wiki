@@ -1,11 +1,11 @@
 <span style="font-size: small">
-[[AAL_Space_Manager_Tools|<< prev]] 
+[[AAL Space Manager Tools|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
-[[Design_Decisions|2]] 
-[[Context_Modeling_Building_Block|3]]  
-[[Context_Management_Building_Block|4]] 
-[[AAL_Space_Manager_Tools|5]]
+[[Design Decisions|2]] 
+[[Context Modeling Building Block|3]]  
+[[Context Management Building Block|4]] 
+[[AAL Space Manager Tools|5]]
 ['''6'''] 
 | </span> <span style="font-size: small"> 
 '''next >>'''</span>
@@ -210,8 +210,8 @@ TBC
 == Chapters ==
 
 *[[Home|1 - Introduction to the Context Management Expert Group]]
-*[[Design_Decisions|2 - General Design Decisions from Consolidation Process]]
-*[[Context_Modeling_Building_Block|3 - Context Modelling in universAAL]] 
-*[[Context_Management_Building_Block|4 - Context Management in universAAL]] 
+*[[Design Decisions|2 - General Design Decisions from Consolidation Process]]
+*[[Context Modeling Building Block|3 - Context Modelling in universAAL]] 
+*[[Context Management Building Block|4 - Context Management in universAAL]] 
 *[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
 *[[RulesAndProviders|6 - Platform Information Rules and Providers]]
