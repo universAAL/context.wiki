@@ -34,7 +34,7 @@ This artifact has been moved into the [[AAL Space Manager Tools|AAL Space Manage
 
 The following are the PERSONA artifacts this ontology was partially derived from:
 
-[[uaal context:Profiling Server|'''prof.server''']]:  The Profiling Server acts as a hub of PERSONA services published in the Service Bus that allows other components and AAL Services to create, get, edit and remove user profile data.
+[[Profiling Server|'''prof.server''']]:  The Profiling Server acts as a hub of PERSONA services published in the Service Bus that allows other components and AAL Services to create, get, edit and remove user profile data.
 
 ===Profile editor (prof.editor)===
 This artifact has been moved into the [[AAL Space Manager Tools|AAL Space Manager Tools]]. Please refer to its page to see the details.

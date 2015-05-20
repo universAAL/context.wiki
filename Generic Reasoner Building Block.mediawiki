@@ -40,4 +40,4 @@ The Generic Reasoner must provide appropriate methods for the management of the 
 * Context.TR 3: The system shall allow for integration of several different context reasoning mechanisms based on different algorithm types.
 
 ==Software Artifacts==
-[[uaal context:Situation Reasoner|'''ctxt.reason.gen''']]:  The PERSONA Situation Reasoner (SR) is a general-purpose reasoner that uses the database of the CHE and infers new contextual info using the logical power of the RDF query language SPARQL. It stores "situation queries" persistently and indexes them based on context events that must trigger their evaluation.
+[[Situation Reasoner|'''ctxt.reason.gen''']]:  The PERSONA Situation Reasoner (SR) is a general-purpose reasoner that uses the database of the CHE and infers new contextual info using the logical power of the RDF query language SPARQL. It stores "situation queries" persistently and indexes them based on context events that must trigger their evaluation.

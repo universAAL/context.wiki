@@ -96,17 +96,17 @@ These are the requirements related to context as of D1.2D. This is only for info
 
 1st set
 
-* [[uaal context:Context Management Building Block|Context Management]]
-* [[uaal context:Context Modeling Building Block|Context Model and Extensions]]
-* [[uaal context:Context Storage Building Block|Context Storage]]
-* [[uaal context:Generic Reasoner Building Block|Generic Reasoner]]
+* [[Context Management Building Block|Context Management]]
+* [[Context Modeling Building Block|Context Model and Extensions]]
+* [[Context Storage Building Block|Context Storage]]
+* [[Generic Reasoner Building Block|Generic Reasoner]]
 
 2nd set
 
-* [[uaal context:Profiling Building Block|Profiling Component]]
-* [[uaal context:Common Up-lifters & Providers Building Blocks|Common Up-lifters & Providers]]
-* [[uaal context:Automatic Situational Assistance Building Blok|Automatic Situational Assistance]]
-* [[uaal context:Common Rules Building Block|Common Rules]]
+* [[Profiling Building Block|Profiling Component]]
+* [[Common Up-lifters & Providers Building Blocks|Common Up-lifters & Providers]]
+* [[Automatic Situational Assistance Building Blok|Automatic Situational Assistance]]
+* [[Common Rules Building Block|Common Rules]]
 * [[AAL Space Manager Tools|AAL Space Manager Tools]]
 
 

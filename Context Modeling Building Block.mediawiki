@@ -74,8 +74,8 @@ The models ("Upper Ontology" context, user... but also any other) themselves are
 '''Note:''' ''The development agendas shown in the next sections describing the Upper Ontology list the development that has already finished. However, the initial set of ontologies introduced here can be modified (change, replacement, extension, deprecation) depending on the demands in all other development threads in universAAL. This is a continuous maintenance task, listed as the last point in each agenda. The development agendas of the other ontologies (the extensions) are responsibility of whatever component introduced (needed) them.''
 
 <!-- old links
-[[uaal context:RDF Serializer|'''mw.data.serialization''']]: It is in charge of serializing and de-serializing ontological data of the models through the buses of the middleware (this is a redirect to content of the middleware expert group). 
-[[uaal context:Jena Conversion|'''ctxt.jena.converter''']]: This artifact converts ontological models managed by Jena into Java classes representations and vice-versa.
+[[RDF Serializer|'''mw.data.serialization''']]: It is in charge of serializing and de-serializing ontological data of the models through the buses of the middleware (this is a redirect to content of the middleware expert group). 
+[[Jena Conversion|'''ctxt.jena.converter''']]: This artifact converts ontological models managed by Jena into Java classes representations and vice-versa.
 -->
 
 ==Physical World ontology==
@@ -404,7 +404,7 @@ In PERSONA it was integrated in the CASF ontology, together with physical world 
 ==Profiling ontology==
 ===Black box description===
 The profiling ontology covers the concepts needed originally by the User Model building block, but adds a twist to its final purpose. Not only it models users and their characteristics, but also any other basic concept which characteristics are of interest to the universAAL platform: The AAL Services and the AAL Space themselves. This way the ontology is dedicated to model profiles of entities that can be further described through these profiles and further sub-profiles.
-<!-- old link [[uaal context:Profiling Ontology|'''ont.profile''']]: Java representation of the profiling ontology, including all the user-related data.-->
+<!-- old link [[Profiling Ontology|'''ont.profile''']]: Java representation of the profiling ontology, including all the user-related data.-->
 
 ===Bundles===
 {| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -458,7 +458,7 @@ These profiles and sub-profiles are mostly empty, with only basic characteristic
 
 ===Implementation===
 ====Initial implementation from selected input projects====
-In PERSONA the profiling ontology contained all data related to user model. It was based on the CASF ontology and defined multiple user types and accordingly profiles, each with specific additional information such as identification, preferences, impairments and illnesses. It was completely abandoned and a new Profiling ontology was created following the design decisions. The previous implementation can be found in [[uaal context:Profiling Ontology|this wiki]].
+In PERSONA the profiling ontology contained all data related to user model. It was based on the CASF ontology and defined multiple user types and accordingly profiles, each with specific additional information such as identification, preferences, impairments and illnesses. It was completely abandoned and a new Profiling ontology was created following the design decisions. The previous implementation can be found in [[Profiling Ontology|this wiki]].
 
 ====Work division====
 * Lead: <!--Fraunhofer IGD-->UPVLC

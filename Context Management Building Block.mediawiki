@@ -60,8 +60,8 @@ These are the components which implementation in terms of software artifacts is 
 <!-- old links
 This building block can be decomposed into several others grouped as a result from the design decisions into:
 * Context Management [this page]
-* [[uaal context:Context Storage Building Block|Context Storage]]
-* [[uaal context:Generic Reasoner Building Block|Generic Reasoner]]
+* [[Context Storage Building Block|Context Storage]]
+* [[Generic Reasoner Building Block|Generic Reasoner]]
 -->
 
 ==Context brokerage: the context bus==
@@ -635,7 +635,7 @@ The expert group believes that there is need for a graphically interactive tool 
 
 ===Implementation===
 ====Initial implementation from selected input projects====
-The intital implementation, coming from PERSONA, can be observed in this [[uaal context:Situation Reasoner|wiki page]]. The updated implementation is based at the new CHE with Sesame at its core. An addition to the previous version it make the functionality of the reasoner available as services and also provides a client to change rules during run-time more easily. More information about the new implementation you can get from this [[uaal context:Situation Reasoner Sesame|wiki page]].
+The intital implementation, coming from PERSONA, can be observed in this [[Situation Reasoner|wiki page]]. The updated implementation is based at the new CHE with Sesame at its core. An addition to the previous version it make the functionality of the reasoner available as services and also provides a client to change rules during run-time more easily. More information about the new implementation you can get from this [[Situation Reasoner Sesame|wiki page]].
 
 ====Work division====
 * Lead: Fraunhofer IGD (1.5PM)

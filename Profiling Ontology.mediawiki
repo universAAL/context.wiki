@@ -14,7 +14,7 @@ Support: FZI
 * 04/11/2011-04/24/2011: Complete the missing documentation and finalize the integration with the final components (if needed).
 
 == Artefact description ==
-The artifact contains three differentiated packages, one with the classes that represent the ontology, other with accessory utilities, and another one with the service ontology definitions for the [[uaal context:Profiling Building Block|Profiling Component]].
+The artifact contains three differentiated packages, one with the classes that represent the ontology, other with accessory utilities, and another one with the service ontology definitions for the [[Profiling Building Block|Profiling Component]].
 
 The pofilng ontology is described here with the UML diagram representing the classes in the artifact with all the properties:
 
