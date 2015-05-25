@@ -9,7 +9,7 @@
 [[RulesAndProviders|6]] 
 | </span> <span style="font-size: small"> 
 [[Design Decisions|next >>]]</span>
-<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download Context Expert Group wiki pages as a PDF book]</p>
+
 
 <font size="6">Introduction to the Context Management Expert Group</font>
 
