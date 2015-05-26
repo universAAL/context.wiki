@@ -1,2 +1,0 @@
-==Definition of Common Rules Building Block==
-The definition comes from D1.3B(III): ''Assuming that the Automatic Situational Assistance from the lower layer provides facilities for dynamic configuration of the system behaviour in reacting and pro-acting, then this building block is serving as a placeholder for such configuration rules that, for instance, define which actions to perform under which conditions.''
