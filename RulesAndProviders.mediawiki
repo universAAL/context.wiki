@@ -106,29 +106,29 @@ The Reliability Reasoner is a specialized version of Situation Reaonser with a s
 The Reliability Reasoner uses the [http://forge.universaal.org/wiki/middleware:Reliability_Building_Block#Artefact_.232_:_Error_Detection_Unit# Error Detection Unit] as the basic component for monitoring system's software components, processes, and processing nodes and reporting errors.  Then the Subscriber module of it is the component which analyses the gathered error reports by detection unit based on diagnosis rules. The Reliability Reasoner Publisher is the component that typically gathers fault reports and publishes the diagnosis decisions into the Context bus.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Reliability Reasoner''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.context / ctxt.reliability.reasoner
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.context/ctxt.reliability.reasoner/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.reliability.reasoner/ ''<svn>''/uaal_context/trunk/ctxt.reliability.reasoner]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.reliability.reasoner/ ''&lt;svn&gt;''/uaal_context/trunk/ctxt.reliability.reasoner]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.reliability.reasoner/ ''<ci-context>''/org.universAAL.context$ctxt.reliability.reasoner]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.reliability.reasoner/ ''&lt;ci-context&gt;''/org.universAAL.context$ctxt.reliability.reasoner]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/context/site/ctxt.reliability.reasoner/apidocs/index.html ''<ci-context>''/site/ctxt.reliability.reasoner/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/context/site/ctxt.reliability.reasoner/apidocs/index.html ''&lt;ci-context&gt;''/site/ctxt.reliability.reasoner/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.reliability.reasoner/ ''<maven-release-context>''/ctxt.reliability.reasoner]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.reliability.reasoner/ ''&lt;maven-release-context&gt;''/ctxt.reliability.reasoner]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.reliability.reasoner/ ''<maven-snapshots-context>''/ctxt.reliability.reasoner]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.reliability.reasoner/ ''&lt;maven-snapshots-context&gt;''/ctxt.reliability.reasoner]
 |-
 |}
 
@@ -171,14 +171,14 @@ There was no initial implementation from selected input projects.
 * Lead: USIEG
  
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+|  M36
 | Implementing Reliability Reasoner:Specify rules needed for diagnosing the origin of error indication and the mechanism to publish this info as context, define appropriate diagnostic rules using this contextual info, and specify actions how to react in each case
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 

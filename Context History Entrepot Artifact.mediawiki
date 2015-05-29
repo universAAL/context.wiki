@@ -12,58 +12,58 @@ The version of uAAL bundles is not shown, as this changes with every release. An
 ==Configuration==
 CHE is configured through a properties file called '''CHe.properties''' placed in folder '''ctxt.che''' in the configuration folder. The default values shown below are used if no configuration file is put. The properties that can be configured are:
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
 ! align="left" bgcolor="#DDDDDD" | Value
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.KEEP
+|  RECYCLE.KEEP
 |Months
 |2
 |Period of time from which context information is kept when auto-removing old events. A value of 2 means that only events older than 2 months will be removed when auto-removing
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.DATE
+|  RECYCLE.DATE
 |Unix Timestamp-Milliseconds
 |0
 |Date at which auto-removal takes place. If the date has has passed when the CHE starts, it is scheduled at that day at the configured hour. When auto-removal happens, this property is automatically set to DATE+KEEP.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.HOUR
+|  RECYCLE.HOUR
 |PM Hour
 |22
 |Hour at which auto-removal takes place, when the DATE arrives. If DATE and HOUR have passed when CHE starts, it is scheduled for the next day.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.DEBUG
+|  RECYCLE.DEBUG
 |Boolean
 |False
 |For temporary debug purposes only. When true, it makes the CHE remove all its stored data when it is stopped. Set to false or remove option so that data is persisted across executions (this property will be removed in the final release).
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.FILE
+|  MOBILE.FILE
 |File name with extension
 |Mobile-Events.txt
 |File where the mobile event where stored, in order to be synchronized. It must be placed in the CHE configuration folder to be read.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.FLAG
+|  MOBILE.FLAG
 |Text expression
 |<nowiki><!--CEv--></nowiki>
 |Text expression used to delimit context events stored in the FILE. This hould not be changed.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.LAST
+|  MOBILE.LAST
 |Unix Timestamp-Milliseconds
 |None
 |Date of the last synchronized event from the mobile, to avoid repetition. This is automatically set, do not set it manually.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.IMPL
+|  STORE.IMPL
 |Class name, with package
 |org. universAAL. context. che. database. impl. SesameBackend
 |Implementation of the Backend interface that wraps the storage engine for the CHE. Depending on its value it might need extra properties!''''' See below.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOGALIVE
+|  STORE.LOGALIVE
 |Boolean
 |False
 |Determines if Keep-alive events (SystemInfo - alive - true) are logged by the CHe or not.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.OVERWRITEOWL
+|  STORE.OVERWRITEOWL
 |Boolean
 |False
 |Determines if the OWL file for each registered ontology in OntologyManagement should be recreated every time. It is useful to set it to true if ontologies are expected to change over time (although currently the data stored in the CHE would not change).
@@ -73,18 +73,18 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 
 * '''org.universAAL.context.che.database.impl.SesameBackend''': This is the default. It uses Sesame Native Store based on the filesystem to store all arriving events and their data as statement triples. It provides good performance but does not perform any kind of reasoning other than Forward-Chaining.
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
 ! align="left" bgcolor="#DDDDDD" | Value
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOCATION
+|  STORE.LOCATION
 |Path 
 |None 
 |Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.PRELOAD
+|  STORE.PRELOAD
 |Boolean 
 |None (understood as false) 
 |Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
@@ -92,23 +92,23 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 |}
 
 * '''org.universAAL.context.che.database.impl.SesameBackendWithConfidence''': Does the same than the default, but every time an event arrives it checks its Confidence value and if it is lower than a threshold, it will only store the events statements but not the reified ones (If an event says ''User IsInPlace Room'' with confidence < threshold, then the statement ''User IsInPlace Room'' is not stored).
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
 ! align="left" bgcolor="#DDDDDD" | Value
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOCATION
+|  STORE.LOCATION
 |Path   
 |None   
 |Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.PRELOAD
+|  STORE.PRELOAD
 |Boolean 
 |None (understood as false) 
 |Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.CONFIDENCE
+|  STORE.CONFIDENCE
 |Percentage   
 |None (understood as 0 = Disabled)   
 |Threshold for confidence value, 0 to 100, representing percentage. If the property is not present, which happens by deafult, it does not check confidence.
@@ -138,13 +138,13 @@ Just add those 2 extra bundles to your configuration and you can use it by choos
 
 The configuration values they use are the same than the default engines: STORE.LOCATION, STORE.PRELOAD and also STORE.CONFIDENCE if you choose a confidence implementation. The sesame.uaal.store also has an additional parameter (sesame.uaal.store.keyfolder) to specify which configuration folder the encryption key is in, if not the default "mw.bus.model.osgi". The cardinality module also includes an additional configuration parameter:
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
 ! align="left" bgcolor="#DDDDDD" | Value
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.ENCRYPT
+|  STORE.ENCRYPT
 |Boolean   
 |None (understood as false)
 |Determines whether the values stored in the engine would be encrypted. This option must be consistent: a store created with encryption enabled can only work properly if encryption is enable in subsequent executions. Performance is affected.

@@ -90,31 +90,31 @@ The resulting components that build up the block in universAAL would then be the
 The artifact is basically an interface between the context store in which user profiles are stored and the service bus. To manage ontological profile data it provides services for creating, updating, getting and deleting a user profile, with all its "branch" parameters. Other helper services allow getting the list of all registered users, and retrieving specific sets of parameters from a profile instead of the full profile.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Profiling Server''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.context / ctxt.prof.server
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.context/ctxt.prof.server/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.prof.server ''<svn>''/uaal_context/trunk/ctxt.prof.server]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.prof.server ''&lt;svn&gt;''/uaal_context/trunk/ctxt.prof.server]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.prof.server ''<ci-context>''/org.universAAL.context$ctxt.prof.server]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.prof.server ''&lt;ci-context&gt;''/org.universAAL.context$ctxt.prof.server]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/context/site/ctxt.prof.server/apidocs/index.html ''<ci-context>''/site/ctxt.prof.server/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/context/site/ctxt.prof.server/apidocs/index.html ''&lt;ci-context&gt;''/site/ctxt.prof.server/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.prof.server/ ''<maven-release-context>''/ctxt.prof.server]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.prof.server/ ''&lt;maven-release-context&gt;''/ctxt.prof.server]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.prof.server/ ''<maven-snapshots-context>''/ctxt.prof.server]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.prof.server/ ''&lt;maven-snapshots-context&gt;''/ctxt.prof.server]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | [http://forge.universaal.org/wiki/Profiling_Server ''<wiki>''/Profiling_Server]
 |-
 |}
@@ -217,30 +217,30 @@ In PERSONA there was exactly this same component with the same approach, purpose
 *Lead: UPVLC
 *Support: UPM, FZI
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+|  M18
 | Finalize the design.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+|  M24
 | Initial functional implementation with basic services.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+|  M26
 | Identification of preliminary needed services to implement.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+|  M27
 | Implementation of all identified services for Beta version.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+|  M36
 | Maintenance and implementation of unexpected new services if required.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | continuous
+|  continuous
 |-
 |}
 
@@ -254,29 +254,29 @@ In PERSONA there was exactly this same component with the same approach, purpose
 This artifact provides an interface to instances of AAL Space Profiles stored inside the Context Store. There are methods to query or update information about an AAL Space stored in its AAL Space Profile. Its features are to be integrated into the management tools of AAL Spaces (mainly WP3 uCC and the like). The content shown here is the temporary version made for previous releases.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Space Server''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.context / ctxt.prof.server
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.context/ctxt.space.server/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.space.server ''<svn>''/uaal_context/trunk/ctxt.space.server]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.space.server ''&lt;svn&gt;''/uaal_context/trunk/ctxt.space.server]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.space.server ''<ci-context>''/org.universAAL.context$ctxt.space.server]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.space.server ''&lt;ci-context&gt;''/org.universAAL.context$ctxt.space.server]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/context/site/ctxt.space.server/apidocs/index.html ''<ci-context>''/site/ctxt.space.server/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/context/site/ctxt.space.server/apidocs/index.html ''&lt;ci-context&gt;''/site/ctxt.space.server/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.space.server/ ''<maven-release-context>''/ctxt.space.server]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.space.server/ ''&lt;maven-release-context&gt;''/ctxt.space.server]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.space.server/ ''<maven-snapshots-context>''/ctxt.space.server]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.space.server/ ''&lt;maven-snapshots-context&gt;''/ctxt.space.server]
 |-
 |}
 
@@ -321,26 +321,26 @@ The first implementation of this component was the space.conf artifact from PERS
 *Support: UPVLC
 
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M28
+|  M28
 | Finalize the design.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M29
+|  M29
 | Provide implementation of first prototype.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+|  M30
 | Finalize features
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+|  M36
 | Maintenance and implementation of unexpected new services if required.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
 |}
 

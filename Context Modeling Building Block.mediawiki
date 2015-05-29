@@ -83,37 +83,37 @@ The models ("Upper Ontology" context, user... but also any other) themselves are
 This is the upper ontology defining the most general concepts from the physical world as opposed to the virtual realm. It is in fact the "root" for any ontology extension that wants to model physical things (Remember that the actual root for '''all''' ontologies in uAAL is in the Middleware expert group data representation artifacts).
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Physical World Ontology''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.ontology / ont.phWorld
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.ontology/ont.phWorld/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/ontologies/trunk/physical.world ''<svn>''/ontologies/trunk/physical.world]
+|  SVN Address
+| [http://forge.universaal.org/svn/ontologies/trunk/physical.world ''&lt;svn&gt;''/ontologies/trunk/physical.world]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+|  Continuous Integration
 | [http://depot.universaal.org/hudson/job/ontologies/org.universAAL.ontology$ont.phWorld ''<ci-ontologies>''/org.universAAL.ontology$ont.phWorld]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | [http://depot.universaal.org/hudson/job/ontologies/site/ont.phWorld/apidocs/index.html ''<ci-ontologies>''/site/ont.phWorld/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+|  Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/ontology/ont.phWorld ''<maven-release-ontology>''/ont.phWorld]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+|  Maven Snapshot Repository
 | | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ontology/ont.phWorld ''<maven-snapshots-ontology>''/ont.phWorld]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/d2.3-d.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | http://forge.universaal.org/wiki/ontologies:Physical_World <br/>Enterprise Architect: 10- Context View/WP2 subsection/ontologies/ont.phWorld
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/ontologies:Physical_World
 |-
 |}
@@ -138,50 +138,50 @@ The initial implementation was taken for the PERSONA Context Awareness Support o
 * Lead: Fraunhofer IGD
 * Support: FZI, UPVLC
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Split contents into separate artifacts per domain if appropriate.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Install and configure the artifact with the available platform for uaal.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Perform tests and measure performance of components using it.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+|  M14
 | Identify missing requirements, concepts and properties and implement the most urgent/mandatory ones.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Perform tests and measure performance of components using it.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Complete the missing documentation and finalize the integration with the final components (if needed).
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Decide about which location ontology to use in universAAL.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M16
+|  M16
 | Complete the modularization task for all parts of the PERSONA artefacts casf.ont, casf.ont.ext.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+|  M21
 | Adapt the existing ontologies to the changes planned by the middleware group for mw.data.representation, improve them (e.g., add the ‘Service’ classes), and complete their documentation.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+|  M27
 | Continuously add new ontologies as need arises.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | continuous
+|  continuous
 |-
 |}
 
@@ -196,34 +196,34 @@ The initial implementation was taken for the PERSONA Context Awareness Support o
 This ontology represents the different units of measurement in universAAL, such as units or dimensions. Since this is a common concept that can be used by any other extending ontology, it is considered part of the Upper Ontology.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Unit Ontology''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.ontology / ont.unit
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.ontology/ont.unit/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/ontologies/trunk/unit ''<svn>''/ontologies/trunk/ont.unit]
+|  SVN Address
+| [http://forge.universaal.org/svn/ontologies/trunk/unit ''&lt;svn&gt;''/ontologies/trunk/ont.unit]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+|  Continuous Integration
 | [http://depot.universaal.org/hudson/job/ontologies/org.universAAL.ontology$ont.unit ''<ci-ontologies>''/org.universAAL.ontology$ont.unit]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | [http://depot.universaal.org/hudson/job/ontologies/site/ont.unit/apidocs/index.html ''<ci-ontologies>''/site/ont.unit/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+|  Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/ontology/ont.unit ''<maven-release-ontology>''/ont.unit]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+|  Maven Snapshot Repository
 | | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ontology/ont.unit ''<maven-snapshots-ontology>''/ont.unit]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | http://forge.universaal.org/wiki/ontologies:Unit
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/ontologies:Unit
 |-
 |}
@@ -246,50 +246,50 @@ In PERSONA it was integrated in the CASF ontology, together with physical world 
 * Lead: <!--Fraunhofer IGD-->UPM
 * Support: Fraunhofer IGD, FZI, UPVLC
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Split contents into separate artifacts per domain if appropriate.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Install and configure the artifact with the available platform for universAAL.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Perform tests and measure performance of components using it.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+|  M14
 | Identify missing requirements, concepts and properties and implement the most urgent/mandatory ones.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Perform tests and measure performance of components using it.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Complete the missing documentation and finalize the integration with the final components (if needed).
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M16
+|  M16
 | Complete the modularization task for all parts of the PERSONA artefacts casf.ont, casf.ont.ext.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+|  M21
 | Adapt the existing ontologies to the changes planned by the middleware group for mw.data.representation, improve them (e.g., add the 'Service' classes), and complete their documentation.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M22
+|  M22
 | Separate Unit concepts from Measurement Ontology
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+|  M27
 | Continuously add new ontologies as need arises.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | continuous
+|  continuous
 |-
 |}
 
@@ -303,34 +303,34 @@ In PERSONA it was integrated in the CASF ontology, together with physical world 
 This ontology represents the different measurement capabilities in universAAL, such as measurement, signal or measurement error. Since this is a common concept that can be used by any other extending ontology, it is considered part of the Upper Ontology.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Measurement Ontology''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.ontology / ont.measurement
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.ontology/ont.measurement/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/ontologies/trunk/ont.measurement ''<svn>''/ontologies/trunk/ont.measurement]
+|  SVN Address
+| [http://forge.universaal.org/svn/ontologies/trunk/ont.measurement ''&lt;svn&gt;''/ontologies/trunk/ont.measurement]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+|  Continuous Integration
 | [http://depot.universaal.org/hudson/job/ontologies/org.universAAL.ontology$ont.measurement ''<ci-ontologies>''/org.universAAL.ontology$ont.measurement]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | [http://depot.universaal.org/hudson/job/ontologies/site/ont.measurement/apidocs/index.html ''<ci-ontologies>''/site/ont.measurement/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+|  Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/ontology/ont.measurement ''<maven-release-ontology>''/ont.measurement]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+|  Maven Snapshot Repository
 | | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ontology/ont.measurement ''<maven-snapshots-ontology>''/ont.measurement]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | http://forge.universaal.org/wiki/ontologies:Measurement <br/>Enterprise Architect: 10- Context View/WP2 subsection/ontologies/ont.measurement
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/ontologies:Measurement
 |-
 |}
@@ -353,46 +353,46 @@ In PERSONA it was integrated in the CASF ontology, together with physical world 
 * Lead: <!--Fraunhofer IGD-->UPM
 * Support: Fraunhofer IGD, FZI, UPVLC
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Split contents into separate artifacts per domain if appropriate.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Install and configure the artifact with the available platform for universAAL.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Perform tests and measure performance of components using it.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+|  M14
 | Identify missing requirements, concepts and properties and implement the most urgent/mandatory ones.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Perform tests and measure performance of components using it.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Complete the missing documentation and finalize the integration with the final components (if needed).
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M16
+|  M16
 | Complete the modularization task for all parts of the PERSONA artefacts casf.ont, casf.ont.ext.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+|  M21
 | Adapt the existing ontologies to the changes planned by the middleware group for mw.data.representation, improve them (e.g., add the 'Service' classes), and complete their documentation.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+|  M27
 | Continuously add new ontologies as need arises.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | continuous
+|  continuous
 |-
 |}
 
@@ -407,34 +407,34 @@ The profiling ontology covers the concepts needed originally by the User Model b
 <!-- old link [[Profiling Ontology|'''ont.profile''']]: Java representation of the profiling ontology, including all the user-related data.-->
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Profiling Ontology''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.ontology / ont.profile
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.ontology/ont.profile/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/ontologies/trunk/ont.profile ''<svn>''/ontologies/trunk/ont.profile]
+|  SVN Address
+| [http://forge.universaal.org/svn/ontologies/trunk/ont.profile ''&lt;svn&gt;''/ontologies/trunk/ont.profile]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+|  Continuous Integration
 | [http://depot.universaal.org/hudson/job/ontologies/org.universAAL.ontology$ont.profile ''<ci-ontologies>''/org.universAAL.ontology$ont.profile]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | [http://depot.universaal.org/hudson/job/ontologies/site/ont.profile/apidocs/index.html ''<ci-ontologies>''/site/ont.profile/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+|  Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/ontology/ont.profile ''<maven-release-ontology>''/ont.profile]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+|  Maven Snapshot Repository
 | | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ontology/ont.profile ''<maven-snapshots-ontology>''/ont.profile]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | http://forge.universaal.org/wiki/ontologies:Profile <br/>Enterprise Architect: 10- Context View/WP2 subsection/ontologies/ont.profile
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/ontologies:Profile
 |-
 |}
@@ -464,38 +464,38 @@ In PERSONA the profiling ontology contained all data related to user model. It w
 * Lead: <!--Fraunhofer IGD-->UPVLC
 * Support: Fraunhofer IGD, FZI<!--, UPVLC-->
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Install and configure the artifact with the available platform for uaal.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Perform tests and measure performance of components using it.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+|  M14
 | Identify missing requirements, concepts and properties and implement the most urgent/mandatory ones.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Perform tests and measure performance of components using it.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Complete the missing documentation and finalize the integration with the final components (if needed).
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+|  M21
 | Stabilize the user model and adapt to the changes planned by the middleware group for mw.data.representation, improve them (e.g., add the 'Service' classes), and complete their documentation.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+|  M27
 | Continuously add new ontologies as need arises.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | continuous
+|  continuous
 |-
 |}
 

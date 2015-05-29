@@ -74,34 +74,34 @@ There can be as many instances of the same bus in an AAL space as there are AAL-
 The context bus also contains the metamodel of the context information itself, that is, the part of the Context Modelling that concerns to context data sharing. In other words: the ontology of the Context Event and all its related concepts and metadata. The reason for this is that this metamodel is tightly related to the operation of the bus itself. This was already introduced in the previous Context Modelling section. More information can be found there.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Context Bus''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.middleware / mw.bus.context {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.bus.context.osgi/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.context.core/ ''<svn>''/middleware/trunk/middleware.core/mw.bus.context.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.context.osgi/ ''<svn>''/middleware/trunk/middleware.osgi/mw.bus.context.osgi]
+|  SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.context.core/ ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.bus.context.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.context.osgi/ ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.bus.context.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.context.core/ ''<ci-middleware>''/org.universAAL.middleware$mw.bus.context.core/]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.context.osgi/ ''<ci-middleware>''/org.universAAL.middleware$mw.bus.context.osgi/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.context.core/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.context.core/]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.context.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.context.osgi/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/mw.bus.context.core/apidocs/index.html ''<ci-middleware>''/site/mw.bus.context.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/mw.bus.context.osgi/apidocs/index.html ''<ci-middleware>''/site/mw.bus.context.osgi/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/mw.bus.context.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/mw.bus.context.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/mw.bus.context.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/mw.bus.context.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.context.core/ ''<maven-release-middleware>''/mw.bus.context.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.context.osgi/ ''<maven-release-middleware>''/mw.bus.context.osgi]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.context.core/ ''&lt;maven-release-middleware&gt;''/mw.bus.context.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.context.osgi/ ''&lt;maven-release-middleware&gt;''/mw.bus.context.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.context.core/ ''<maven-snapshots-middleware>''/mw.bus.context.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.context.osgi/ ''<maven-snapshots-middleware>''/mw.bus.context.osgi]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.context.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.context.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.context.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.context.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/d2.3-d.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | Enterprise Architect: 10- Context View/WP2 subsection/mw.bus.context <br/>Enterprise Architect: 10- Context View/universAAL platform use cases/Runtime support use cases/Context/Context Management
 |-
 |}
@@ -157,42 +157,42 @@ Like the rest of buses the initial implemetation was taken from PERSONA but was 
 * Lead: UPVLC (2PM)
 * Support: Fraunhofer IGD (0.5PM)
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Install and configure the artifact with the available platform for universAAL.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Perform tests and measure performance.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+|  M14
 | Identify missing requirements and implement the most urgent/mandatory ones.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Perform tests and measure performance.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Complete the documentation for alpha release and check overall integration with the final components.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+|  M21
 | Enhance matchmaking to incorporate permissions.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+|  M24
 | Enhance the ContextProvider ontology to force context publishers to also provide info about the patterns that apply to their context events.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+|  M24
 | Provide support for activating and deactivating context publishers.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | Halted
+|  Halted
 |-
 |}
 
@@ -208,73 +208,73 @@ Stores all context events forwarded through the middleware into an ontological d
 
 ===Bundles===
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Context History Entrepot''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.context / ctxt.che
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.context/ctxt.che/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.che ''<svn>''/uaal_context/trunk/ctxt.che]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.che ''&lt;svn&gt;''/uaal_context/trunk/ctxt.che]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.che ''<ci-context>''/org.universAAL.context$ctxt.che]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.che ''&lt;ci-context&gt;''/org.universAAL.context$ctxt.che]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/context/site/ctxt.che/apidocs/index.html ''<ci-context>''/site/ctxt.che/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/context/site/ctxt.che/apidocs/index.html ''&lt;ci-context&gt;''/site/ctxt.che/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.che/ ''<maven-release-context>''/ctxt.che]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.che/ ''&lt;maven-release-context&gt;''/ctxt.che]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.che/ ''<maven-snapshots-context>''/ctxt.che]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.che/ ''&lt;maven-snapshots-context&gt;''/ctxt.che]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/d2.3-d.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | Enterprise Architect: 10- Context View/WP2 subsection/ctxt.che <br/>Enterprise Architect: 10- Context View/universAAL platform use cases/Runtime support use cases/Context/Context Management
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | [http://forge.universaal.org/wiki/Context_History_Entrepot_Artifact ''<wiki>''/Context_History_Entrepot_Artifact]
 |-
 |}
 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Context History Entrepot Mobile'' - to be deprecated
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.context / ctxt.che.mobile
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.context/ctxt.che.mobile/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.che.mobile ''<svn>''/uaal_context/trunk/ctxt.che.mobile]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_context/trunk/ctxt.che.mobile ''&lt;svn&gt;''/uaal_context/trunk/ctxt.che.mobile]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.che.mobile ''<ci-context>''/org.universAAL.context$ctxt.che.mobile]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.che.mobile ''&lt;ci-context&gt;''/org.universAAL.context$ctxt.che.mobile]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/context/site/ctxt.che.mobile/apidocs/index.html ''<ci-context>''/site/ctxt.che.mobile/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/context/site/ctxt.che.mobile/apidocs/index.html ''&lt;ci-context&gt;''/site/ctxt.che.mobile/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.che.mobile/ ''<maven-release-context>''/ctxt.che.mobile]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.che.mobile/ ''&lt;maven-release-context&gt;''/ctxt.che.mobile]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.che.mobile/ ''<maven-snapshots-context>''/ctxt.che.mobile]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.che.mobile/ ''&lt;maven-snapshots-context&gt;''/ctxt.che.mobile]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/d2.3-d.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | Enterprise Architect: 10- Context View/WP2 subsection/ctxt.che.mobile <br/>Enterprise Architect: 10- Context View/universAAL platform use cases/Runtime support use cases/Context/Context Management
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | [http://forge.universaal.org/wiki/Context_History_Entrepot_Mobile_Artifact ''<wiki>''/Context_History_Entrepot_Mobile_Artifact]
 |-
 |}
@@ -323,58 +323,58 @@ Deriving from the main design decisions, a mobile version of this component had 
 ====Configuration====
 CHE is configured through a properties file called '''CHe.properties''' placed in folder '''ctxt.che''' in the configuration folder. The default values shown below are used if no configuration file is put. The properties that can be configured are:
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
 ! align="left" bgcolor="#DDDDDD" | Value
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.KEEP
+|  RECYCLE.KEEP
 |Months
 |2
 |Period of time from which context information is kept when auto-removing old events. A value of 2 means that only events older than 2 months will be removed when auto-removing
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.DATE
+|  RECYCLE.DATE
 |Unix Timestamp-Milliseconds
 |0
 |Date at which auto-removal takes place. If the date has has passed when the CHE starts, it is scheduled at that day at the configured hour. When auto-removal happens, this property is automatically set to DATE+KEEP.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.HOUR
+|  RECYCLE.HOUR
 |PM Hour
 |22
 |Hour at which auto-removal takes place, when the DATE arrives. If DATE and HOUR have passed when CHE starts, it is scheduled for the next day.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | RECYCLE.DEBUG
+|  RECYCLE.DEBUG
 |Boolean
 |False
 |For temporary debug purposes only. When true, it makes the CHE remove all its stored data when stopped. Set to false or remove it so that data is persisted across executions (this property will be removed in the final release).
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.FILE
+|  MOBILE.FILE
 |File name with extension
 |Mobile-Events.txt
 |File where the mobile event where stored, in order to be synchronized. It must be placed in the CHE configuration folder to be read.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.FLAG
+|  MOBILE.FLAG
 |Text expression
 |<nowiki><!--CEv--></nowiki>
 |Text expression used to delimit context events stored in the FILE. This hould not be changed.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | MOBILE.LAST
+|  MOBILE.LAST
 |Unix Timestamp-Milliseconds
 |None
 |Date of the last synchronized event from the mobile, to avoid repetition. This is automatically set, do not set it manually.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.IMPL
+|  STORE.IMPL
 |Class name, with package
 |org. universAAL. context. che. database. impl. SesameBackend
 |Implementation of the Backend interface that wraps the storage engine for the CHE. Depending on its value it might need extra properties!''''' See below.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOGALIVE
+|  STORE.LOGALIVE
 |Boolean
 |False
 |Determines if Keep-alive events (SystemInfo - alive - true) are logged by the CHe or not.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.OVERWRITEOWL
+|  STORE.OVERWRITEOWL
 |Boolean
 |False
 |Determines if the OWL file for each registered ontology in OntologyManagement should be recreated every time. It is useful to set it to true if ontologies are expected to change over time (although currently the data stored in the CHE would not change).
@@ -384,18 +384,18 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 
 * '''org.universAAL.context.che.database.impl.SesameBackend''': This is the default. It uses Sesame Native Store based on the filesystem to store all arriving events and their data as statement triples. It provides good performance but does not perform any kind of reasoning other than Forward-Chaining.
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
 ! align="left" bgcolor="#DDDDDD" | Value
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOCATION
+|  STORE.LOCATION
 |Path 
 |None 
 |Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.PRELOAD
+|  STORE.PRELOAD
 |Boolean 
 |None (understood as false) 
 |Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
@@ -403,23 +403,23 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 |}
 
 * '''org.universAAL.context.che.database.impl.SesameBackendWithConfidence''': Does the same than the default, but every time an event arrives it checks its Confidence value and if it is lower than a threshold, it will only store the events statements but not the reified ones (If an event says ''User IsInPlace Room'' with confidence < threshold, then the statement ''User IsInPlace Room'' is not stored).
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
 ! align="left" bgcolor="#DDDDDD" | Value
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.LOCATION
+|  STORE.LOCATION
 |Path   
 |None   
 |Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.PRELOAD
+|  STORE.PRELOAD
 |Boolean 
 |None (understood as false) 
 |Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.CONFIDENCE
+|  STORE.CONFIDENCE
 |Percentage   
 |None (understood as 0 = Disabled)   
 |Threshold for confidence value, 0 to 100, representing percentage. If the property is not present, which happens by deafult, it does not check confidence.
@@ -449,13 +449,13 @@ Just add those 2 extra bundles to your configuration and you can use it by choos
 
 The configuration values they use are the same than the default engines: STORE.LOCATION, STORE.PRELOAD and also STORE.CONFIDENCE if you choose a confidence implementation. The sesame.uaal.store also has an additional parameter (sesame.uaal.store.keyfolder)to specify which configuration folder the encryption key is in, if not the default "mw.bus.model.osgi". The cardinality module also includes an additional configuration parameter:
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
 ! align="left" bgcolor="#DDDDDD" | Value
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | STORE.ENCRYPT
+|  STORE.ENCRYPT
 |Boolean   
 |None (understood as false)
 |Determines whether the values stored in the engine would be encrypted. This option must be consistent: a store created with encryption enabled can only work properly if encryption is enable in subsequent executions. Performance is affected.
@@ -532,42 +532,42 @@ Like many other components, the initial implementation was taken from PERSONA, b
 * Optional Support: FZI, Fraunhofer IGD, UPM
 * Mobile: UPVLC (1.5PM)
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Install and configure the artifact with the available platform for universAAL.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Perform tests and measure performance.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Identify missing requirements and implement the most urgent/mandatory ones.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+|  M14
 | Test the synchronization with mobile version once that is implemented.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Perform tests and measure performance.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Complete the documentation for alpha release and check overall integration with the final components.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+|  M21
 | Adapt to the storage system selected / implemented under Jena Converter section.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+|  M24
 | Implement and test the synchronization of the mobile version with the stationary version. Enhance the stationary synchronization with mobile version once that is implemented.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | to be deprecated
+|  to be deprecated
 |-
 |}
 
@@ -587,29 +587,29 @@ Situations can be expressed in form of logical expressions (a set of conditions)
 To make the handling of the reasoner more easy and in-line with the universAAL architecture there is also a client provided to use, for interfaces for developers (client) as well as a basic graphical user-interface (client-example).
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Situation Reasoner''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.context / ctxt.situation.reasoner
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle 
+|  OSGi Composite bundle 
 | scan-composite:mvn:org.universAAL.context/ctxt.situation.reasoner/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/ontologies/trunk/ont.situation.reasoner ''<svn>''/ontologies/trunk/ont.situation.reasoner]<br/>[http://forge.universaal.org/svn/uaal_context/trunk/ctxt.situation.reasoner ''<svn>''/uaal_context/trunk/ctxt.situation.reasoner]
+|  SVN Address
+| [http://forge.universaal.org/svn/ontologies/trunk/ont.situation.reasoner ''&lt;svn&gt;''/ontologies/trunk/ont.situation.reasoner]<br/>[http://forge.universaal.org/svn/uaal_context/trunk/ctxt.situation.reasoner ''&lt;svn&gt;''/uaal_context/trunk/ctxt.situation.reasoner]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.situation.reasoner/ ''<ci-context>''/org.universAAL.context$ctxt.situation.reasoner]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.situation.reasoner/ ''&lt;ci-context&gt;''/org.universAAL.context$ctxt.situation.reasoner]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/context/site/ctxt.situation.reasoner/apidocs/index.html ''<ci-context>''/site/ctxt.situation.reasoner/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/context/site/ctxt.situation.reasoner/apidocs/index.html ''&lt;ci-context&gt;''/site/ctxt.situation.reasoner/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.situation.reasoner/ ''<maven-release-context>''/ctxt.situation.reasoner]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.situation.reasoner/ ''&lt;maven-release-context&gt;''/ctxt.situation.reasoner]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.situation.reasoner/ ''<maven-snapshots-context>''/ctxt.situation.reasoner]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.situation.reasoner/ ''&lt;maven-snapshots-context&gt;''/ctxt.situation.reasoner]
 |-
 |}
 
@@ -642,38 +642,38 @@ The intital implementation, coming from PERSONA, can be observed in this [[Situa
 * Support: UPVLC (1PM)
 * Optional Support: FZI, UPM
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Install and configure the artifact with the available platform for universAAL.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Define a set of rules for defining situations to test the SR. For this a set of sample context providers will have to be developed.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+|  M14
 | Perform tests and measure performance.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Identify missing requirements and implement the most urgent/mandatory ones.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Perform tests and measure performance.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Complete the documentation for alpha release and check overall integration with the final components.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+|  M21
 | Adapt to the storage system selected / implemented in the Context Storage & provide services on the service bus.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 
