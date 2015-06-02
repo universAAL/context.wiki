@@ -1,7 +1,7 @@
 ==Black-box Description==
 A general-purpose reasoner that uses the database of CHE (and the possibility of ontological reasoning of its storage engine) and builds up new contextual information using the power of the RDF query language SPARQL. It stores “situation queries” persistently and indexes them based on context events that must trigger its evaluation – as they are not meant as a one-time query that are answered and then forgotten, but they must generate related situational events whenever appropriate, depending on changes in the context.
 In this conjunction, the CM expert group believes that there is need for a graphically interactive tool to facilitate the definition and editing of rules based on the knowledge about available providers and / or loaded ontologies. This development task is however assumed to be done in Task 3.5.
-
+<!--
 ==Responsible partner(s)==
 Lead: Fraunhofer IGD (1.5PM)
 
@@ -18,7 +18,7 @@ Optional Support: FZI, UPM
 * 04/11/2011-04/24/2011: Complete the documentation for alpha release and check overall integration with the final components.
 * M21: Adapt to the storage system selected / implemented in the Context Storage
 * M21: provide services on the service bus
-
+-->
 ==Current Status==
 * Scripted MySQL plug-in that is installed in the CHE database. It allows to monitor and react to the storage of new events that must be taken into account for the situation detection
 * It was supposed to provide two services on the service bus, one for accepting new situation queries and the other for dropping them, but these services are not realized.
@@ -32,8 +32,9 @@ The functionality of the artifact is divided between three items:
 * The small database schema of the SR consists of two tables and a stored procedure for triggering the evaluation of rules. These two tables and the stored procedure extend the schema of the CHE database for reaching a better performance because one of the two tables and the stored procedure refer to the original CHE DB.
 * The triggered software, which is a C modules added as a plugin to the MySQL DBMS.
 * Finally, the artifact bundle itself, which consists of only the Activator class that initializes and sets up the software for receiving and processing notifications from the C module. Such notifications contain a SPARQL string that is then evaluated. Any possibly returned data is then used to construct a new context event that is then published to the context bus.
-
+<!--
 ==Testcases==
 * Basic tests: Define, configure and recognize a situation. Determine under which circumstances the situation is not properly rtecognized.
 * Performance tests: By sending a predefined set of bursts of related events, determine the capability of the SR of detecting multiple situations and its speed in recognizing them or if some saturation is produced.  
 * Size tests: Determine how the amount of stored information in the CHe database and te amount of stored situation rules affect the performance of the artifact.
+-->
