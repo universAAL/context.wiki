@@ -1,4 +1,4 @@
-<span style="font-size: small">
+<!--<span style="font-size: small">
 [[Design Decisions|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
@@ -16,7 +16,7 @@
 
 __TOC__
 
-
+-->
 ==Black box description==
 According to D1.3C(IV) the full Context Management building block should "''...provide for adequate communication ... between providers and consumers of context data, according to a common model for the representation of such information.''" This "common model" in which information is represented is what the Context Modelling consists of. Because of the design decisions, it also includes User Model, and thus it also covers this part as described in D1.3C(IV): "''Manages shared data representing user preferences and characteristics, ... It will be necessary to provide a model for representing such shared data.''" Finally D1.3C(IV) describes the Model Extensions as "''Additional pluggable components that add new representations of data, new information model items, vocabulary and descriptions ...''". This represents additions of new domains to the Context Model. In fact in the concrete architecture they are treated the same (context model + user model + model extensions). The essence and functionality remains unchanged and the architecture is not altered. D1.3D maintains these concepts.
 
@@ -129,7 +129,7 @@ The physical world ontology models the following domains:
 
 ===Design decisions & specification===
 When importing to universAAL, we started to split the original artefact of PERSONA into several smaller ontology modules to be able to work on their improvement more effectively while supporting a better management of ontological dependencies (e.g., generally resolving the possible problems with cyclic references) and facilitating the efficient deployment of ontology modules. Many of these modules are new developments for uAAL inspired from several sources. All of them can be found on the [http://forge.universaal.org/wiki/ontologies:Home ontologies page]. Also some of the domains of phWorld were re-implemented when the code from PERSONA was not proficient.
-
+<!--
 ===Implementation===
 ====Initial implementation from selected input projects====
 The initial implementation was taken for the PERSONA Context Awareness Support ontology: an eclectic set of ontology domains, such as the most basic "physical thing" concepts, like Device, and other general domains such as location or address.
@@ -190,7 +190,7 @@ The initial implementation was taken for the PERSONA Context Awareness Support o
 * Check with developers how easy it is to instantiate information with this ontology.
 * If possible, check the advantages of having different included domains in splitted artifacts.
 * Check that the artifact correctly registers all its concepts to the data representation.
-
+-->
 ==Unit ontology==
 ===Black box description===
 This ontology represents the different units of measurement in universAAL, such as units or dimensions. Since this is a common concept that can be used by any other extending ontology, it is considered part of the Upper Ontology.
@@ -238,7 +238,7 @@ The unit ontology models the following domains:
 
 ===Design decisions & specification===
 The design that came from PERSONA was not satisfactory and a new one was addressed, taking into account several standards as inspiration and addressing a sound ontological design. Also it was decided to separate the Unit concepts domain from the Measurement concepts domain, and, although they are related, they are now implemented in two different artifacts.
-
+<!--
 ===Implementation===
 ====Initial implementation from selected input projects====
 In PERSONA it was integrated in the CASF ontology, together with physical world concepts, but it was not completely developed and had a different design.
@@ -297,7 +297,7 @@ In PERSONA it was integrated in the CASF ontology, together with physical world 
 * All tests of context management related components must use, as much as possible, this component for their tests.
 * Check with developers how easy it is to instantiate information with this ontology.
 * Check that the artifact correctly registers all its concepts to the data representation.
-
+-->
 ==Measurement ontology==
 ===Black box description===
 This ontology represents the different measurement capabilities in universAAL, such as measurement, signal or measurement error. Since this is a common concept that can be used by any other extending ontology, it is considered part of the Upper Ontology.
@@ -345,7 +345,7 @@ The measurement ontology models the following domains:
 
 ===Design decisions & specification===
 The design that came from PERSONA was not satisfactory and a new one was evolved from it, addressing a sound ontological design. Also it was decided to separate the Measurement concepts domain from the Unit concepts domain, and, although they are related, they are now implemented in two different artifacts.
-
+<!--
 ===Implementation===
 ====Initial implementation from selected input projects====
 In PERSONA it was integrated in the CASF ontology, together with physical world concepts, but it was not completely developed and had a preliminary design.
@@ -400,7 +400,7 @@ In PERSONA it was integrated in the CASF ontology, together with physical world 
 * All tests of context management related components must use, as much as possible, this component for their tests.
 * Check with developers how easy it is to instantiate information with this ontology.
 * Check that the artifact correctly registers all its concepts to the data representation.
-
+-->
 ==Profiling ontology==
 ===Black box description===
 The profiling ontology covers the concepts needed originally by the User Model building block, but adds a twist to its final purpose. Not only it models users and their characteristics, but also any other basic concept which characteristics are of interest to the universAAL platform: The AAL Services and the AAL Space themselves. This way the ontology is dedicated to model profiles of entities that can be further described through these profiles and further sub-profiles.
@@ -455,7 +455,7 @@ User model depends greatly on the implemented platform and thus must be complete
 For this reason the definition of the user model (and its profile) is a coordinated task with WP3. From this Work Package, an initial new design was defined representing the basic stakeholders of universAAL that could have a profile as well as the other concepts that needed profiles (the AAL Space and the AAL Service). A hierarchy of profiles and sub-profiles was determined as well. However the appearance of the new implementation of the data representation required a revised design of this initial proposal. Finally it was simplified to represent the basic concepts that can have a profile, and the basic abstract representation of the associated profiles.
 
 These profiles and sub-profiles are mostly empty, with only basic characteristic or parameter to define the profilable entities that can have them. Extra parameters will have to be defined later and added via the extension capability of the new data representation. If some of these parameters come to be considered thoroughly used and stable, it can be decided to include them by default in the profiling ontology itself.
-
+<!--
 ===Implementation===
 ====Initial implementation from selected input projects====
 In PERSONA the profiling ontology contained all data related to user model. It was based on the CASF ontology and defined multiple user types and accordingly profiles, each with specific additional information such as identification, preferences, impairments and illnesses. It was completely abandoned and a new Profiling ontology was created following the design decisions. The previous implementation can be found in [[Profiling Ontology|this wiki]].
@@ -512,3 +512,4 @@ In PERSONA the profiling ontology contained all data related to user model. It w
 *[[Context Management Building Block|4 - Context Management in universAAL]] 
 *[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
 *[[RulesAndProviders|6 - Platform Information Rules and Providers]]
+-->
