@@ -36,9 +36,9 @@ The resulting design decisions for Context Modelling are therefore the following
 * We use ontologies. User profile is considered a specific part of the context data. Whether profile & context are stored in the same model and/or component, they both follow the same representation and expressions can be constructed merging them (that is solved by both using ontologies).
 * There is a separate component that handles specifically the user profiles, like a helper or utility component. (Data model storage can still be queried directly for user profile data)
 * Modelling language: OWL-like (Resources with properties). Context model must be able to be extended, as dynamically as possible (PERSONA easier than OpenAAL)
-''Dependant on selected Input Project:''
+<!--''Dependant on selected Input Project:''
 * How do we address "OWL-like":OWL itself, subset, inspiration...
-* How do we make available model extensions to nodes.
+* How do we make available model extensions to nodes.-->
 
 ===Context management===
 <!--All context management engines from input projects are similar but some differences were noted and had to be decided upon. One of them is how the context information is shared between components. The most efficient and accepted way seemed to be forwarding of contextual information in the form of events, which together with the decision of using ontologies led to the representation of those events as Subject-predicate-Object statements, where Subject and Object can be further described with more statements. Such events would carry some metadata to help in conflict resolution, and also a timestamp for the history storage. This event approach is suitable for the Publish/Subscribe mechanism, but we decided that Query/Response paradigm must also be available. How this is performed however, is up to the selected artifacts, as it may be responsibility of other expert groups (such as service) depending on the input project.
@@ -67,10 +67,10 @@ From all the above discussions the following decisions were identified for the C
 * Event format is S-p-O statement with metadata. S & O can be further described in the same event with more statements or other structures.
 * Encryption of storage must be done but "how" depends on the implementation/chosen component
 * We include a generic reasoning component for apps, to which they can delegate reasoning by some rules. -> Generic reasoner. Must decide how reasoning is applied depending on the context modelling language.
-''Dependant on selected Input Project:''
+<!--''Dependant on selected Input Project:''
 * Choose storage system
 * How Input project manages distribution of spaces. e.g: When a mobile device with the platform leaves the house.
-
+-->
 ===Other decisions===
 <!--For other building blocks the discussions were not so evident, mainly because they are not usually addressed by the input project, or not in an uniform way as with the previous discussions. The following decisions were identified for these situations:
 
