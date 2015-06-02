@@ -1,3 +1,4 @@
+<!--
 <span style="font-size: small">
 << prev 
 </span> <span style="font-size: medium"> | 
@@ -15,7 +16,7 @@
 
 
 __TOC__
-
+-->
 ==ID Card==
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Context''
@@ -50,7 +51,7 @@ __TOC__
 
 ==Definition==
 The context group deals with the provision of context information: the information that represents the situation of the environment and the user(s). In general, context information can be used by applications to adapt themselves to the current situation and provide a tailored service, or to know about some characteristics of the physical world.
-
+<!--
 ==Relationship to the Concrete Architecture==
 This group covers several building blocks of the architecture. The following figure represents which building blocks are related to the context expert group (highlighted ones). It can be noted that the context group covers more blocks than other groups usually do.
 
@@ -61,7 +62,8 @@ Take into account that these blocks are only the initial arrangement as defined 
 [[https://raw.githubusercontent.com/wiki/universAAL/context/archContextNewBlocks.jpg|700px]]
 
 It will be these blocks the ones used to structure the work of the expert group, and the content of this documentation.
-
+-->
+<!--
 ==Concerns & Requirements==
 These are the requirements related to context as of D1.2D. This is only for information purposes. To see how these, and also others related to other groups, are addressed by the context expert group blocks, refer to each specific block section and its implementation.
 
@@ -75,7 +77,8 @@ These are the requirements related to context as of D1.2D. This is only for info
 * '''RC1_TR6''' ''Context Model:'' The system shall provide a shared, extendable, formal and human-readable context model based on a well-defined context modeling language.
 * '''RC1_TR7''' ''Context Information Domains:'' The system shall include context information capturing user profiles, vital signs, device status information, user location, user id, health status information and user activities.
 * '''RC1_TR8''' ''Conflicting Context Information:'' The system shall provide means for resolving conflicting context information coming from different context sources.
-
+-->
+<!--
 == Chapters ==
 
 *[[Home|1 - Introduction to the Context Management Expert Group]]
@@ -84,7 +87,7 @@ These are the requirements related to context as of D1.2D. This is only for info
 *[[Context Management Building Block|4 - Context Management in universAAL]] 
 *[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
 *[[RulesAndProviders|6 - Platform Information Rules and Providers]]
-
+-->
 <!-- old links:
 *[[Profiling Building Block|Profiling in universAAL]] 
 
