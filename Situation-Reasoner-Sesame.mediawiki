@@ -1,7 +1,7 @@
 ==Black-box Description==
 A general-purpose reasoner that uses the database of CHE (and the possibility of ontological reasoning of its storage engine) and builds up new contextual information using the power of the RDF query language SPARQL. It stores “situation queries” persistently and indexes them based on context events that must trigger its evaluation – as they are not meant as a one-time query that are answered and then forgotten, but they must generate related situational events whenever appropriate, depending on changes in the context.
 In this conjunction, the CM expert group believes that there is need for a graphically interactive tool to facilitate the definition and editing of rules based on the knowledge about available providers and / or loaded ontologies. This development task is however assumed to be done in Task 3.5.
-
+<!--
 ==Responsible partner(s)==
 Lead: Fraunhofer IGD (1.5PM)
 
@@ -17,7 +17,7 @@ Optional Support: FZI, UPM
 * 04/04/2011-04/10/2011: Perform tests and measure performance.
 * 04/11/2011-04/24/2011: Complete the documentation for alpha release and check overall integration with the final components.
 * 09/03/2011-09/28/2011: Adapt to the storage system selected / implemented in the Context Storage provide services on the service bus
-
+-->
 ==Current Status==
 There exists a reasoner ready to run together with the CHE based on Sesame. The reasoner provides it services at the context-bus. To make the handling of the reasoner more easy a client for simplified use of the calls and a client with a basic graphical user interface is provided.
 
@@ -71,8 +71,9 @@ Please make sure that you give the bundles in the list above start-levels with i
 * Extend the save-concept of rules (e.g. valid in a given time-interval or some kind of time-pattern)
 * Extend the concept of a Situation (e.g. many Situations that need to be matched in a given amount of time)
 * Simplify the creation of SPARQL queries to be running at the CHE (abstract in a way that a user do not need to know about SPARQL --> maybe a part of D3.5-D!?)
-
+<!--
 ==Testcases==
 * Basic tests: Define, configure and recognize a situation. Determine under which circumstances the situation is not properly rtecognized.
 * Performance tests: By sending a predefined set of bursts of related events, determine the capability of the SR of detecting multiple situations and its speed in recognizing them or if some saturation is produced.  
 * Size tests: Determine how the amount of stored information in the CHe database and te amount of stored situation rules affect the performance of the artifact.
+-->
