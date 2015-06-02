@@ -1,4 +1,4 @@
-<span style="font-size: small">
+<!--<span style="font-size: small">
 [[AAL Space Manager Tools|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
@@ -16,7 +16,7 @@
 
 __TOC__
 
-
+-->
 ==Black box description==
 All of the software artefacts for runtime support produced in tasks 2.1 and 2.2 have certain knowledge about the operation of the system, especially the artefacts of the middleware. Here, the expert group will analyze  how this knowledge can be shared as context info for increasing the reliability in system and adding diagnostic features. 
 
@@ -90,13 +90,13 @@ In this section, several high level rules for Diagnosis analysis will be defined
 
 === Division into components ===
 The Error Detection Unit is described in the [http://forge.universaal.org/wiki/middleware:Reliability_Building_Block#Artefact_.232_:_Error_Detection_Unit Middleware Expert Group], as part of the Reliability Building Block, since it is closely tied to that. The specific Reliability Reasoner, being a higher level Context-related manager, is explained here.
-
+<!--
 === Development Agenda of Platform Info & Providers ===
 * M21: Cooperate with the middleware group to analyze how the noticeable issues in the operation of the system found out by the middleware artefacts can be pushed up and caught here in order to produce and publish the  appropriate context events.
 * M24: Provide the context publishing code in accordance with the design decisions in the previous step
 * M27: Specify diagnostic rules for the Situation Reasoner
 * M33: Provide appropriate handlers for critical situations
-
+-->
 ==Reliability Reasoner==
 
 ===Black box description===
@@ -159,7 +159,7 @@ This artefact offers the following features.
 
 ===Design decisions & specification===
 The Reliability Reasoner is a special modification of the Situation Reasoner that uses the database of CHE and the ontological reasoning of its storage engine and builds up new contextual information using the power of the RDF query language SPARQL. It stores situation queries persistently and indexes them based on context events that must trigger its evaluation as they are not meant as a one-time query that are answered and then forgotten, but they must generate related situational events whenever appropriate, depending on changes in the context.
-
+<!--
 ===Implementation===
 The Reliability Reasoner has two concrete classes as follows.
 #Subscriber: which subscribes only to the context event publihsed by Error Detection Unit. It also has the diagsnotic rules as SPARQL queries implemented in its handleContextEvent() function.
@@ -181,7 +181,7 @@ There was no initial implementation from selected input projects.
 |  done
 |-
 |}
-
+-->
 <!--
 ===Test cases===
 
@@ -206,7 +206,7 @@ TBC
 
 ===Test cases===
 -->
-
+<!--
 == Chapters ==
 
 *[[Home|1 - Introduction to the Context Management Expert Group]]
@@ -215,3 +215,4 @@ TBC
 *[[Context Management Building Block|4 - Context Management in universAAL]] 
 *[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
 *[[RulesAndProviders|6 - Platform Information Rules and Providers]]
+-->
