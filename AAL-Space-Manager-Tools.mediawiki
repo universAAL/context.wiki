@@ -1,4 +1,4 @@
-<span style="font-size: small">
+<!--<span style="font-size: small">
 [[Context Management Building Block|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
@@ -16,7 +16,7 @@
 
 __TOC__
 
-
+-->
 ==Black box description==
 In D1.3C(IV), there was the separated Profiling building block, which "''Manages shared data representing user preferences and characteristics, so that interaction with the user is personalised, and all components are able to adapt their behaviour to the status and parameters that characterize the user with whom they interact. It will be necessary to provide a model for representing such shared data''". This original Profiling building block was split as defined in the design decisions into modelling of the data and management of the data. The modelling of the user and profile data is now part of the Context Modelling, as commented in the Context Modelling page.
 
@@ -311,7 +311,7 @@ There are other additional helper services provided by the AAL Space Server whic
 *The Context History Entrepot: http://forge.universaal.org/wiki/Context_History_Entrepot_Artifact
 *http://forge.universaal.org/gf/project/uaal_context/forum/?_forum_action=ForumMessageBrowse&thread_id=67&action=ForumBrowse&forum_id=154
 <!--END HERE-->
-
+<!--
 ===Implementation===
 ====Initial implementation from selected input projects====
 The first implementation of this component was the space.conf artifact from PERSONA and was also influenced by the SOPRANO LittleWorld. However it was remade again to match the design of the Profiling Server, only that handling the AAL Space and AAL Service Profiles.
@@ -352,3 +352,4 @@ The first implementation of this component was the space.conf artifact from PERS
 *[[Context Management Building Block|4 - Context Management in universAAL]] 
 *[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
 *[[RulesAndProviders|6 - Platform Information Rules and Providers]]
+-->
