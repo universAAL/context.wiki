@@ -1,4 +1,4 @@
-<span style="font-size: small">
+<!--<span style="font-size: small">
 [[Context Modeling Building Block|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
@@ -15,7 +15,7 @@
 
 
 __TOC__
-
+-->
 
 ==Black box description==
 As described in D1.3C(IV): "''This building block is supposed to provide for adequate communication (both push- and pull-based) between providers and consumers of context data, according to a common model for the representation of such information. Hence, it must (1) provide an appropriate brokering for a push-based communication between providers and consumers of context that makes it possible to keep the communication peers independent from each other, (2) guarantee a certain level of persistence both for reflecting the latest state and for making sure that the history of such data does not go lost as long as it might be needed, and (3) facilitate access to its own storage through appropriate support for querying the gathered context data.''". This is the same in D1.3D.
@@ -148,7 +148,7 @@ Context bus can only be interfaced by applications by extending context publishe
              new String[] { ContextEvent.PROP_CONTEXT_PROVIDER,
                  ContextProvider.PROP_CONTEXT_PROVIDER_TYPE }));
 Adding restrictions to the same pattern acts in an AND fashion for the matchmaking, while adding new patterns to the publisher or subscriber results in an OR combination. For more detailed instructions on how to compose patterns and how to create context publishers and subscribers refer to the [http://depot.universaal.org/hudson/job/middleware/site/mw.bus.context.core/apidocs/index.html context bus Javadoc] or the [http://forge.universaal.org/wiki/support:RD_Managing_Context_Information Reference Documentation].
-
+<!--
 ===Implementation===
 ====Initial implementation from selected input projects====
 Like the rest of buses the initial implemetation was taken from PERSONA but was upgraded in universAAL.
@@ -200,7 +200,7 @@ Like the rest of buses the initial implemetation was taken from PERSONA but was 
 * Basic tests: All tests of context management related components will use, inevitably, this component to work, so every test of any other context-related component works as a basic test for the Context Bus. All these tests can be considered thorough enough to check the bus operativeness.
 * Features tests: Test the proper operation of each feature implemented with a simple test case.
 * Performance tests & stress conditions: By sending a predefined set of bursts of context events, determine the capability of the bus to deliver properly all the events. Measure its speed and determine saturation values, if applicable, for one and multiple interconnected instances.
-
+-->
 ==Context storage: The context history entrepôt==
 
 ===Black box description===
@@ -522,7 +522,7 @@ If you are interested in implementing your own additional short-term context his
 * The default context store uses OpenRDF Sesame: http://www.openrdf.org/
 * Additional store modules use Openlink Virtuoso: http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/
 <!--END HERE-->
-
+<!--
 ===Implementation===
 ====Initial implementation from selected input projects====
 Like many other components, the initial implementation was taken from PERSONA, but due to the low performance it presented, the implementation was completely changed to include a new storage engine. It is now practically like a new component.
@@ -577,7 +577,7 @@ Like many other components, the initial implementation was taken from PERSONA, b
 * Query tests: Test complex queries response time with a small, medium and bug amount of stored information.
 * Size tests: Try to determine the usual amount of information a system can generate and store in the long term, and establish a limit for the maximum size from which ol information will have to be removed (or moved), taking into account the balance between relevancy of stored past information and effect of the size in the performance.
 * Synchronization tests: Test different situations for the synchronization process.
-
+-->
 ==Generic reasoner: The situation reasoner==
 ===Black box description===
 A general-purpose reasoner uses existing information from the context-bus and builds up new contextual information. For example you can assume from several switch-off events for lamps that a living area is dark now and send out an according context-event. To allow such a behavior we need to realize three different parts. First is a situation (in terms of a trigger at the bus) that indicates to check for a reasonable change. Next is a query at the existing data to be performed if the trigger matches. At last we need to know the event or new situation to send out as a result of a successful query. Such three elements together builds one rule that should be able to be dynamically added/removed to/from the system.  
@@ -632,7 +632,7 @@ It must be taken into account that low level events from which new events are bu
 The Generic Reasoner must provide appropriate methods for the management of the rules so that client components can register or unregister their rules. In consequence a proper storage system for the rules must be implemented.
 
 The expert group believes that there is need for a graphically interactive tool to facilitate the definition and editing of rules based on the knowledge about available providers and / or loaded ontologies. This development task is however assumed to be done as part of AAL Space Manager Tools.
-
+<!--
 ===Implementation===
 ====Initial implementation from selected input projects====
 The intital implementation, coming from PERSONA, can be observed in this [[Situation Reasoner|wiki page]]. The updated implementation is based at the new CHE with Sesame at its core. An addition to the previous version it make the functionality of the reasoner available as services and also provides a client to change rules during run-time more easily. More information about the new implementation you can get from this [[Situation Reasoner Sesame|wiki page]].
@@ -690,3 +690,4 @@ The intital implementation, coming from PERSONA, can be observed in this [[Situa
 *[[Context Management Building Block|4 - Context Management in universAAL]] 
 *[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
 *[[RulesAndProviders|6 - Platform Information Rules and Providers]]
+-->
