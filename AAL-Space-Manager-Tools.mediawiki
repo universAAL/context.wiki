@@ -208,7 +208,7 @@ In all samples <INSTANCE> represents the instance of the Resource (Profilable, P
 *Proposals for Profile parameters: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_69195
 *Links hub for Profiling discussions history: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_57b84
 <!--END HERE-->
-
+<!--
 ===Implementation===
 ====Initial implementation from selected input projects====
 In PERSONA there was exactly this same component with the same approach, purpose and design. However it has been developed from scratch for universAAL because of several reasons: performance of input project artifact, differences with current middleware code, differences in profiling ontology and in common data representation. The LittleWorld project of SOPRANO can also be taken into account for the RDF injection.
@@ -247,7 +247,7 @@ In PERSONA there was exactly this same component with the same approach, purpose
 ===Test cases===
 *Basic tests: Test each and every provided service with correct and wrong parameters and check the appropriate effect in the CHE storage and/or returned value.
 *Performance tests: Determine the performance of the execution of the services, and its relation to the amount of stored information and size of required information.
-
+-->
 ==AAL Space Server==
 
 ===Black box description===
