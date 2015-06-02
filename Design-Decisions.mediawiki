@@ -1,4 +1,4 @@
-<span style="font-size: small">
+<!--<span style="font-size: small">
 [[Home|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
@@ -16,14 +16,14 @@
 
 __TOC__
 
-
+-->
 ==Design decisions==
-This section reports the analysis and decisions made at the beginning of the project before the actual development took place. An evaluation of each artifact from the input projects to match requirements from universAAL was made and is available in this eRoom link: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_39542. But comparing each of these artifacts (based on the extent to which they accomplish the universAAL requirements) to one another across input projects would be a cumbersome task. Instead, the group held a series of discussions on several topics in order to come up with a set of basic design decisions that candidate components from input projects had to meet. These basic high-level decisions were taken to sort out the components and easily discard those that didn´t match the most basic design choices for universAAL.
+<!--This section reports the analysis and decisions made at the beginning of the project before the actual development took place. An evaluation of each artifact from the input projects to match requirements from universAAL was made and is available in this eRoom link: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_39542. But comparing each of these artifacts (based on the extent to which they accomplish the universAAL requirements) to one another across input projects would be a cumbersome task. Instead, the group held a series of discussions on several topics in order to come up with a set of basic design decisions that candidate components from input projects had to meet. These basic high-level decisions were taken to sort out the components and easily discard those that didn´t match the most basic design choices for universAAL.
 
 The result of all of these discussions, which can be consulted here: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_3e5ea, are the set of design decisions that must be met by input projects in order to be eligible. The following is an explanation of these discussions.
-
+-->
 ===Modelling===
-It has been quite easy to decide on ontologies as the means for representing context information. They are used by the wide majority of input projects and it is commonly accepted in the scope of context-awareness. As a main benefit, ontologies are human readable and can carry rich formal semantics that can be automatically processed by a computer.
+<!--It has been quite easy to decide on ontologies as the means for representing context information. They are used by the wide majority of input projects and it is commonly accepted in the scope of context-awareness. As a main benefit, ontologies are human readable and can carry rich formal semantics that can be automatically processed by a computer.
 
 How to handle the ontological representation of data is another issue, though. We decided that we will follow an OWL-like representation, that is, an ontology consists of an hierarchical set of classes, a hierarchical set of properties and a set of individuals. Properties define relationships between classes and individuals define instances of classes.
 How this approach is met by the artifacts is up to the strategy followed by each input project.
@@ -32,7 +32,7 @@ The strategy for the extension of the models (adding new representations of data
 Regarding User Model (and therefore Profiling), there were two approaches in the Input projects . One is having a separate strategy for handling user information (preferences, settings, characteristics...) and the rest of context information, each having a representation and a component for managing it. The other is having User information as a subset of the Context information. Therefore they are both represented in the same way and can be merged more easily, and it is still possible to have an independent component that helps in handling user profile data specifically. We chose this second approach because it is easier, clearer and more homogeneous.
 
 The resulting design decisions for Context Modelling are therefore the following:
-
+-->
 * We use ontologies. User profile is considered a specific part of the context data. Whether profile & context are stored in the same model and/or component, they both follow the same representation and expressions can be constructed merging them (that is solved by both using ontologies).
 * There is a separate component that handles specifically the user profiles, like a helper or utility component. (Data model storage can still be queried directly for user profile data)
 * Modelling language: OWL-like (Resources with properties). Context model must be able to be extended, as dynamically as possible (PERSONA easier than OpenAAL)
@@ -41,7 +41,7 @@ The resulting design decisions for Context Modelling are therefore the following
 * How do we make available model extensions to nodes.
 
 ===Context management===
-All context management engines from input projects are similar but some differences were noted and had to be decided upon. One of them is how the context information is shared between components. The most efficient and accepted way seemed to be forwarding of contextual information in the form of events, which together with the decision of using ontologies led to the representation of those events as Subject-predicate-Object statements, where Subject and Object can be further described with more statements. Such events would carry some metadata to help in conflict resolution, and also a timestamp for the history storage. This event approach is suitable for the Publish/Subscribe mechanism, but we decided that Query/Response paradigm must also be available. How this is performed however, is up to the selected artifacts, as it may be responsibility of other expert groups (such as service) depending on the input project.
+<!--All context management engines from input projects are similar but some differences were noted and had to be decided upon. One of them is how the context information is shared between components. The most efficient and accepted way seemed to be forwarding of contextual information in the form of events, which together with the decision of using ontologies led to the representation of those events as Subject-predicate-Object statements, where Subject and Object can be further described with more statements. Such events would carry some metadata to help in conflict resolution, and also a timestamp for the history storage. This event approach is suitable for the Publish/Subscribe mechanism, but we decided that Query/Response paradigm must also be available. How this is performed however, is up to the selected artifacts, as it may be responsibility of other expert groups (such as service) depending on the input project.
 
 From the input projects and several other projects dealing with context-awareness, two approaches were observed regarding the storage of context information: Either to store the current status of the context representation, or store the full history of the context.
 
@@ -60,7 +60,7 @@ Also related to storage is the fact that context information grows easily and sp
 Another point is Distribution. The example scenario is having a mobile device running the platform leaving its original AAL Space. In this situation other components might take care of the distribution, like the middleware, but still it affects the context components because there may be a lack of context information, or basic platform components. The 2 possible solutions are having the mobile device always connected to the main space, or replicate the missing context components with lightweight ones that will be later synchronized.
 
 From all the above discussions the following decisions were identified for the Context Management:
-
+-->
 * Perform reasoning for ontology conformance when storing (or before). Conflict resolution at querying. This way all information (conflicting or not) is stored, but not wrongly constructed information.
 * It is mandatory to store context history. And being able to query for current context '''directly''' to the platform is recommended (also recommended to use SPARQL for that)
 * History is stored with events, with their format containing timestamp.
@@ -72,19 +72,19 @@ From all the above discussions the following decisions were identified for the C
 * How Input project manages distribution of spaces. e.g: When a mobile device with the platform leaves the house.
 
 ===Other decisions===
-For other building blocks the discussions were not so evident, mainly because they are not usually addressed by the input project, or not in an uniform way as with the previous discussions. The following decisions were identified for these situations:
+<!--For other building blocks the discussions were not so evident, mainly because they are not usually addressed by the input project, or not in an uniform way as with the previous discussions. The following decisions were identified for these situations:
 
-For the "AAL Space management tools":
+For the "AAL Space management tools":-->
 * A modelling tool seems to be necessary, as well as (if needed) a tool for translating that ontology into code.
 * Take this tool into account when selecting the context modelling language.
 * Gather which tools should be needed as we take decisions and forward them as input to WP3.
 * The artifacts in charge of handling user profile are moved from Profiling building block to this block.
-
+<!--
 For the "Platform information rules and providers":
-* No input project has any mandatory platform context provider.
+* No input project has any mandatory platform context provider.-->
 * Decide if we include platform components that reason upon raw context data and provide common platform context data -> Special purpose reasoner. Dependant on work on other groups.
 * These providers are of interest as providers of information about the status of the platform itself. Their purpose is reliability, since this provided information can be use to diagnose the platform.
-
+<!--
 ==Analysis of input projects==
 The "Platform information rules and providers" and the "AAL Space management tools" blocks are made of pluggable components so we only took into account the decisions of the other blocks for choosing a single initial input project to provide the context related artifacts at the first stage.
 
@@ -115,3 +115,4 @@ However there are some points in which other projects (mainly SOPRANO) may perfo
 *[[Context Management Building Block|4 - Context Management in universAAL]] 
 *[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
 *[[RulesAndProviders|6 - Platform Information Rules and Providers]]
+-->
