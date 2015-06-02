@@ -53,21 +53,21 @@ __TOC__
 ==Definition==-->
 The context group deals with the provision of context information: the information that represents the situation of the environment and the user(s). In general, context information can be used by applications to adapt themselves to the current situation and provide a tailored service, or to know about some characteristics of the physical world.
 
-== [Design Decisions] ==
+== [[Design Decisions]] ==
 
-== [Context History Entrepot Artifact] ==
+== [[Context History Entrepot Artifact]] ==
 
-== [Profiling Server] ==
+== [[Profiling Server]] ==
 
-== [AAL Space Server] ==
+== [[AAL Space Server]] ==
 
-== [Generic Reasoner Building Block] ==
+== [[Generic Reasoner Building Block]] ==
 
-== [Situation Reasoner] ==
+== [[Situation Reasoner]] ==
 
-== [Drools Reasoner] ==
+== [[Drools Reasoner]] ==
 
-== [Reliability Reasoner] ==
+== [[Reliability Reasoner]] ==
 
 
 <!--
