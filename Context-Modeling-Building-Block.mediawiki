@@ -243,7 +243,7 @@ The design that came from PERSONA was not satisfactory and a new one was address
 ====Initial implementation from selected input projects====
 In PERSONA it was integrated in the CASF ontology, together with physical world concepts, but it was not completely developed and had a different design.
 ====Work division====
-* Lead: <!--Fraunhofer IGD-->UPM
+* Lead: UPM
 * Support: Fraunhofer IGD, FZI, UPVLC
 ====Development plan====
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -350,7 +350,7 @@ The design that came from PERSONA was not satisfactory and a new one was evolved
 ====Initial implementation from selected input projects====
 In PERSONA it was integrated in the CASF ontology, together with physical world concepts, but it was not completely developed and had a preliminary design.
 ====Work division====
-* Lead: <!--Fraunhofer IGD-->UPM
+* Lead: UPM
 * Support: Fraunhofer IGD, FZI, UPVLC
 ====Development plan====
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -404,7 +404,7 @@ In PERSONA it was integrated in the CASF ontology, together with physical world 
 ==Profiling ontology==
 ===Black box description===
 The profiling ontology covers the concepts needed originally by the User Model building block, but adds a twist to its final purpose. Not only it models users and their characteristics, but also any other basic concept which characteristics are of interest to the universAAL platform: The AAL Services and the AAL Space themselves. This way the ontology is dedicated to model profiles of entities that can be further described through these profiles and further sub-profiles.
-<!-- old link [[Profiling Ontology|'''ont.profile''']]: Java representation of the profiling ontology, including all the user-related data.-->
+
 
 ===Bundles===
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -461,8 +461,8 @@ These profiles and sub-profiles are mostly empty, with only basic characteristic
 In PERSONA the profiling ontology contained all data related to user model. It was based on the CASF ontology and defined multiple user types and accordingly profiles, each with specific additional information such as identification, preferences, impairments and illnesses. It was completely abandoned and a new Profiling ontology was created following the design decisions. The previous implementation can be found in [[Profiling Ontology|this wiki]].
 
 ====Work division====
-* Lead: <!--Fraunhofer IGD-->UPVLC
-* Support: Fraunhofer IGD, FZI<!--, UPVLC-->
+* Lead: UPVLC
+* Support: Fraunhofer IGD, FZI
 ====Development plan====
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
