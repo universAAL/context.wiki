@@ -16,13 +16,13 @@
 
 __TOC__
 
--->
+
 ==Design decisions==
-<!--This section reports the analysis and decisions made at the beginning of the project before the actual development took place. An evaluation of each artifact from the input projects to match requirements from universAAL was made and is available in this eRoom link: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_39542. But comparing each of these artifacts (based on the extent to which they accomplish the universAAL requirements) to one another across input projects would be a cumbersome task. Instead, the group held a series of discussions on several topics in order to come up with a set of basic design decisions that candidate components from input projects had to meet. These basic high-level decisions were taken to sort out the components and easily discard those that didn´t match the most basic design choices for universAAL.
+This section reports the analysis and decisions made at the beginning of the project before the actual development took place. An evaluation of each artifact from the input projects to match requirements from universAAL was made and is available in this eRoom link: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_39542. But comparing each of these artifacts (based on the extent to which they accomplish the universAAL requirements) to one another across input projects would be a cumbersome task. Instead, the group held a series of discussions on several topics in order to come up with a set of basic design decisions that candidate components from input projects had to meet. These basic high-level decisions were taken to sort out the components and easily discard those that didn´t match the most basic design choices for universAAL.
 
 The result of all of these discussions, which can be consulted here: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_3e5ea, are the set of design decisions that must be met by input projects in order to be eligible. The following is an explanation of these discussions.
 -->
-===Modelling===
+==Context Modelling==
 <!--It has been quite easy to decide on ontologies as the means for representing context information. They are used by the wide majority of input projects and it is commonly accepted in the scope of context-awareness. As a main benefit, ontologies are human readable and can carry rich formal semantics that can be automatically processed by a computer.
 
 How to handle the ontological representation of data is another issue, though. We decided that we will follow an OWL-like representation, that is, an ontology consists of an hierarchical set of classes, a hierarchical set of properties and a set of individuals. Properties define relationships between classes and individuals define instances of classes.
@@ -40,7 +40,42 @@ The resulting design decisions for Context Modelling are therefore the following
 * How do we address "OWL-like":OWL itself, subset, inspiration...
 * How do we make available model extensions to nodes.-->
 
-===Context management===
+Therefore we have that data representation is handled by means of ontologies. The ontologies will follow an OWL-like approach: concepts are represented like classes, which inherit from other and have properties that link to other ones, and the properties are concepts themselves. There will be an ontology for Context domain, another for User domain, and then the possibility to add further ontologies modelling domains as they are needed:
+
+* The '''Context''' domain represents how the data is shared: The Context Events (and their metadata). We decided before that Context is shared using Context Events with the form of S-p-O statements. Subject and Object can be any ontology concept of the available domains, but must be linked through one of the Subject´s properties, acting as the predicate. This is what the publishers push to the bus and the subscribers get from it in the "push" feature required for Context Management (to be explained in its section).
+
+* The '''User''' domain represents user preferences and characteristics. Because it is already a "data domain", not a "metamodel" like the Context model, it can be regarded as a basic Model Extension.
+
+* The '''Extensions''' represent any other domain that can be added further, although some basic domains will be provided by default. 
+
+These default domains (required by management components at lower or equal layers) together with the user and context models are mandatory in all nodes, and are called the "Upper Ontology", because all further domains will build on top of these.
+
+When adding new domains, these must be able to be added after the setup of the platform. These extensions should be loadable at runtime without the need of restarting the platform, although it is not mandatory. What is mandatory is that at least it is enough with stopping the platform, adding the new models, and restart the platform, without needing to re-compile or re-write any code of platform components. All other models are optional and considered as model extensions, even if they are required by upper components that are mandatory.
+
+Finally take into account that the strategy towards data representation and how this and its ontologies are implemented is handled by the Middleware group. Here only the representation of context information is addressed.
+
+===Particularities of sharing context events===
+To provide context information to the system (to the rest of interested peers), such information must be properly built into a Context Event. The first and most important step is building the Subject-predicate-Object statement. It is possible to include more statements (more properties with more values) to both Subject and Object to describe them further, and pack these into the event, but only the statement linking Subject, predicate and Object can be considered relevant and its transmission is 100% assured.
+
+This means that when building an event that states User-isInLocation-Kitchen this statement is the only relevant information that the provider wants to transmit, and the only one that can be extracted for certain by a subscriber. It is possible to add further statements describing the User or the Kitchen (like the user name or the kitchen temperature) that could be packed within the event "embedded" in the Subject or Object but there is no guarantee by the bus that this information is going to be delivered, as it depends on other factors like serialization level.
+
+Once the main statement S-p-O has been built, a set of metadata can be added to the Event, like the Timestamp, the Provider information, the confidence and temporal validity.
+
+Regarding the Context Provider Information, it is an ontological description of the provider (the concepts of Provider and Provider Type are included as part of the Context model domain). It can be used as part of the subscription patterns (see below) or later in the storage and querying, to discriminate between providers of information (provenance). The Timestamp defines the exact time at which the event was sent. The confidence determines how reliable the information is, and finally the temporal validity declares for how long this information is to be considered valid.
+
+===Subscribing for context via context event patterns===
+To receive Context Events, and only the Context Events a Subscriber is interested in, it must register to the publish/subscribe mechanism with a certain set of Event Patterns. Patterns describe limitations and restrictions over Events, describing what Events will match our interests. Any part of the event can be restricted to the Subscriber interest, and those not restricted are regarded as wildcard. Thus it is possible to receive only events with a certain type of subject, from a certain provider, or with a confidence  greater than certain value.
+
+It is also possible to define restrictions on Subject and Object over additional properties that are not the predicate that links them, but it must be taken into account the particularities of this commented above. This is also an issue when receiving the events, because a Subscriber could try to extract such additional information, but there is no certainty that this has been included, unless it has been explicitly stated in the subscription patterns.
+
+===The Context Bus artifact and the metamodel ontology===
+All the Context metamodel described above (Context Events, Patterns, Metadata and so on) is implemented in the Context Bus artifact, which takes care of the brokerage part of the Context Management. This is because the Context metamodel is inherent to the operation of the brokerage (the bus). The information of this artifact however can be found in the [[Context Management Building Block#Context brokerage: The context bus|Context Management]] section.
+
+===Division into components===
+The models ("Upper Ontology" context, user... but also any other) themselves are represented by ontologies, each describing a domain. These ontology domains will be addressed here as "components", and each of them can be implemented in an artifact. It is a convenient way to isolate domains per artifact. However other ontology artifacts are created for universAAL for different purposes. The actual artifacts being used are reported in the ontologies project wiki page: http://forge.universaal.org/wiki/ontologies:Home, which includes both the "Upper Ontology" and the rest of extensions. Note as well that the ontologies do not provide features on their own, because they are just a model. The features represented here mean the sub-domains or concepts each ontology models. In this section only the domains of the "Upper Ontology" will be presented.
+
+'''Note:''' ''The development agendas shown in the next sections describing the Upper Ontology list the development that has already finished. However, the initial set of ontologies introduced here can be modified (change, replacement, extension, deprecation) depending on the demands in all other development threads in universAAL. This is a continuous maintenance task, listed as the last point in each agenda. The development agendas of the other ontologies (the extensions) are responsibility of whatever component introduced (needed) them.''
+==Context management==
 <!--All context management engines from input projects are similar but some differences were noted and had to be decided upon. One of them is how the context information is shared between components. The most efficient and accepted way seemed to be forwarding of contextual information in the form of events, which together with the decision of using ontologies led to the representation of those events as Subject-predicate-Object statements, where Subject and Object can be further described with more statements. Such events would carry some metadata to help in conflict resolution, and also a timestamp for the history storage. This event approach is suitable for the Publish/Subscribe mechanism, but we decided that Query/Response paradigm must also be available. How this is performed however, is up to the selected artifacts, as it may be responsibility of other expert groups (such as service) depending on the input project.
 
 From the input projects and several other projects dealing with context-awareness, two approaches were observed regarding the storage of context information: Either to store the current status of the context representation, or store the full history of the context.
@@ -71,7 +106,8 @@ From all the above discussions the following decisions were identified for the C
 * Choose storage system
 * How Input project manages distribution of spaces. e.g: When a mobile device with the platform leaves the house.
 -->
-===Other decisions===
+
+==Other decisions==
 <!--For other building blocks the discussions were not so evident, mainly because they are not usually addressed by the input project, or not in an uniform way as with the previous discussions. The following decisions were identified for these situations:
 
 For the "AAL Space management tools":-->
