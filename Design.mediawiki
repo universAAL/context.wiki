@@ -29,27 +29,36 @@ To receive Context Events, and only the Context Events a Subscriber is intereste
 It is also possible to define restrictions on Subject and Object over additional properties that are not the predicate that links them, but it must be taken into account the particularities of this commented above. This is also an issue when receiving the events, because a Subscriber could try to extract such additional information, but there is no certainty that this has been included, unless it has been explicitly stated in the subscription patterns.
 
 ===Components===
-All the Context metamodel described above (Context Events, Patterns, Metadata and so on) is implemented in the Context Bus, which takes care of the brokerage part of the Context Management. This is because the Context metamodel is inherent to the operation of the brokerage (the bus). Information about the Context Bus, its API and how to use it can be found [here].
+All the Context metamodel described above (Context Events, Patterns, Metadata and so on) is implemented in the Context Bus, which takes care of the brokerage part of the Context Management. This is because the Context metamodel is inherent to the operation of the brokerage (the bus). Information about the Context Bus, its API and how to use it can be found here [https://github.com/universAAL/platform/wiki/RD-Managing-Context-Information].
 
 ==Context Storage==
-* Perform reasoning for ontology conformance when storing (or before). Conflict resolution at querying. This way all information (conflicting or not) is stored, but not wrongly constructed information.
-* It is mandatory to store context history. And being able to query for current context '''directly''' to the platform is recommended (also recommended to use SPARQL for that)
-* History is stored with events, with their format containing timestamp.
-* Event format is S-p-O statement with metadata. S & O can be further described in the same event with more statements or other structures.
-* Encryption of storage must be done but "how" depends on the implementation/chosen component
+All context information that has been validated and circulated through the system must be able to be stored (that is, only context information that is made available to other components other than the one that originated it). This is useful for logging purposes but also functional reasons, because it allows the composition of an overall "current context" that can be consulted. It is assumed that this context information has some timestamp associated. Such timestamp information must be stored with it in the storage component. Such information is stored in the format of context events, as it is the original format for the transmission of the context information, and also allows the merge in an overall context model.
+
+Only well-constructed information is stored. This means that at some point prior to the storage some reasoning to check the conformance of the ontological representation of context data must be performed. This reasoning will be made by the storage component if it has not been done before by the components in charge of communicating context information.
+
+No other reasoning is required in the storage component (aggregation, accuracy, confidence, conflict resolution...). For conflict resolution when conflicting information has been stored, the component will provide enough query facilities to enable querying components to discern and filter between these conflicting informations. For this purposes accuracy, confidence and other metadata associated to context information that helps in this matter must be also stored.
+
+Summarizing, reasoning for ontology conformance is performed when storing (or before). Conflict resolution at querying. This way all information (conflicting or not) is stored, but not wrongly constructed information.
+
+The storage of the information in this way must enable querying components to ask for the '''current''' context information, that is, information that represents the current status of all context items in the environment. It was recommended, though, that querying for this current information is made as easy as possible for querying components (publishing convenient services for this purpose). There should also be some facility to allow querying components to use SPARQL over the stored ontological context data - although this should be restricted only to certain, trusted components.
+
+Finally, because stored data may compromise privacy, it has to be stored encrypted.
+
 ===Components===
+There is one central Manager playing the role of Context Store, and that is the [[Context-History-Entrepot-Artifact|Context History Entrepot]].
 
 ==Context Reasoning==
 One of the requirements of universAAL is providing a reasoning facility for applications to use it in a generic manner. This led to developing different Reasoners. A Reasoner is an architectural component that delivers aggregated/derived context information in terms of context ontology. Normally it registers to the providers of context information in order to use context data from lower levels and produce context data on a higher level and publish it through the appropriate channel. There are two kinds of Reasoners: 
 * Special-purpose reasoners: That act as "experts" for deriving a specific (set of) context information. 
 * General-purpose reasoners: That can derive high-level context information from low-level data based on a rule repository.
 
+===Components===
 The following reasoners have been implemented and are available to use:
 
-*Generic Reasoner
-*Situation Reasoner
-*Drools Reasoner
-*Reliability Reasoner
+*[[Generic-Reasoner-Building-Block]]
+*[[Situation-Reasoner]]
+*[[Drools-Reasoner]]
+*[[Reliability-Reasoner]]
 
 ==User and environment data management==
 Regarding management of user and profile data, this is one of the most required informations in the execution of AAL services, as has been confirmed in the input projects, it is of great help to have a component that manages and centralizes these requests. Without it, it would still be possible to query for that information making use of the query capabilities of the Context Management building block, because the user profile is a subset of the context information. But by using such a profiling component it is easier for other components, applications and future developments to easily get and update the desired profile information without messing with the context management. Also would ease the task of introducing and maintaining user data.
@@ -62,7 +71,7 @@ It must always be possible to update profiling data without the need of the Prof
 ===Profiles===
 The Profile Manager components provide an interface for manipulating profiles. Profiles are a collection of information about some entity. For example, if we consider the entity to be an oven or a fridge, the profile could contain information about the name of manufacturer, the time of installation, the optimal temperature etc.
 <!--
-===Time-Dependency===
+___Time-Dependency___
 Even if we leave out more dynamic information like whether the door of the fridge is open or closed, the information given is still inherently time-dependent. The manufacturer company, for example, might change its name or the optimal temperature might vary depending on the types of foods that are stored. Accordingly, the validity of information is time-dependent and, consequently, a profile is a time-dependent collection of information about some entity. 
 
 The Profile Manager provides interfaces that allow the update of profiles, while time-dependent access to profiles (access to the profiles that are currently valid but also to those valid in the past) is a feature dependant on the underlying Context Store component (CHE). From this directly follows the need for persistent storage of current and historic profile information.
@@ -71,7 +80,7 @@ The Profile Manager provides interfaces that allow the update of profiles, while
 The Profile Manager is expected to be used concurrently by different clients. This may lead to inconsistencies and conflicts in the information that is to be stored and accessed. Inconsistencies and conflicts might be further complicated by the dynamic nature of the environment of an AAL-Space where different Profile Managers might come and go over time, which, in turn, requires a process of synchronization that has to resolve inconsistencies and conflicts between data stored in different Profile Managers. 
 Since data inconsistency and conflicts is a problem of all persistent data that is stored in the Context Store, this problem is handled within the Context Store directly. The Profile Manager, however, will provide transactional semantics for typical profile operations like creation, deletion and updates (which may be non-atomic in terms of Context Store operations). Therefore, the Profile Manager interface is inherently thread-safe.
 <!--
-===Provision of Initial AAL-Space Profile===
+___Provision of Initial AAL-Space Profile___
 Certain profile information might be required so that essential platform components can function correctly. For example, an initial AAL-Space profile that describes the physical layout of the AAL-Space and its users is needed by almost all applications. To simplify the set-up of an AAL-Space, special Profile Manager client editors should as part of the Profile Manager components (notice however that these were moved to other groups or WP). These can be used at installation time to set up the initial information by the technical installer or by the user. The set up method may include (but is not limited to) reading in profile information from an RDF-file. Although RDF can be serialized in several formats, the turtle syntax is widely regarded as the simplest to use, and can be injected directly in the current implementation of the Context Store.
 
 The physical world ontology, included by default in all installations, contains all concepts and properties required to define the physical environment of a Space, while the profiling ontology covers the technical abstract aspects in their profiles.
