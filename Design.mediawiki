@@ -14,7 +14,7 @@ The '''Context''' domain represents how the data is shared: The Context Events (
 
 There are other default domains required by management components at lower or equal layers, describing how data is represented in universAAL, like a "metamodel" (for example, Service management would have its own metamodel, with requests and profiles...). These default domains, mandatory in all nodes, are called the "Upper Ontology", because all additional domains will build on top of these. This is all described in the [https://github.com/universAAL/ontology/wiki ontologies documentation], here only the representation of context information is addressed.
 
-===Modelling of context events===
+===Context events===
 To provide context information to the system (to the rest of interested peers), such information must be properly built into a Context Event. The first and most important step is building the Subject-predicate-Object statement. It is possible to include more statements (more properties with more values) to both Subject and Object to describe them further, and pack these into the event, but only the statement linking Subject, predicate and Object can be considered relevant and its transmission is 100% assured.
 
 This means that when building an event that states User-isInLocation-Kitchen this statement is the only relevant information that the provider wants to transmit, and the only one that can be extracted for certain by a subscriber. It is possible to add further statements describing the User or the Kitchen (like the user name or the kitchen temperature) that could be packed within the event "embedded" in the Subject or Object but there is no guarantee by the bus that this information is going to be delivered, as it depends on other factors like serialization level.
@@ -23,27 +23,33 @@ Once the main statement S-p-O has been built, a set of metadata can be added to 
 
 Regarding the Context Provider Information, it is an ontological description of the provider (the concepts of Provider and Provider Type are included as part of the Context model domain). It can be used as part of the subscription patterns (see below) or later in the storage and querying, to discriminate between providers of information (provenance). The Timestamp defines the exact time at which the event was sent. The confidence determines how reliable the information is, and finally the temporal validity declares for how long this information is to be considered valid.
 
-===Subscribing for context via context event patterns===
+===Subscribing for context events===
 To receive Context Events, and only the Context Events a Subscriber is interested in, it must register to the publish/subscribe mechanism with a certain set of Event Patterns. Patterns describe limitations and restrictions over Events, describing what Events will match our interests. Any part of the event can be restricted to the Subscriber interest, and those not restricted are regarded as wildcard. Thus it is possible to receive only events with a certain type of subject, from a certain provider, or with a confidence  greater than certain value.
 
 It is also possible to define restrictions on Subject and Object over additional properties that are not the predicate that links them, but it must be taken into account the particularities of this commented above. This is also an issue when receiving the events, because a Subscriber could try to extract such additional information, but there is no certainty that this has been included, unless it has been explicitly stated in the subscription patterns.
 
-===The Context Bus and the metamodel ontology===
-All the Context metamodel described above (Context Events, Patterns, Metadata and so on) is implemented in the Context Bus, which takes care of the brokerage part of the Context Management. This is because the Context metamodel is inherent to the operation of the brokerage (the bus).
+===Components===
+All the Context metamodel described above (Context Events, Patterns, Metadata and so on) is implemented in the Context Bus, which takes care of the brokerage part of the Context Management. This is because the Context metamodel is inherent to the operation of the brokerage (the bus). Information about the Context Bus, its API and how to use it can be found [here].
+
+==Context Storage==
+* Perform reasoning for ontology conformance when storing (or before). Conflict resolution at querying. This way all information (conflicting or not) is stored, but not wrongly constructed information.
+* It is mandatory to store context history. And being able to query for current context '''directly''' to the platform is recommended (also recommended to use SPARQL for that)
+* History is stored with events, with their format containing timestamp.
+* Event format is S-p-O statement with metadata. S & O can be further described in the same event with more statements or other structures.
+* Encryption of storage must be done but "how" depends on the implementation/chosen component
+===Components===
 
 ==Context Reasoning==
 One of the requirements of universAAL is providing a reasoning facility for applications to use it in a generic manner. This led to developing different Reasoners. A Reasoner is an architectural component that delivers aggregated/derived context information in terms of context ontology. Normally it registers to the providers of context information in order to use context data from lower levels and produce context data on a higher level and publish it through the appropriate channel. There are two kinds of Reasoners: 
 * Special-purpose reasoners: That act as "experts" for deriving a specific (set of) context information. 
 * General-purpose reasoners: That can derive high-level context information from low-level data based on a rule repository.
 
-From all the above discussions the following decisions were identified for the Context Management:
+The following reasoners have been implemented and are available to use:
 
-* Perform reasoning for ontology conformance when storing (or before). Conflict resolution at querying. This way all information (conflicting or not) is stored, but not wrongly constructed information.
-* It is mandatory to store context history. And being able to query for current context '''directly''' to the platform is recommended (also recommended to use SPARQL for that)
-* History is stored with events, with their format containing timestamp.
-* Event format is S-p-O statement with metadata. S & O can be further described in the same event with more statements or other structures.
-* Encryption of storage must be done but "how" depends on the implementation/chosen component
-* We include a generic reasoning component for apps, to which they can delegate reasoning by some rules. -> Generic reasoner. Must decide how reasoning is applied depending on the context modelling language.
+*Generic Reasoner
+*Situation Reasoner
+*Drools Reasoner
+*Reliability Reasoner
 
 ==User and environment data management==
 Regarding management of user and profile data, this is one of the most required informations in the execution of AAL services, as has been confirmed in the input projects, it is of great help to have a component that manages and centralizes these requests. Without it, it would still be possible to query for that information making use of the query capabilities of the Context Management building block, because the user profile is a subset of the context information. But by using such a profiling component it is easier for other components, applications and future developments to easily get and update the desired profile information without messing with the context management. Also would ease the task of introducing and maintaining user data.
@@ -53,75 +59,24 @@ However, since the user model is now part of the context model, this feature cou
 The methods it must provide include "get" and "set" operations on all related user profile data, or at least the most basic and used parameters. These "get" and "set" operation should also allow to edit existing information or create it if it didn´t exist. The "edit" and "create" options can be independent methods in case this is not allowed by the initial "get" and "set".
 It must always be possible to update profiling data without the need of the Profiling component, so this data must be updateable by using the Context management infrastructure alone.
 
-===Profile Information===
+===Profiles===
 The Profile Manager components provide an interface for manipulating profiles. Profiles are a collection of information about some entity. For example, if we consider the entity to be an oven or a fridge, the profile could contain information about the name of manufacturer, the time of installation, the optimal temperature etc.
-
+<!--
 ===Time-Dependency===
 Even if we leave out more dynamic information like whether the door of the fridge is open or closed, the information given is still inherently time-dependent. The manufacturer company, for example, might change its name or the optimal temperature might vary depending on the types of foods that are stored. Accordingly, the validity of information is time-dependent and, consequently, a profile is a time-dependent collection of information about some entity. 
 
 The Profile Manager provides interfaces that allow the update of profiles, while time-dependent access to profiles (access to the profiles that are currently valid but also to those valid in the past) is a feature dependant on the underlying Context Store component (CHE). From this directly follows the need for persistent storage of current and historic profile information.
-
+-->
 ===Concurrency, Inconsistencies and Conflicts===
 The Profile Manager is expected to be used concurrently by different clients. This may lead to inconsistencies and conflicts in the information that is to be stored and accessed. Inconsistencies and conflicts might be further complicated by the dynamic nature of the environment of an AAL-Space where different Profile Managers might come and go over time, which, in turn, requires a process of synchronization that has to resolve inconsistencies and conflicts between data stored in different Profile Managers. 
 Since data inconsistency and conflicts is a problem of all persistent data that is stored in the Context Store, this problem is handled within the Context Store directly. The Profile Manager, however, will provide transactional semantics for typical profile operations like creation, deletion and updates (which may be non-atomic in terms of Context Store operations). Therefore, the Profile Manager interface is inherently thread-safe.
-
+<!--
 ===Provision of Initial AAL-Space Profile===
-Certain profile information might be required so that essential platform components can function correctly. For example, an initial AAL-Space profile that describes the physical layout of the AAL-Space and its users is needed by almost all applications. To simplify the set-up of an AAL-Space, special Profile Manager client editors should as part of the Profile Manager components (notice however that these were moved to other groups or WP). These can be used at installation time to set up the initial information by the technical installer or by the user. The set up method may include (but is not limited to) reading in profile information from an RDF-file. Although, RDF can be serialized in several formats, the turtle syntax is widely regarded as the simplest to use, and can be injected directly in the current implementation of the Context Store.
+Certain profile information might be required so that essential platform components can function correctly. For example, an initial AAL-Space profile that describes the physical layout of the AAL-Space and its users is needed by almost all applications. To simplify the set-up of an AAL-Space, special Profile Manager client editors should as part of the Profile Manager components (notice however that these were moved to other groups or WP). These can be used at installation time to set up the initial information by the technical installer or by the user. The set up method may include (but is not limited to) reading in profile information from an RDF-file. Although RDF can be serialized in several formats, the turtle syntax is widely regarded as the simplest to use, and can be injected directly in the current implementation of the Context Store.
 
 The physical world ontology, included by default in all installations, contains all concepts and properties required to define the physical environment of a Space, while the profiling ontology covers the technical abstract aspects in their profiles.
-
-===Division into components===
-This leads to the decomposition into three different components in the scope of the concrete architecture. Each of them would account for certain sub-blocks that were defined in the Context Management block in the concrete architecture:
-* '''Brokerage''' (covered blocks: Publish, Subscribe, Brokering, Querying)
-* '''Storage''' (covered blocks: Storage, Querying, Reasoning)
-* '''Reasoning''' (covered blocks: Reasoning)
-* The Profiling Server: It will interface with the Context Store to provide accessible services for handling user-related profiles.
-* The AAL Space Server (to be integrated into WP3 uCC): It will interface with the Context Store to provide accessible services for handling AAL Space-related profiles.
-* The Profiling Editor (moved to WP3): Allows a user to edit user-related profiles.
-* The AAL Space Editor (moved to WP3): Allows a user to edit AAL Space-related profiles.
-
-==Other decisions==
-<!--For other building blocks the discussions were not so evident, mainly because they are not usually addressed by the input project, or not in an uniform way as with the previous discussions. The following decisions were identified for these situations:
-
-For the "AAL Space management tools":-->
-* A modelling tool seems to be necessary, as well as (if needed) a tool for translating that ontology into code.
-* Take this tool into account when selecting the context modelling language.
-* Gather which tools should be needed as we take decisions and forward them as input to WP3.
-* The artifacts in charge of handling user profile are moved from Profiling building block to this block.
-<!--
-For the "Platform information rules and providers":
-* No input project has any mandatory platform context provider.-->
-* Decide if we include platform components that reason upon raw context data and provide common platform context data -> Special purpose reasoner. Dependant on work on other groups.
-* These providers are of interest as providers of information about the status of the platform itself. Their purpose is reliability, since this provided information can be use to diagnose the platform.
-<!--
-==Analysis of input projects==
-The "Platform information rules and providers" and the "AAL Space management tools" blocks are made of pluggable components so we only took into account the decisions of the other blocks for choosing a single initial input project to provide the context related artifacts at the first stage.
-
-We performed a comparison between the input projects analysing how well they accomplish the design decisions taken. The output can be observed in this document: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_3e271, but here is a summary:
-
-[[https://raw.githubusercontent.com/wiki/universAAL/context/contextTable.jpg]]
-
-(<nowiki/>*) ''These are implementation issues, not decisions, which depend on the input project. Their performance is evaluated instead of the adaptation to the decision.''
-
-==Adoption of technologies==
-Following this comparison a discussion was held in which we decided that, for each input project:
-* OASIS - Is the project that matches the least. The reason is that it has no context management (only rough concepts related to user profile), so it cannot be eligible for providing context management for universAAL. Take into account that the negative cells do not mean that these features don´t exist at all in OASIS, only that they don´t exist as context management or are not suitable to our interests.
-* MPOWER - Very few design decisions are matched. There is lack of information on a couple of aspects, but even if they matched it wouldn´t improve the overall acceptance.
-* AMIGO - Quite some matching decisions related to modelling, but for context management there is either lack of information or software code, so we cannot use it.
-* SOPRANO - Acceptable.
-* PERSONA - Acceptable.
-So in the end it´s a choice between SOPRANO and PERSONA, from which we choose PERSONA because:
-# It has the best results in the comparison with the decisions.
-# Has a good software modularity that helps dividing the work, the assignation between blocks and SW artifacts, and the integration development.
-# It is already selected in other groups and therefore will be easier to integrate with them.
-However there are some points in which other projects (mainly SOPRANO) may perform better than the components of PERSONA. In consequence, while having PERSONA as the basis for context awareness at first, later other components from other input projects will substitute certain artifacts of PERSONA that do not perform as good as them.
-
-== Chapters ==
-
-*[[Home|1 - Introduction to the Context Management Expert Group]]
-*[[Design Decisions|2 - General Design Decisions from Consolidation Process]]
-*[[Context Modeling Building Block|3 - Context Modelling in universAAL]] 
-*[[Context Management Building Block|4 - Context Management in universAAL]] 
-*[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
-*[[RulesAndProviders|6 - Platform Information Rules and Providers]]
 -->
+===Components===
+There are two Managers that handle user and environment information profiles. They work the same way, but are specialized in their respective domains:
+* The Profiling Server: It will interface with the Context Store to provide accessible services for handling user-related profiles.
+* The AAL Space Server: It will interface with the Context Store to provide accessible services for handling AAL Space-related profiles.
