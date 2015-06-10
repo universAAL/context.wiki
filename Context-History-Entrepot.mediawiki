@@ -192,7 +192,7 @@ The configuration values they use are the same than the default engines: STORE.L
 ! align="left" bgcolor="#DDDDDD" | Default
 |-
 | colspan="3" | STORE.ENCRYPT
-| -
+|-
 |Determines whether the values stored in the engine would be encrypted. This option must be consistent: a store created with encryption enabled can only work properly if encryption is enable in subsequent executions. Performance is affected.
 |Boolean   
 |None (understood as false)
