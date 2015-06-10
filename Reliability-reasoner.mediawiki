@@ -1,22 +1,3 @@
-<!--<span style="font-size: small">
-[[AAL Space Manager Tools|<< prev]] 
-</span> <span style="font-size: medium"> | 
-[[Home|1]] 
-[[Design Decisions|2]] 
-[[Context Modeling Building Block|3]]  
-[[Context Management Building Block|4]] 
-[[AAL Space Manager Tools|5]]
-['''6'''] 
-| </span> <span style="font-size: small"> 
-'''next >>'''</span>
-
-
-<font size="6">Platform Information Rules and Providers</font>
-
-
-__TOC__
-
--->
 ==Black box description==
 All of the software artefacts for runtime support produced in tasks 2.1 and 2.2 have certain knowledge about the operation of the system, especially the artefacts of the middleware. Here, the expert group will analyze  how this knowledge can be shared as context info for increasing the reliability in system and adding diagnostic features. 
 
