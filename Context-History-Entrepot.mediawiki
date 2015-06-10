@@ -122,17 +122,18 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
-! align="left" bgcolor="#DDDDDD" | Value
 |-
-|  STORE.LOCATION
+| colspan="3" | STORE.LOCATION
+|-
+|Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
 |Path 
 |None 
-|Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
 |-
-|  STORE.PRELOAD
+| colspan="3" | STORE.PRELOAD
+|-
+|Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
 |Boolean 
 |None (understood as false) 
-|Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
 |-
 |}
 
@@ -141,22 +142,24 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
-! align="left" bgcolor="#DDDDDD" | Value
 |-
-|  STORE.LOCATION
+| colspan="3" | STORE.LOCATION
+|-
+|Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
 |Path   
 |None   
-|Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
 |-
-|  STORE.PRELOAD
+| colspan="3" | STORE.PRELOAD
+|-
+|Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
 |Boolean 
 |None (understood as false) 
-|Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
 |-
-|  STORE.CONFIDENCE
+| colspan="3" | STORE.CONFIDENCE
+|-
+|Threshold for confidence value, 0 to 100, representing percentage. If the property is not present, which happens by deafult, it does not check confidence.
 |Percentage   
 |None (understood as 0 = Disabled)   
-|Threshold for confidence value, 0 to 100, representing percentage. If the property is not present, which happens by deafult, it does not check confidence.
 |-
 |}
 
