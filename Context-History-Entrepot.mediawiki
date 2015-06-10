@@ -52,59 +52,66 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
-! align="left" bgcolor="#DDDDDD" | Value
 |-
-| colspan="4" | RECYCLE.KEEP
+| colspan="3" | RECYCLE.KEEP
 |-
-| RECYCLE.KEEP
+|Period of time from which context information is kept when auto-removing old events. A value of 2 means that only events older than 2 months will be removed when auto-removing
 |Months
 |2
-|Period of time from which context information is kept when auto-removing old events. A value of 2 means that only events older than 2 months will be removed when auto-removing
 |-
-|  RECYCLE.DATE
+| colspan="3" | RECYCLE.DATE
+|-
+|Date at which auto-removal takes place. If the date has has passed when the CHE starts, it is scheduled at that day at the configured hour. When auto-removal happens, this property is automatically set to DATE+KEEP.
 |Unix Timestamp-Milliseconds
 |0
-|Date at which auto-removal takes place. If the date has has passed when the CHE starts, it is scheduled at that day at the configured hour. When auto-removal happens, this property is automatically set to DATE+KEEP.
 |-
-|  RECYCLE.HOUR
+| colspan="3" | RECYCLE.HOUR
+|-
+|Hour at which auto-removal takes place, when the DATE arrives. If DATE and HOUR have passed when CHE starts, it is scheduled for the next day.
 |PM Hour
 |22
-|Hour at which auto-removal takes place, when the DATE arrives. If DATE and HOUR have passed when CHE starts, it is scheduled for the next day.
 |-
-|  RECYCLE.DEBUG
+| colspan="3" | RECYCLE.DEBUG
+|-
+|For temporary debug purposes only. When true, it makes the CHE remove all its stored data when it is stopped. Set to false or remove option so that data is persisted across executions (this property will be removed in the final release).
 |Boolean
 |False
-|For temporary debug purposes only. When true, it makes the CHE remove all its stored data when it is stopped. Set to false or remove option so that data is persisted across executions (this property will be removed in the final release).
 |-
-|  MOBILE.FILE
+| colspan="3" | MOBILE.FILE
+|-
+|File where the mobile event where stored, in order to be synchronized. It must be placed in the CHE configuration folder to be read.
 |File name with extension
 |Mobile-Events.txt
-|File where the mobile event where stored, in order to be synchronized. It must be placed in the CHE configuration folder to be read.
 |-
-|  MOBILE.FLAG
+| colspan="3" | MOBILE.FLAG
+|-
+|Text expression used to delimit context events stored in the FILE. This hould not be changed.
 |Text expression
 |<nowiki><!--CEv--></nowiki>
-|Text expression used to delimit context events stored in the FILE. This hould not be changed.
 |-
-|  MOBILE.LAST
+| colspan="3" | MOBILE.LAST
+|-
+|Date of the last synchronized event from the mobile, to avoid repetition. This is automatically set, do not set it manually.
 |Unix Timestamp-Milliseconds
 |None
-|Date of the last synchronized event from the mobile, to avoid repetition. This is automatically set, do not set it manually.
 |-
-|  STORE.IMPL
+| colspan="3" | STORE.IMPL
+|-
+|Implementation of the Backend interface that wraps the storage engine for the CHE. Depending on its value it might need extra properties!''''' See below.
 |Class name, with package
 |org. universAAL. context. che. database. impl. SesameBackend
-|Implementation of the Backend interface that wraps the storage engine for the CHE. Depending on its value it might need extra properties!''''' See below.
 |-
-|  STORE.LOGALIVE
-|Boolean
-|False
+| colspan="3" | STORE.LOGALIVE
+|-
 |Determines if Keep-alive events (SystemInfo - alive - true) are logged by the CHe or not.
-|-
-|  STORE.OVERWRITEOWL
 |Boolean
 |False
+|-
+| colspan="3" | STORE.OVERWRITEOWL
+|-
 |Determines if the OWL file for each registered ontology in OntologyManagement should be recreated every time. It is useful to set it to true if ontologies are expected to change over time (although currently the data stored in the CHE would not change).
+|Boolean
+|False
 |}
 
 The STORE.IMPL parameter is the most important one as it can be used to select the implementation of the CHE and the store it uses (which we can call "the engine"). By default the CHe includes 2 implementations that can be selected, without having to add any new bundle. Each implementation may add new configuration parameters (shown below each one), and may require to install independent tools or engines. The default engines included with the CHe are:
