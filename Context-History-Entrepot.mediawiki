@@ -1,4 +1,4 @@
-===Description===
+==Description==
 Stores all context events forwarded through the middleware into an ontological database in RDF statements format. Then it allows access to this data by several methods, like retrieving events stored from, to or between timestamps. Reasoning for maintaining the current status context is possible. Query for current context must be performed using a SPARQL query service, introducing the appropriate restrictions and filters in the query.
 
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -55,6 +55,8 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 ! align="left" bgcolor="#DDDDDD" | Value
 |-
 |  RECYCLE.KEEP
+|-
+| RECYCLE.KEEP
 |Months
 |2
 |Period of time from which context information is kept when auto-removing old events. A value of 2 means that only events older than 2 months will be removed when auto-removing
