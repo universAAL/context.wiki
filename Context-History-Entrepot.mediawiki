@@ -77,19 +77,19 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 |Boolean
 |False
 |-
-| colspan="3" | MOBILE.FILE
+| colspan="3" | MOBILE.FILE (currently not used)
 |-
 |File where the mobile event where stored, in order to be synchronized. It must be placed in the CHE configuration folder to be read.
 |File name with extension
 |Mobile-Events.txt
 |-
-| colspan="3" | MOBILE.FLAG
+| colspan="3" | MOBILE.FLAG (currently not used)
 |-
 |Text expression used to delimit context events stored in the FILE. This hould not be changed.
 |Text expression
 |<nowiki><!--CEv--></nowiki>
 |-
-| colspan="3" | MOBILE.LAST
+| colspan="3" | MOBILE.LAST (currently not used)
 |-
 |Date of the last synchronized event from the mobile, to avoid repetition. This is automatically set, do not set it manually.
 |Unix Timestamp-Milliseconds
@@ -202,9 +202,7 @@ The configuration values they use are the same than the default engines: STORE.L
 There is a second module, '''ctxt.che.module.virtuoso''' in preparation but it has not been uploaded to SVN because of licenses problems (it´s GPL). It uses the Virtuoso storage engine over Sesame, which is reported to be faster. However it would require some modifications not allowed. We´ll have to wait to the release of Sesame 3.0.0 to see if it´s possible to use it without modifications. More modules can easily be made in the future for more engines.
 
 ===Mobile version===
-A mobile version of the CHE was developed for the initial version of the universAAL adaptation to Android, which was replaced with the new one long ago. However, the source code for this deprecated mobile version of CHE can still be obtained from https://github.com/universAAL/context/tree/master/ctxt.che.mobile. It may still be interesting as a light-weight mod if run in Karaf, but it is no longer being maintained. Use it at your own risk.
-
-It does not use any special configuration. Just start it and it will run and store any context event. The configuration folder is ctxt.che.mobile, and that´s where it stores the events in a txt file called Mobile-Events.txt.
+Mobile configuration options are not used: the mobile version of CHE is no longer supported. It was developed for an initial Android port of universAAL, now deprecated. The new Android port relies on direct connection to a node running the full version of CHE. However, the source code for this deprecated mobile version of CHE can still be obtained from https://github.com/universAAL/context/tree/master/ctxt.che.mobile. It may still be interesting as a light-weight mod if run in Karaf, but it is no longer being maintained. Use it at your own risk. It does not use any configuration. Start it and it will store any context event in a txt file called Mobile-Events.txt, in the configuration folder ''ctxt.che.mobile''.
 
 ==Provided services==
 CHE provides a handful of services in the Service Bus so that applications can interact with the Context Store (If you want to store an event in the store, you don´t need to deal with services, they are all stored when forwarded through he Context Bus). The main services of CHE are for retrieving context events that match a given description, but there are a couple of them that allow for more flexibility and can be really helpful if you know SPARQL. Refer to the Javadoc of CHE for more information.
