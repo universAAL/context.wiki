@@ -1,11 +1,49 @@
-==Required bundles==
+===Description===
+Stores all context events forwarded through the middleware into an ontological database in RDF statements format. Then it allows access to this data by several methods, like retrieving events stored from, to or between timestamps. Reasoning for maintaining the current status context is possible. Query for current context must be performed using a SPARQL query service, introducing the appropriate restrictions and filters in the query.
+
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Context History Entrepot''
+|-
+|  Maven artefact
+| org.universAAL.context / ctxt.che
+|-
+|  OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.context/ctxt.che/x.y.0/composite
+|-
+|  Source
+| [https://github.com/universAAL/context/tree/master/ctxt.che]
+|-
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/context/org.universAAL.context$ctxt.che]
+|-
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/context/site/ctxt.che/apidocs/index.html]
+|-
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/context/ctxt.che/]
+|-
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/ctxt.che/]
+|-
+|}
+===Features===
+* Store context event
+* Retrieve event matching some criteria
+* Query/Modify context
+** Execute SPARQL query
+** Execute SPARQL UPDATE command
+* Automatically remove old context information
+* Model: Context history services for short-term storage provision
+* Encrypted storage
+
+==Installation==
 To get the CHE working currently you only need to include the ctxt.che bundle in your running configuration, in addition to all its dependencies, which are the basic middleware (CHE uses Context and Service bus and '''data serialization'''), its ontology, and Sesame storage engine. That would be:
 * ...Middleware bundles (with mw.data.serialization)...
 * org.openrdf.sesame/sesame-runtime-osgi/2.6.0 (newer versions may need additional own dependencies)
 * org.universAAL.ontology/ont.che/x.y.z
 * org.universAAL.context/ctxt.che/x.y.z
 
-The version of uAAL bundles is not shown, as this changes with every release. Another way to uinclude the CHE is to use its composite URL.
+The version of uAAL bundles is not shown, as this changes with every release. Another way to include the CHE is to use its composite URL or the Karaf feature.
 
 ==Configuration==
 CHE is configured through a properties file called '''CHe.properties''' placed in folder '''ctxt.che''' in the configuration folder. The default values shown below are used if no configuration file is put. The properties that can be configured are:
@@ -227,10 +265,10 @@ The context history entrepot does not provide any context information through th
 The context history entrepot does not provide any user interface.
 
 ==Links of interest==
-* The context bus tester features an easy-to-use client for CHE services: http://forge.universaal.org/svn/support/trunk/samples/integration.tests/test.ctxt.bus/
+* The context bus tester features an easy-to-use client for CHE services: [https://github.com/universAAL/samples/tree/master/integration.tests/test.ctxt.bus]
 * GForge forums discussing the CHE: 
-** http://forge.universaal.org/gf/project/uaal_context/forum/?action=ForumBrowse&forum_id=154
-** http://forge.universaal.org/gf/project/uaal_context/forum/?action=ForumBrowse&forum_id=96
-* The SPARQL Language specification: http://www.w3.org/TR/rdf-sparql-query/
-* The default context store uses OpenRDF Sesame: http://www.openrdf.org/
-* Additional store modules use Openlink Virtuoso: http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/
+** [http://forge.universaal.org/gf/project/uaal_context/forum/?action=ForumBrowse&forum_id=154]
+** [http://forge.universaal.org/gf/project/uaal_context/forum/?action=ForumBrowse&forum_id=96]
+* The SPARQL Language specification: [http://www.w3.org/TR/rdf-sparql-query/]
+* The default context store uses OpenRDF Sesame: [http://www.openrdf.org/]
+* Additional store modules use Openlink Virtuoso: [http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/]
