@@ -54,7 +54,7 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 ! align="left" bgcolor="#DDDDDD" | Default
 ! align="left" bgcolor="#DDDDDD" | Value
 |-
-|  RECYCLE.KEEP
+| colspan="4" | RECYCLE.KEEP
 |-
 | RECYCLE.KEEP
 |Months
