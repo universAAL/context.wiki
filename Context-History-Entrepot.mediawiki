@@ -137,23 +137,11 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 |-
 |}
 
-* '''org.universAAL.context.che.database.impl.SesameBackendWithConfidence''': Does the same than the default, but every time an event arrives it checks its Confidence value and if it is lower than a threshold, it will only store the events statements but not the reified ones (If an event says ''User IsInPlace Room'' with confidence < threshold, then the statement ''User IsInPlace Room'' is not stored).
+* '''org.universAAL.context.che.database.impl.SesameBackendWithConfidence''': Does the same than the default, but every time an event arrives it checks its Confidence value and if it is lower than a threshold, it will only store the events statements but not the reified ones (If an event says ''User IsInPlace Room'' with confidence < threshold, then the statement ''User IsInPlace Room'' is not stored). In addition to STORE.LOCATION and STORE.PRELOAD shown above, it also has:
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
-|-
-| colspan="3" | STORE.LOCATION
-|-
-|Folder where the store files are placed. The path can be either absolute or relative. In the later case the root is taken as the "runner" folder where everything executes. There is no default but it is mandatory: set it or the CHE will fail to store events (an error is logged when CHE starts in that case). It is recommended that you set this to a common absolute path, otherwise you will have different stores in each runner folder. Unless that is what you want.
-|Path   
-|None   
-|-
-| colspan="3" | STORE.PRELOAD
-|-
-|Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
-|Boolean 
-|None (understood as false) 
 |-
 | colspan="3" | STORE.CONFIDENCE
 |-
@@ -164,7 +152,7 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 |}
 
 ===Extensions===
-You can add more implementations for CHe store that add new functionalities or different engines. To do so, you just need to add bundle-fragments known as CHE modules. Currently there are 2 more modules developed, only one to be released: '''ctxt.che.module.cardinality''', available in http://forge.universaal.org/svn/uaal_context/trunk/ctxt.che.module.cardinality/. It requires at least Java 1.5.
+You can add more implementations for CHe store that add new functionalities or different engines. To do so, you just need to add bundle-fragments known as CHE modules. Currently there is one module: '''ctxt.che.module.cardinality''', available in http://forge.universaal.org/svn/uaal_context/trunk/ctxt.che.module.cardinality/.
 
 Its main goal is to add cardinality reasoning, as this feature is a rare find in most RDF stores out there. It only requires one extra library bundle to work: '''sesame.uaal.store''' in http://forge.universaal.org/svn/uaal_context/trunk/sesame.uaal.store/, which by the way also enables encryption. So you need:
 * org.bouncycastle/jce.jdk13/144 (this is necessary also for sesame.uaal.store)
@@ -184,7 +172,7 @@ Just add those 2 extra bundles to your configuration and you can use it by choos
 * '''org.universAAL.context.che.database.impl.SesameBackendCrdClc2''': An alternative that adds a check looking fro previous stored statements. If these were Closed Collections, it removes them, no matter the new value or cardinality.
 * '''org.universAAL.context.che.database.impl.SesameBackendCrdClc2Cnf''': The same as the above but with confidence check.
 
-The configuration values they use are the same than the default engines: STORE.LOCATION, STORE.PRELOAD and also STORE.CONFIDENCE if you choose a confidence implementation. The sesame.uaal.store also has an additional parameter (sesame.uaal.store.keyfolder) to specify which configuration folder the encryption key is in, if not the default "mw.bus.model.osgi". The cardinality module also includes an additional configuration parameter:
+The configuration values they use are the same than the default engines: STORE.LOCATION, STORE.PRELOAD and also STORE.CONFIDENCE if you choose a confidence implementation. In addition to this it also uses:
 
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
@@ -197,9 +185,13 @@ The configuration values they use are the same than the default engines: STORE.L
 |Boolean   
 |None (understood as false)
 |-
+| colspan="3" | sesame.uaal.store.keyfolder
+|-
+|Specify which configuration folder the encryption key is in
+|Folder name
+|mw.bus.model.osgi
+|-
 |}
-
-There is a second module, '''ctxt.che.module.virtuoso''' in preparation but it has not been uploaded to SVN because of licenses problems (it´s GPL). It uses the Virtuoso storage engine over Sesame, which is reported to be faster. However it would require some modifications not allowed. We´ll have to wait to the release of Sesame 3.0.0 to see if it´s possible to use it without modifications. More modules can easily be made in the future for more engines.
 
 ===Mobile version===
 Mobile configuration options are not used: the mobile version of CHE is no longer supported. It was developed for an initial Android port of universAAL, now deprecated. The new Android port relies on direct connection to a node running the full version of CHE. However, the source code for this deprecated mobile version of CHE can still be obtained from https://github.com/universAAL/context/tree/master/ctxt.che.mobile. It may still be interesting as a light-weight mod if run in Karaf, but it is no longer being maintained. Use it at your own risk. It does not use any configuration. Start it and it will store any context event in a txt file called Mobile-Events.txt, in the configuration folder ''ctxt.che.mobile''.
