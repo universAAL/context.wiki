@@ -20,7 +20,7 @@ To get the Profiling server working currently you need to include the CHE first,
 The version of uAAL bundles is not shown, as this changes with every release. Another way to include the Profiling Server is to use its composite bundle (''scan-composite:mvn:org.universAAL.context/ctxt.prof.server/x.y.0/composite'') or the Profiling Server Karaf feature (''uAAL-ctxt.Profiling.Server'') from the [https://github.com/universAAL/context/tree/master/ctxt.pom/ctxt.karaf.features Context features].
 
 ==Configuration==
-The Profiling server does not require any configuration at the time being. However, for all services to be available and properly working, the preload of ontologies '''must''' be activated in the [[Context_History_Entrepot]], with the parameter STORE.PRELOAD=true.
+The Profiling server does not require any configuration at the time being. However, for all services to be available and properly working, the preload of ontologies '''must''' be activated in the [https://github.com/universAAL/context/wiki/Context-History-Entrepot#Configuration Context History Entrepot], with the parameter STORE.PRELOAD=true.
 
 <!--
 __Service utilities__
