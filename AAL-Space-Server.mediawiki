@@ -32,13 +32,18 @@ The version of uAAL bundles is not shown, as this changes with every release. An
 ==Configuration==
 The Space server does not require any configuration at the time being. However, for all services to be available and properly working, the preload of ontologies must be activated in the [https://github.com/universAAL/context/wiki/Context-History-Entrepot#Configuration Context History Entrepot], with the parameter STORE.PRELOAD=true.
 
-===Provided services ===
+==Provided services ==
 The AAL Space server provides practically the same services of the [https://github.com/universAAL/context/wiki/Profiling-Server#Provided_services Profiling Server], but oriented to AAL Space and AAL Service. Therefore its methods are provided and called the same way. I provides methods for getting, changing, adding and removing AAL Space profiles and profilable entities, that is: AALSpace, AALSpaceProfile, AALService and AALServiceProfile, and it also provides generic GET methods for getting the list of all the AALSpace and AALService. All these methods are called the same way as their Profiling Server equivalents (changing the URIs and paths of the ontologies where appropriate).
 
 There are other additional helper services provided by the AAL Space Server which have no equivalent in Profiling Server. These are:
 * '''GET'''/'''ADD'''/'''CHANGE'''/'''REMOVE''' of Device and OntologyEntry.
 * '''GET'''/'''ADD''' AALService, Device and OntologyEntry on a specified AALSpace.
 * '''GET''' the HRSubProfile, HWSubProfile and AALAppSubProfile of a specified AALService.
+
+==Context events==
+The Space server is not connected to the Context bus.
+==User interaction==
+The Space server does not provide a UI by itself.
 <!--
 __Links of interest__
 *The profiling ontology, which ProfilingService is implemented by this server: http://forge.universaal.org/wiki/ontologies:Profile
