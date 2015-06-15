@@ -1,4 +1,14 @@
-==Required bundles==
+==Description==
+The artifact is basically an interface between the context store in which user profiles are stored and the service bus. To manage ontological profile data it provides services for creating, updating, getting and deleting a user profile, with all its "branch" parameters. Other helper services allow getting the list of all registered users, and retrieving specific sets of parameters from a profile instead of the full profile.
+===Features===
+This module covers the implementation of the following features:
+*Query & Modify User Parameters
+**Get user-specific parameters
+**Set user-specific parameters
+===Components===
+The following bundle from the [https://github.com/universAAL/context Context repository] are all related to the Profiling Server module.
+*[https://github.com/universAAL/context/tree/master/ctxt.prof.server org.universAAL.context/'''ctxt.prof.server''']: The core of the Profiling Server.
+==Installation==
 To get the Profiling server working currently you need to include the CHE first, and make sure you included the Profiling ontology (and their dependencies). The Profiling server and the CHE use data serialization so you will have to include it in the middleware. That would be:
 *...Middleware bundles (with mw.data.serialization)...
 *(Ont) org.universAAL.ontology/ont.profile/x.y.z
@@ -7,32 +17,33 @@ To get the Profiling server working currently you need to include the CHE first,
 *(CHE) org.universAAL.context/ctxt.che/x.y.z
 * org.universAAL.context/ctxt.prof.server/x.y.z
 
-The Profiling server is currently not deployed in Nexus, so you will have to download and Maven-install it.
+The version of uAAL bundles is not shown, as this changes with every release. Another way to include the Profiling Server is to use its composite bundle (''scan-composite:mvn:org.universAAL.context/ctxt.prof.server/x.y.0/composite'') or the Profiling Server Karaf feature (''uAAL-ctxt.Profiling.Server'') from the [https://github.com/universAAL/context/tree/master/ctxt.pom/ctxt.karaf.features Context features].
 
 ==Configuration==
-The Profiling server does not require any configuration at the time being. However, for all services to be available and properly working, the preload of ontologies '''must''' be activated in the Context History Entrepot, with the parameter STORE.PRELOAD=true.
+The Profiling server does not require any configuration at the time being. However, for all services to be available and properly working, the preload of ontologies '''must''' be activated in the [Context History Entrepot], with the parameter STORE.PRELOAD=true.
 
-==Service utilities==
+<!--
+__Service utilities__
 The Profiling server was initially made using the Service Utilities API by Alvaro. Although it is now translated to use the middleware native API directly, you can still use those Service Utilities to get short-cuts to obtain the ServiceRequests for its services. You just need to get the requests you want by using the static methods of SimpleEditor. But make sure you use the right parameters, which are described below in the Services section.
 
 The Service Utilities can be found in http://forge.universaal.org/svn/support/trunk/utilities/uAAL.utils/ , but remember that its usage is completely optional.
-
+-->
 ==Provided services==
 The Profiling server implements service profiles over the ProfilingService ontology given by ont.profile. This is a service ontology which has a handle over the concept Profilable. From there, the Profiling server provides a handful of services for handling users, profiles and related stuff. It provides the typical editor services: GET, ADD, CHANGE and REMOVE, over the 3 levels of "profilability" in the profiling ontology: Profilable entities, Profiles and Subprofiles. Thus all combinations of the following are provided:
 
 {| border="1"
 |GET
-
+<br>
 ADD
-
+<br>
 CHANGE
-
+<br>
 REMOVE
-|<>
+| - 
 |PFOFILABLE
-
+<br>
 PROFILE
-
+<br>
 SUBPROFILE
 |}
 
@@ -49,15 +60,15 @@ There are many other services that are built as a GET and ADD of a Resource for 
 
 {| border="1"
 |GET
-
+<br>
 ADD
-|<>
+| - 
 |a PROFILE
-
+<br>
 a SUBPROFILE
-|<>
+| - 
 |to a PFOFILABLE
-
+<br>
 to a PROFILE
 |}
 
@@ -114,8 +125,8 @@ The Profiling server is not connected to the Context bus. At least not yet.
 
 ==User interaction==
 The Profiling server does not provide a UI by itself. However a GUI editor using uAAL UI framework is planned to be developed.
-
-==Links of interest==
+<!--
+__Links of interest__
 *The profiling ontology, which ProfilingService is implemented by this server: http://forge.universaal.org/wiki/ontologies:Profile
 *The Context History Entrepot, which services the Profiling server interfaces: http://forge.universaal.org/wiki/Context_History_Entrepot_Artifact
 *The Service Utility helper bundle that can help you get ServiceRequests for calling this server:  http://forge.universaal.org/svn/support/sandboxes/alfiva/service.utils/
@@ -125,22 +136,4 @@ The Profiling server does not provide a UI by itself. However a GUI editor using
 **Configurability profiling Forum: http://forge.universaal.org/gf/project/support/forum/?_forum_action=ForumMessageBrowse&thread_id=51&action=ForumBrowse&forum_id=156
 *Proposals for Profile parameters: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_69195
 *Links hub for Profiling discussions history: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_57b84
-
-<!-- old content
-==Responsible partner(s)==
-Lead: UPM
-
-Support: ITACA, FZI, Fraunhofer IGD
-
-==Development agenda==
-* X-X-20XX: Install and configure the artifact with the available platform for uaal. 
-* X-X-20XX: Perform tests and measure performance. 
-* X-X-20XX: Identify missing requirements and implement the most urgent/mandatory ones. Icludes refactoring/integration with security components
-* X-X-20XX: Perform tests and measure performance.
-==Artefact description==
-The artifact contains two packages, one with the activator and the description of the services provided thorugh the Service Bus and another one with the actual implementation, which ues SQL and encryption mechanisms to generate and manage credentials, and other classes that handle SPARQL with Jena to get direct access to the context database and manage the profile data stored there.
-
-==Testcases==
-* Usability tests: Developers examine how easy and convenient is this tool, and also if it fits in the final design of the platform.
-* Security test: Check how vulnerable te current solution might be and then test again after merging with secrity components.
 -->
