@@ -15,9 +15,9 @@ This module covers the implementation of the following features:
 ===Components===
 The following artifacts, bundles and libraries from the [https://github.com/universAAL/context Context repository] are all related to the Context History Entrepot module.
 *[https://github.com/universAAL/context/tree/master/ctxt.che org.universAAL.context/'''ctxt.che''']: The core of the Context History Entrepot.
-*[https://github.com/universAAL/context/tree/master/'''ctxt.che.module.cardinality''' org.universAAL.context/ctxt.che.module.cardinality]: An extension that provides cardinality reasoning to the basic implementation of CHe.
-*[https://github.com/universAAL/context/tree/master/'''sesame.uaal.store''' org.universAAL.context/sesame.uaal.store]: A mod of the Sesame library needed for the above extension.
-*[https://github.com/universAAL/context/tree/master/'''ctxt.che.mobile''' org.universAAL.context/ctxt.che.mobile]: '''Deprecated'''. A light-weight version of CHe developed for mobile devices.
+*[https://github.com/universAAL/context/tree/master/ctxt.che.module.cardinality org.universAAL.context/'''ctxt.che.module.cardinality''']: An extension that provides cardinality reasoning to the basic implementation of CHe.
+*[https://github.com/universAAL/context/tree/master/sesame.uaal.store org.universAAL.context/'''sesame.uaal.store''']: A mod of the Sesame library needed for the above extension.
+*[https://github.com/universAAL/context/tree/master/ctxt.che.mobile org.universAAL.context/'''ctxt.che.mobile''']: '''Deprecated'''. A light-weight version of CHe developed for mobile devices.
 
 ==Installation==
 To get the CHE working currently you only need to include the ctxt.che bundle in your running configuration, in addition to all its dependencies, which are the basic middleware (CHE uses Context and Service bus and '''data serialization'''), its ontology, and Sesame storage engine. That would be:
@@ -249,7 +249,7 @@ The context history entrepot does not provide any context information through th
 ==User interaction==
 The context history entrepot does not provide any user interface.
 <!--
-==Links of interest==
+__Links of interest__
 * The context bus tester features an easy-to-use client for CHE services: [https://github.com/universAAL/samples/tree/master/integration.tests/test.ctxt.bus]
 * GForge forums discussing the CHE: 
 ** [http://forge.universaal.org/gf/project/uaal_context/forum/?action=ForumBrowse&forum_id=154]
