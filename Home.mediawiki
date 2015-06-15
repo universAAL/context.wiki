@@ -1,18 +1,12 @@
-<!--
-==ID Card==
+The context group deals with the provision of context information: the information that represents the situation of the environment and the user(s). In general, context information can be used by applications to adapt themselves to the current situation and provide a tailored service, or to know about some characteristics of the physical world.
+
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Context''
+! align="left" bgcolor="#DDDDDD" colspan="2" | Links of Interest
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | GForge Project
 | http://forge.universaal.org/gf/project/uaal_context/
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | SVN Root Repository
-| http://forge.universaal.org/svn/uaal_context
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
-| http://forge.universaal.org/wiki/Home
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Issue Tracker
 | http://forge.universaal.org/gf/project/uaal_context/tracker/
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forums
@@ -30,8 +24,6 @@
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
 | http://depot.universaal.org/maven-repo/snapshots/org/universAAL/context/
 |}
--->
-The context group deals with the provision of context information: the information that represents the situation of the environment and the user(s). In general, context information can be used by applications to adapt themselves to the current situation and provide a tailored service, or to know about some characteristics of the physical world.
 
 == [[Design]] ==
 
