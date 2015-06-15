@@ -121,10 +121,10 @@ For Subprofile: ProfilingService.PROP_CONTROLS, Profilable.PROP_HAS_PROFILE, Pro
 And <PATHLAST> is the last comma-separated value of the <PATH> used.
 
 ==Context events==
-The Profiling server is not connected to the Context bus. At least not yet.
+The Profiling server is not connected to the Context bus.
 
 ==User interaction==
-The Profiling server does not provide a UI by itself. However a GUI editor using uAAL UI framework is planned to be developed.
+The Profiling server does not provide a UI by itself.
 <!--
 __Links of interest__
 *The profiling ontology, which ProfilingService is implemented by this server: http://forge.universaal.org/wiki/ontologies:Profile
