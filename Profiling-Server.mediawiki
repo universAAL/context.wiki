@@ -20,7 +20,7 @@ To get the Profiling server working currently you need to include the CHE first,
 The version of uAAL bundles is not shown, as this changes with every release. Another way to include the Profiling Server is to use its composite bundle (''scan-composite:mvn:org.universAAL.context/ctxt.prof.server/x.y.0/composite'') or the Profiling Server Karaf feature (''uAAL-ctxt.Profiling.Server'') from the [https://github.com/universAAL/context/tree/master/ctxt.pom/ctxt.karaf.features Context features].
 
 ==Configuration==
-The Profiling server does not require any configuration at the time being. However, for all services to be available and properly working, the preload of ontologies '''must''' be activated in the [Context_History_Entrepot], with the parameter STORE.PRELOAD=true.
+The Profiling server does not require any configuration at the time being. However, for all services to be available and properly working, the preload of ontologies '''must''' be activated in the [[Context_History_Entrepot]], with the parameter STORE.PRELOAD=true.
 
 <!--
 __Service utilities__
@@ -31,7 +31,7 @@ The Service Utilities can be found in http://forge.universaal.org/svn/support/tr
 ==Provided services==
 The Profiling server implements service profiles over the ProfilingService ontology given by ont.profile. This is a service ontology which has a handle over the concept Profilable. From there, the Profiling server provides a handful of services for handling users, profiles and related stuff. It provides the typical editor services: GET, ADD, CHANGE and REMOVE, over the 3 levels of "profilability" in the profiling ontology: Profilable entities, Profiles and Subprofiles. Thus all combinations of the following are provided:
 
-{| border="1"
+{|
 |GET
 <br>
 ADD
@@ -45,7 +45,7 @@ REMOVE
 PROFILE
 <br>
 SUBPROFILE
-}
+|}
 
 Since the meaning of the typical editor services may be a bit imprecise in some aspects, here is an explanation:
 *'''GET''': Takes a parameter (PROFILABLE, PROFILE or SUBPROFILE) as input, but it is only interested in its URI. It returns the same parameter (the Resource with he same URI) but with all its information that was stored into the context store. This is meant to be used when you only know the URI of such a Resource but want all its information. For instance, you have a User with URI :user1 and you want to get its UserProfile.
@@ -58,7 +58,7 @@ The Profiling server also includes other helpful services to get the information
 
 There are many other services that are built as a GET and ADD of a Resource for a given upper-level "owner" Resource:
 
-{| border="1"
+{|
 |GET
 <br>
 ADD
@@ -70,7 +70,7 @@ a SUBPROFILE
 |to a PFOFILABLE
 <br>
 to a PROFILE
-}
+|}
 
 So you can for instance get all subprofiles of a user profile, or add a specific subprofile to a user.
 
