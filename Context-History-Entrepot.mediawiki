@@ -1,5 +1,5 @@
 ==Description==
-Stores all context events forwarded through the middleware into an ontological database in RDF statements format. Then it allows access to this data by several methods, like retrieving events stored from, to or between timestamps. Reasoning for maintaining the current status context is possible. Query for current context must be performed using a SPARQL query service, introducing the appropriate restrictions and filters in the query.
+Also known as CHe, the Context History Entrepot stores all context events forwarded through the middleware into an ontological database in RDF statements format. Then it allows access to this data by several methods, like retrieving events stored from, to or between timestamps. Reasoning for maintaining the current status context is possible. Query for current context must be performed using a SPARQL query service, introducing the appropriate restrictions and filters in the query.
 
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Context History Entrepot''
@@ -27,6 +27,7 @@ Stores all context events forwarded through the middleware into an ontological d
 |-
 |}
 ===Features===
+This module covers the implementation of the following features:
 * Store context event
 * Retrieve event matching some criteria
 * Query/Modify context
@@ -35,6 +36,13 @@ Stores all context events forwarded through the middleware into an ontological d
 * Automatically remove old context information
 * Model: Context history services for short-term storage provision
 * Encrypted storage
+
+===Components===
+The following artifacts, bundles and libraries from the [https://github.com/universAAL/context Context repository] are all related to the Context History Entrepot module.
+*[https://github.com/universAAL/context/tree/master/ctxt.che org.universAAL.context/ctxt.che]: The core of the Context History Entrepot.
+*[https://github.com/universAAL/context/tree/master/ctxt.che.module.cardinality org.universAAL.context/ctxt.che.module.cardinality]: An extension that provides cardinality reasoning to the basic implementation of CHe.
+*[https://github.com/universAAL/context/tree/master/sesame.uaal.store org.universAAL.context/sesame.uaal.store]: A mod of the Sesame library needed for the above extension.
+*[https://github.com/universAAL/context/tree/master/ctxt.che.mobile org.universAAL.context/ctxt.che.mobile]: '''Deprecated'''. A light-weight version of CHe developed for mobile devices.
 
 ==Installation==
 To get the CHE working currently you only need to include the ctxt.che bundle in your running configuration, in addition to all its dependencies, which are the basic middleware (CHE uses Context and Service bus and '''data serialization'''), its ontology, and Sesame storage engine. That would be:
