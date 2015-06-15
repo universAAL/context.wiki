@@ -1,0 +1,47 @@
+==Description==
+This artifact provides an interface to instances of AAL Space Profiles stored inside the Context Store. There are methods to query or update information about an AAL Space stored in its AAL Space Profile.
+===Features===
+This module covers the implementation of the following features:
+* Get/create an AAL space Profile
+** Get the complete profile
+** Create an empty AAL space profile
+* Manage devices contained inside the AAL space
+** Get a list of devices associated with a given AAL space in its AAL space profile
+** Attach a given device to the AAL space by adding it to the AAL space profile
+** Remove a device from an AAL space by removing it from the AAL space profile
+* Manage installed AAL apps / AAL services in a given space
+** Get a list of AAL apps / AAL services installed in a given space
+** Add an AAL app / AAL service to the AAL space profile of a given AAL space
+** Remove an AAL app / AAL service from the AAL space profile of a given AAL space
+===Components===
+The following bundle from the [https://github.com/universAAL/context Context repository] is related to the AAL Space Server module.
+*[https://github.com/universAAL/context/tree/master/ctxt.space.server org.universAAL.context/'''ctxt.space.server''': The core of the AAL Space Server.
+
+==Installation==
+To get the Space Server working, just like the Profiling Server, currently you need to include the CHE first, and make sure you included the Profiling ontology (and their dependencies). The Profiling server and the CHE use data serialization so you will have to include it in the middleware. That would be:
+
+...Middleware bundles (with mw.data.serialization)...
+(Ont) org.universAAL.ontology/ont.profile/x.y.z
+(Ont) org.universAAL.ontology/ont.che/x.y.z
+(CHE) org.openrdf.sesame/sesame-runtime-osgi/2.6.0
+(CHE) org.universAAL.context/ctxt.che/x.y.z
+org.universAAL.context/ctxt.prof.server/x.y.z
+
+The version of uAAL bundles is not shown, as this changes with every release. Another way to include the Space Server is to use its composite bundle (scan-''composite:mvn:org.universAAL.context/ctxt.space.server/x.y.0/composite'') or the Profiling Server Karaf feature (''uAAL-ctxt.Space.Server'') from the [https://github.com/universAAL/context/tree/master/ctxt.pom/ctxt.karaf.features Context features].
+
+==Configuration==
+The Space server does not require any configuration at the time being. However, for all services to be available and properly working, the preload of ontologies must be activated in the [https://github.com/universAAL/context/wiki/Context-History-Entrepot#Configuration Context History Entrepot], with the parameter STORE.PRELOAD=true.
+
+===Provided services ===
+The AAL Space server provides practically the same services of the [https://github.com/universAAL/context/wiki/Profiling-Server#Provided_services Profiling Server], but oriented to AAL Space and AAL Service. Therefore its methods are provided and called the same way. I provides methods for getting, changing, adding and removing AAL Space profiles and profilable entities, that is: AALSpace, AALSpaceProfile, AALService and AALServiceProfile, and it also provides generic GET methods for getting the list of all the AALSpace and AALService. All these methods are called the same way as their Profiling Server equivalents (changing the URIs and paths of the ontologies where appropriate).
+
+There are other additional helper services provided by the AAL Space Server which have no equivalent in Profiling Server. These are:
+* '''GET'''/'''ADD'''/'''CHANGE'''/'''REMOVE''' of Device and OntologyEntry.
+* '''GET'''/'''ADD''' AALService, Device and OntologyEntry on a specified AALSpace.
+* '''GET''' the HRSubProfile, HWSubProfile and AALAppSubProfile of a specified AALService.
+<!--
+__Links of interest__
+*The profiling ontology, which ProfilingService is implemented by this server: http://forge.universaal.org/wiki/ontologies:Profile
+*The Context History Entrepot: http://forge.universaal.org/wiki/Context_History_Entrepot_Artifact
+*http://forge.universaal.org/gf/project/uaal_context/forum/?_forum_action=ForumMessageBrowse&thread_id=67&action=ForumBrowse&forum_id=154
+-->
