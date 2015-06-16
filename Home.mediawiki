@@ -33,8 +33,6 @@ The context group deals with the provision of context information: the informati
 
 == [[AAL Space Server]] ==
 
-== [[Generic Reasoner]] ==
-
 == [[Situation Reasoner]] ==
 
 == [[Drools Reasoner]] ==
