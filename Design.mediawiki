@@ -55,7 +55,6 @@ One of the requirements of universAAL is providing a reasoning facility for appl
 ===Components===
 The following reasoners have been implemented and are available to use:
 
-*[[Generic-Reasoner-Building-Block]]
 *[[Situation-Reasoner]]
 *[[Drools-Reasoner]]
 *[[Reliability-Reasoner]]
