@@ -5,8 +5,8 @@ This module covers the implementation of the following features:
 *Query & Modify User Parameters
 **Get user-specific parameters
 **Set user-specific parameters
-===Components===
-The following bundle from the [https://github.com/universAAL/context Context repository] are all related to the Profiling Server module.
+===Artifacts===
+The following Maven artifact from the [https://github.com/universAAL/context Context repository] is related to the Profiling Server module.
 *[https://github.com/universAAL/context/tree/master/ctxt.prof.server org.universAAL.context/'''ctxt.prof.server''']: The core of the Profiling Server.
 ==Installation==
 To get the Profiling server working currently you need to include the CHE first, and make sure you included the Profiling ontology (and their dependencies). The Profiling server and the CHE use data serialization so you will have to include it in the middleware. That would be:
