@@ -13,9 +13,9 @@ This module covers the implementation of the following features:
 ** Get a list of AAL apps / AAL services installed in a given space
 ** Add an AAL app / AAL service to the AAL space profile of a given AAL space
 ** Remove an AAL app / AAL service from the AAL space profile of a given AAL space
-===Components===
-The following bundle from the [https://github.com/universAAL/context Context repository] is related to the AAL Space Server module.
-*[https://github.com/universAAL/context/tree/master/ctxt.space.server org.universAAL.context/'''ctxt.space.server''': The core of the AAL Space Server.
+===Artifacts===
+The following Maven artifact from the [https://github.com/universAAL/context Context repository] is related to the AAL Space Server module.
+*[https://github.com/universAAL/context/tree/master/ctxt.space.server org.universAAL.context/'''ctxt.space.server''']: The core of the AAL Space Server.
 
 ==Installation==
 To get the Space Server working, just like the Profiling Server, currently you need to include the CHE first, and make sure you included the Profiling ontology (and their dependencies). The Profiling server and the CHE use data serialization so you will have to include it in the middleware. That would be:
