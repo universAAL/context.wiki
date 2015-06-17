@@ -52,6 +52,8 @@ One of the requirements of universAAL is providing a reasoning facility for appl
 * Special-purpose reasoners: That act as "experts" for deriving a specific (set of) context information. 
 * General-purpose reasoners: That can derive high-level context information from low-level data based on a rule repository.
 
+The Generic Reasoners main purpose is to produce high level context events by aggregating and reasoning upon lower level context events. For this it will need a rule language that enables client components to specify which low level context events are taken into account to produce high level events, and how those high level events are composed. It must be taken into account that low level events from which new events are built will come with a certain temporal difference between them, so some kind of historic storage of events must be performed, either locally or taking advantage from the Context Storage component. The Generic Reasoner must provide appropriate methods for the management of the rules so that client components can register or unregister their rules.
+
 ===Components===
 The following reasoners have been implemented and are available to use:
 
