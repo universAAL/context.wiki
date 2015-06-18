@@ -135,9 +135,9 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 |}
 
 ===Extensions===
-You can add more implementations for CHe store that add new functionalities or different engines. To do so, you just need to add bundle-fragments known as CHE modules. Currently there is one module: '''ctxt.che.module.cardinality''', available in http://forge.universaal.org/svn/uaal_context/trunk/ctxt.che.module.cardinality/.
+You can add more implementations for CHe store that add new functionalities or different engines. To do so, you just need to add bundle-fragments known as CHE modules. Currently there is one module: '''ctxt.che.module.cardinality''', available in https://github.com/universAAL/context/tree/master/ctxt.che.module.cardinality.
 
-Its main goal is to add cardinality reasoning, as this feature is a rare find in most RDF stores out there. It only requires one extra library bundle to work: '''sesame.uaal.store''' in http://forge.universaal.org/svn/uaal_context/trunk/sesame.uaal.store/, which by the way also enables encryption. So you need:
+Its main goal is to add cardinality reasoning, as this feature is a rare find in most RDF stores out there. It only requires one extra library bundle to work: '''sesame.uaal.store''' in https://github.com/universAAL/context/tree/master/sesame.uaal.store, which by the way also enables encryption. So you need:
 * org.bouncycastle/jce.jdk13/144 (this is necessary also for sesame.uaal.store)
 * ...Middleware bundles...
 * org.openrdf.sesame/sesame-runtime-osgi/2.6.0
