@@ -26,16 +26,22 @@ The context group deals with the provision of context information: the informati
 |}
 
 == [[Design]] ==
+All the design decisions that led to the current implementation of how Context is handled in universAAL, and to the definition of the different groups of Managers that handle or help deal with Context information.
 
 == [[Context History Entrepot]] ==
+The Manager in charge of the persistent storage of Context information and history.
 
 == [[Profiling Server]] ==
+A Manager that helps applications deal with profile-related information stored in the Context History Entrepot, including users, their information and their profiles.
 
 == [[AAL Space Server]] ==
+Just like the Profiling Server but deals with information about the AAL Space and its environment rather than the user.
 
 == [[Situation Reasoner]] ==
+A generic purpose reasoner (gets some basic context information and elaborates new information out of it). Applications can use it to set up their own reasoning rules.
 
 == [[Drools Reasoner]] ==
+Another generic purpose reasoner, based on the Drools rule engine.
 
 == [[Reliability Reasoner]] ==
-
+A specific purpose reasoner: its rules cannot be configured. It works in conjunction with reliability modules to infer context information about the status of the system.
