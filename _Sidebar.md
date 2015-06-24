@@ -1,4 +1,5 @@
 [[Home]]
+
 [[Design]]
 
 ----
@@ -8,10 +9,13 @@
 ----
 
 [[Profiling Server]]
+
 [[AAL Space Server]]
 
 ----
 
 [[Situation Reasoner]]
+
 [[Drools Reasoner]]
+
 [[Reliability Reasoner]]
