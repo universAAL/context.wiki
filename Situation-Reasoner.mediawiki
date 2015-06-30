@@ -1,5 +1,8 @@
 ==Description==
 A general-purpose reasoner that uses the database of CHE (and the possibility of ontological reasoning of its storage engine) and builds up new contextual information using the power of the RDF query language SPARQL. It stores “situation queries” persistently and indexes them based on context events that must trigger its evaluation – as they are not meant as a one-time query that are answered and then forgotten, but they must generate related situational events whenever appropriate, depending on changes in the context.
+
+Situations can be expressed in form of logical expressions (a set of conditions) asserting the contextual state of the user. With this definition for situations, we consider a situation as a higher level context element whose value may be derived from the states of other context elements as a result of some sort of reasoning, namely checking the corresponding conditions. Such context elements are of a higher level than the context elements they depend on and provide an abstract view hiding the details of the context elements in the lower levels.
+
 ===Features===
 ===Artifacts===
 The following Maven artifact from the [https://github.com/universAAL/context Context repository] is related to the Situation Reasoner module.
