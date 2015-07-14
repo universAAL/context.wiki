@@ -68,7 +68,7 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 |-
 | colspan="3" | MOBILE.FLAG (currently not used)
 |-
-|Text expression used to delimit context events stored in the FILE. This hould not be changed.
+|Text expression used to delimit context events stored in the FILE. This should not be changed.
 |Text expression
 |<nowiki><!--CEv--></nowiki>
 |-
@@ -95,6 +95,12 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 |Determines if the OWL file for each registered ontology in OntologyManagement should be recreated every time. It is useful to set it to true if ontologies are expected to change over time (although currently the data stored in the CHE would not change).
 |Boolean
 |False
+|-
+| colspan="3" | STORE.TENANT
+|-
+|Enables tenant-awareness. Stores events assigning its origin tenant ID (scope) as [http://www.w3.org/TR/rdf-sparql-query/#rdfDataset RDF Dataset]. Check Multitenancy section below for details. 
+|Boolean
+|True
 |}
 
 The STORE.IMPL parameter is the most important one as it can be used to select the implementation of the CHE and the store it uses (which we can call "the engine"). By default the CHe includes 2 implementations that can be selected, without having to add any new bundle. Each implementation may add new configuration parameters (shown below each one), and may require to install independent tools or engines. The default engines included with the CHe are:
@@ -178,6 +184,11 @@ The configuration values they use are the same than the default engines: STORE.L
 
 ===Mobile version===
 Mobile configuration options are not used: the mobile version of CHE is no longer supported. It was developed for an initial Android port of universAAL, now deprecated. The new Android port relies on direct connection to a node running the full version of CHE. However, the source code for this deprecated mobile version of CHE can still be obtained from https://github.com/universAAL/context/tree/master/ctxt.che.mobile. It may still be interesting as a light-weight mod if run in Karaf, but it is no longer being maintained. Use it at your own risk. It does not use any configuration. Start it and it will store any context event in a txt file called Mobile-Events.txt, in the configuration folder ''ctxt.che.mobile''.
+
+===Multitenancy===
+After 3.3.1-SNAPSHOT the CHe can be configured to be tenant-aware (it is enabled by default). The RDF data of Context Events is stored assigning the origin Tenant ID/s (scope/s) as its [http://www.w3.org/TR/rdf-sparql-query/#rdfDataset RDF Dataset]. If no tenant is set, no RDF Dataset is set (that's the default dataset). When requesting services of CHe, the Tenant of the originating request is used to define the dataset where to get data from - that is, the FROM clause of SPARQL. This is injected even if a query is requested without it. Therefore, only a request that does not have a tenant set can access the whole data stored.
+
+In practice all this means that tenants will only be able to query their own data and no other, no matter what query they use. And only apps in the "server" side (no tenant ID) can access not only all the stored data, but also use the FROM clause to get data from specific tenants.
 
 ==Provided services==
 CHE provides a handful of services in the Service Bus so that applications can interact with the Context Store (If you want to store an event in the store, you don´t need to deal with services, they are all stored when forwarded through he Context Bus). The main services of CHE are for retrieving context events that match a given description, but there are a couple of them that allow for more flexibility and can be really helpful if you know SPARQL. Refer to the Javadoc of CHE for more information. For calling these from your app you will need to import the CHE ontology (ont.che).
