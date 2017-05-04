@@ -36,7 +36,7 @@ The Manager in charge of the persistent storage of Context information and histo
 == [[Profiling Server]] ==
 A Manager that helps applications deal with profile-related information stored in the Context History Entrepot, including users, their information and their profiles.
 
-== [[AAL Space Server]] ==
+== [[uSpace Server]] ==
 Just like the Profiling Server but deals with information about the uSpace and its environment rather than the user.
 
 == [[Situation Reasoner]] ==

@@ -89,4 +89,4 @@ The physical world ontology, included by default in all installations, contains 
 ===Components===
 There are two Managers that handle user and environment information profiles. They work the same way, but are specialized in their respective domains:
 * The Profiling Server: It will interface with the Context Store to provide accessible services for handling user-related profiles.
-* The AAL Space Server: It will interface with the Context Store to provide accessible services for handling uSpace-related profiles.
+* The uSpace Server: It will interface with the Context Store to provide accessible services for handling uSpace-related profiles.

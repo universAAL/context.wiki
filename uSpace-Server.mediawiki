@@ -14,8 +14,8 @@ This module covers the implementation of the following features:
 ** Add an AAL app / AAL service to the uSpace profile of a given uSpace
 ** Remove an AAL app / AAL service from the uSpace profile of a given uSpace
 ===Artifacts===
-The following Maven artifact from the [https://github.com/universAAL/context Context repository] is related to the AAL Space Server module.
-*[https://github.com/universAAL/context/tree/master/ctxt.space.server org.universAAL.context/'''ctxt.space.server''']: The core of the AAL Space Server.
+The following Maven artifact from the [https://github.com/universAAL/context Context repository] is related to the uSpace Server module.
+*[https://github.com/universAAL/context/tree/master/ctxt.space.server org.universAAL.context/'''ctxt.space.server''']: The core of the uSpace Server.
 
 ==Installation==
 To get the Space Server working, just like the Profiling Server, currently you need to include the CHE first, and make sure you included the Profiling ontology (and their dependencies). The Profiling server and the CHE use data serialization so you will have to include it in the middleware. That would be:
@@ -33,9 +33,9 @@ The version of uAAL bundles is not shown, as this changes with every release. An
 The Space server does not require any configuration at the time being. However, for all services to be available and properly working, the preload of ontologies must be activated in the [https://github.com/universAAL/context/wiki/Context-History-Entrepot#Configuration Context History Entrepot], with the parameter STORE.PRELOAD=true.
 
 ==Provided services ==
-The AAL Space Server provides practically the same services of the [https://github.com/universAAL/context/wiki/Profiling-Server#Provided_services Profiling Server], but oriented to uSpace and AAL Service. Therefore its methods are provided and called the same way. I provides methods for getting, changing, adding and removing uSpace profiles and profilable entities, that is: uSpace, uSpaceProfile, AALService and AALServiceProfile, and it also provides generic GET methods for getting the list of all the uSpace and AALService. All these methods are called the same way as their Profiling Server equivalents (changing the URIs and paths of the ontologies where appropriate).
+The uSpace Server provides practically the same services of the [https://github.com/universAAL/context/wiki/Profiling-Server#Provided_services Profiling Server], but oriented to uSpace and AAL Service. Therefore its methods are provided and called the same way. I provides methods for getting, changing, adding and removing uSpace profiles and profilable entities, that is: uSpace, uSpaceProfile, AALService and AALServiceProfile, and it also provides generic GET methods for getting the list of all the uSpace and AALService. All these methods are called the same way as their Profiling Server equivalents (changing the URIs and paths of the ontologies where appropriate).
 
-There are other additional helper services provided by the AAL Space Server which have no equivalent in Profiling Server. These are:
+There are other additional helper services provided by the uSpace Server which have no equivalent in Profiling Server. These are:
 * '''GET'''/'''ADD'''/'''CHANGE'''/'''REMOVE''' of Device and OntologyEntry.
 * '''GET'''/'''ADD''' AALService, Device and OntologyEntry on a specified uSpace.
 * '''GET''' the HRSubProfile, HWSubProfile and AALAppSubProfile of a specified AALService.

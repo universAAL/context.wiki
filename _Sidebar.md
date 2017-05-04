@@ -10,7 +10,7 @@
 
 [[Profiling Server]]
 
-[[AAL Space Server]]
+[[uSpace Server]]
 
 ----
 
