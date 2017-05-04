@@ -194,6 +194,6 @@ TBC
 *[[Design Decisions|2 - General Design Decisions from Consolidation Process]]
 *[[Context Modeling Building Block|3 - Context Modelling in universAAL]] 
 *[[Context Management Building Block|4 - Context Management in universAAL]] 
-*[[AAL Space Manager Tools|5 - AAL Space Manager Tools]]
+*[[uSpace Manager Tools|5 - uSpace Manager Tools]]
 *[[RulesAndProviders|6 - Platform Information Rules and Providers]]
 -->
