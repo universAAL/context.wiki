@@ -1,8 +1,8 @@
 ==Context brokerage: the context bus==
 ===Black box description===
-The Context Bus is built on the middleware providing publish-subscribe mechanism for peers of the AAL Space where they can forward Context Events, built with ontological descriptions. Artefacts deliver these events by extending the abstract class ContextPublisher and using its event publishing capabilities; they can register for listening to events based on patterns by extending the abstract class ContextSubscriber and using the provided subscription mechanism.
+The Context Bus is built on the middleware providing publish-subscribe mechanism for peers of the uSpace where they can forward Context Events, built with ontological descriptions. Artefacts deliver these events by extending the abstract class ContextPublisher and using its event publishing capabilities; they can register for listening to events based on patterns by extending the abstract class ContextSubscriber and using the provided subscription mechanism.
 
-There can be as many instances of the same bus in an AAL space as there are AAL-aware nodes running the universAAL middleware. When a context provider publishes an event to one these bus instances, the event will be broadcast to all instances of the middleware, then each instance of the context bus performs the matchmaking locally and delivers the appropriate event to the matching local subscribers.
+There can be as many instances of the same bus in an uSpace as there are AAL-aware nodes running the universAAL middleware. When a context provider publishes an event to one these bus instances, the event will be broadcast to all instances of the middleware, then each instance of the context bus performs the matchmaking locally and delivers the appropriate event to the matching local subscribers.
 
 The context bus also contains the metamodel of the context information itself, that is, the part of the Context Modelling that concerns to context data sharing. In other words: the ontology of the Context Event and all its related concepts and metadata. The reason for this is that this metamodel is tightly related to the operation of the bus itself. This was already introduced in the previous Context Modelling section. More information can be found there.
 
@@ -182,4 +182,4 @@ It must be taken into account that low level events from which new events are bu
 
 The Generic Reasoner must provide appropriate methods for the management of the rules so that client components can register or unregister their rules. In consequence a proper storage system for the rules must be implemented.
 
-The expert group believes that there is need for a graphically interactive tool to facilitate the definition and editing of rules based on the knowledge about available providers and / or loaded ontologies. This development task is however assumed to be done as part of AAL Space Manager Tools.
+The expert group believes that there is need for a graphically interactive tool to facilitate the definition and editing of rules based on the knowledge about available providers and / or loaded ontologies. This development task is however assumed to be done as part of uSpace Manager Tools.
