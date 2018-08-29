@@ -262,9 +262,9 @@ Remember that for more details on how to build you requests or services you can 
         .getThePath());
 
 ==Context events==
-The context history entrepot does not provide any context information through the context bus. It just consumes it. All of it.
+The context history entrepot does not provide any context information through the context bus. It just consumes all of it by default.
 ===Code samples===
-* The subscription pattern of the CHE
+* The default subscription pattern of the CHE (can be changed as described in ''Custom Subscription'')
  new ContextEventPattern[] { new ContextEventPattern() }
 ==User interaction==
 The context history entrepot does not provide any user interface.
