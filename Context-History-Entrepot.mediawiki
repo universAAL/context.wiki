@@ -196,6 +196,9 @@ After 3.3.1-SNAPSHOT the CHe can be configured to be tenant-aware (it is enabled
 
 In practice all this means that tenants will only be able to query their own data and no other, no matter what query they use. And only apps in the "server" side (no tenant ID) can access not only all the stored data, but also use the FROM clause to get data from specific tenants.
 
+===Custom Subscription===
+By default the CHe stores all events that travel through the Context Bus (if we don't count the LOGALIVE option). It does this with an "empty" Context Event Pattern. However, you can modify this behavior by defining a custom Context Event Pattern. To do so, write your Context Event Pattern in Turtle in a file called "subscription.ttl" and place it in the CHe configuration folder (next to CHe.properties). CHe will then only store events that match that pattern. Currently only one pattern is allowed, so you cannot combine them. If you want to change (or add, or remove) the pattern, you have to stop the CHe first.
+
 ==Provided services==
 CHE provides a handful of services in the Service Bus so that applications can interact with the Context Store (If you want to store an event in the store, you don´t need to deal with services, they are all stored when forwarded through he Context Bus). The main services of CHE are for retrieving context events that match a given description, but there are a couple of them that allow for more flexibility and can be really helpful if you know SPARQL. Refer to the Javadoc of CHE for more information. For calling these from your app you will need to import the CHE ontology (ont.che).
 
