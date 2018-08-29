@@ -59,7 +59,7 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 |For temporary debug purposes only. When true, it makes the CHE remove all its stored data when it is stopped. Set to false or remove option so that data is persisted across executions (this property will be removed in the final release).
 |Boolean
 |False
-|-
+<!--|-
 | colspan="3" | MOBILE.FILE (currently not used)
 |-
 |File where the mobile event where stored, in order to be synchronized. It must be placed in the CHE configuration folder to be read.
@@ -70,13 +70,13 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 |-
 |Text expression used to delimit context events stored in the FILE. This should not be changed.
 |Text expression
-|<nowiki><!--CEv--></nowiki>
+|<nowiki>< !-- CEv -- ></nowiki>
 |-
 | colspan="3" | MOBILE.LAST (currently not used)
 |-
 |Date of the last synchronized event from the mobile, to avoid repetition. This is automatically set, do not set it manually.
 |Unix Timestamp-Milliseconds
-|None
+|None-->
 |-
 | colspan="3" | STORE.IMPL
 |-
@@ -176,9 +176,15 @@ The configuration values they use are the same than the default engines: STORE.L
 |-
 | colspan="3" | sesame.uaal.store.keyfolder
 |-
-|Specify which configuration folder the encryption key is in
+|Set in system.properties. Specify which configuration folder the encryption key is in
 |Folder name
 |mw.bus.model.osgi
+|-
+| colspan="3" | sesame.uaal.store.cipher
+|-
+|Set in system.properties. Specify the cipher transformation used in encryption. String formatted for use by javax.crypto.Cipher.getInstance(String transformation) according to [https://docs.oracle.com/javase/8/docs/technotes/guides/security/StandardNames.html#Cipher this document] . If the string is not properly formatted, the default is used.
+|Formatted String
+|DES/ECB/PKCS5Padding
 |-
 |}
 
