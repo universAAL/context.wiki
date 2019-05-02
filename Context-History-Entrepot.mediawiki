@@ -16,15 +16,15 @@ This module covers the implementation of the following features:
 The following Maven artifacts, bundles and libraries from the [https://github.com/universAAL/context Context repository] are all related to the Context History Entrepot module.
 *[https://github.com/universAAL/context/tree/master/ctxt.che org.universAAL.context/'''ctxt.che''']: The core of the Context History Entrepot.
 *[https://github.com/universAAL/context/tree/master/ctxt.che.module.cardinality org.universAAL.context/'''ctxt.che.module.cardinality''']: An extension that provides cardinality reasoning to the basic implementation of CHe.
-*[https://github.com/universAAL/context/tree/master/sesame.uaal.store org.universAAL.context/'''sesame.uaal.store''']: A mod of the Sesame library needed for the above extension.
+*[https://github.com/universAAL/context/tree/master/rdf4j.uaal.store org.universAAL.context/'''rdf4j.uaal.store''']: A mod of the RDF4J library needed for the above extension.
 *[https://github.com/universAAL/context/tree/master/ctxt.che.mobile org.universAAL.context/'''ctxt.che.mobile''']: '''Deprecated'''. A light-weight version of CHe developed for mobile devices.
 
 ==Installation==
-To get the CHE working currently you only need to include the ctxt.che bundle in your running configuration, in addition to all its dependencies, which are the basic middleware (CHE uses Context and Service bus and '''data serialization'''), its ontology, and Sesame storage engine. That would be:
+To get the CHE working currently you only need to include the ctxt.che bundle in your running configuration, in addition to all its dependencies, which are the basic middleware (CHE uses Context and Service bus and '''data serialization'''), its ontology, and RDF4J storage engine. That would be:
 * ...Middleware bundles (with mw.data.serialization)...
-* org.openrdf.sesame/sesame-runtime-osgi/2.6.0 (newer versions may need additional own dependencies)
 * org.universAAL.ontology/ont.che/x.y.z
 * org.universAAL.context/ctxt.che/x.y.z
+* org.universAAL.thirdparty/rdf4j-runtime-osgi-uaal/2.3.2 (a custom collection of RDF4J bundles, available in universAAL's third party [http://depot.universaal.org/nexus/content/repositories/thirdparty/ repository])
 
 The version of uAAL bundles is not shown, as this changes with every release. Another way to include the CHE is to use its composite bundle (''scan-composite:mvn:org.universAAL.context/ctxt.che/x.y.0/composite'') or the CHe Karaf feature (''uAAL-ctxt.CHe'') from the Context features.
 
@@ -82,7 +82,7 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 |-
 |Implementation of the Backend interface that wraps the storage engine for the CHE. Depending on its value it might need extra properties!''''' See below.
 |Class name, with package
-|org. universAAL. context. che. database. impl. SesameBackend
+|org. universAAL. context. che. database. impl. RDF4JBackend
 |-
 | colspan="3" | STORE.LOGALIVE
 |-
@@ -105,7 +105,7 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 
 The STORE.IMPL parameter is the most important one as it can be used to select the implementation of the CHE and the store it uses (which we can call "the engine"). By default the CHe includes 2 implementations that can be selected, without having to add any new bundle. Each implementation may add new configuration parameters (shown below each one), and may require to install independent tools or engines. The default engines included with the CHe are:
 
-* '''org.universAAL.context.che.database.impl.SesameBackend''': This is the default. It uses Sesame Native Store based on the filesystem to store all arriving events and their data as statement triples. It provides good performance but does not perform any kind of reasoning other than Forward-Chaining.
+* '''org.universAAL.context.che.database.impl.RDF4JBackend''': This is the default. It uses RDF4J Native Store based on the filesystem to store all arriving events and their data as statement triples. It provides good performance but does not perform any kind of reasoning other than Forward-Chaining.
 
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
@@ -126,7 +126,7 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 |-
 |}
 
-* '''org.universAAL.context.che.database.impl.SesameBackendWithConfidence''': Does the same than the default, but every time an event arrives it checks its Confidence value and if it is lower than a threshold, it will only store the events statements but not the reified ones (If an event says ''User IsInPlace Room'' with confidence < threshold, then the statement ''User IsInPlace Room'' is not stored). In addition to STORE.LOCATION and STORE.PRELOAD shown above, it also has:
+* '''org.universAAL.context.che.database.impl.RDF4JBackendWithConfidence''': Does the same than the default, but every time an event arrives it checks its Confidence value and if it is lower than a threshold, it will only store the events statements but not the reified ones (If an event says ''User IsInPlace Room'' with confidence < threshold, then the statement ''User IsInPlace Room'' is not stored). In addition to STORE.LOCATION and STORE.PRELOAD shown above, it also has:
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
@@ -143,23 +143,23 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 ===Extensions===
 You can add more implementations for CHe store that add new functionalities or different engines. To do so, you just need to add bundle-fragments known as CHE modules. Currently there is one module: '''ctxt.che.module.cardinality''', available in https://github.com/universAAL/context/tree/master/ctxt.che.module.cardinality.
 
-Its main goal is to add cardinality reasoning, as this feature is a rare find in most RDF stores out there. It only requires one extra library bundle to work: '''sesame.uaal.store''' in https://github.com/universAAL/context/tree/master/sesame.uaal.store, which by the way also enables encryption. So you need:
-* org.bouncycastle/jce.jdk13/144 (this is necessary also for sesame.uaal.store)
+Its main goal is to add cardinality reasoning, as this feature is a rare find in most RDF stores out there. It only requires one extra library bundle to work: '''rdf4j.uaal.store''' in https://github.com/universAAL/context/tree/master/rdf4j.uaal.store, which by the way also enables encryption. So you need:
+* org.bouncycastle/jce.jdk13/144 (this is necessary also for rdf4j.uaal.store)
 * ...Middleware bundles...
-* org.openrdf.sesame/sesame-runtime-osgi/2.6.0
+* org.universAAL.thirdparty/rdf4j-runtime-osgi-uaal/2.3.2
 * org.universAAL.ontology/ont.che/x.y.z
-* org.universAAL.context/sesame.uaal.store/x.y.z
-* org.universAAL.context/ctxt.che.module.cardinality/x.y.z
+* '''org.universAAL.context/rdf4j.uaal.store/x.y.z'''
+* '''org.universAAL.context/ctxt.che.module.cardinality/x.y.z'''
 * org.universAAL.context/ctxt.che/x.y.z
 
-Just add those 2 extra bundles to your configuration and you can use it by choosing the right implementation in STORE.IMPL. Take into account that sesame.uaal.store is not a bundle but a jar, so you need to precede "wrap". The included implementations are:
+Just add those 2 extra bundles to your configuration and you can use it by choosing the right implementation in STORE.IMPL. Take into account that rdf4j.uaal.store is not a bundle but a jar, so you need to precede "wrap". The included implementations are:
 
-* '''org.universAAL.context.che.database.impl.SesameBackendCrd''': Adds cardinality check to the default engine of CHE. If a property  of a statement to be stored has maxCardinality=1 it will remove all previous values and store only the new one. Of course this does not check all possible values of cardinality, only if maxCardinality=1, which is the most useful and compliant with OWL Lite.
-* '''org.universAAL.context.che.database.impl.SesameBackendCrdCnf''': Adds confidence check to the above, just like SesameBackendWithConfidence in the default CHE.
-* '''org.universAAL.context.che.database.impl.SesameBackendCrdClc''': In addition to maxCardinality=1 check, it checks if the stored value is a multi-value closed collection. If so, it removes previous values and store only the new multi-value one.
-* '''org.universAAL.context.che.database.impl.SesameBackendCrdClcCnf''': Adds the confidence check to the above.
-* '''org.universAAL.context.che.database.impl.SesameBackendCrdClc2''': An alternative that adds a check looking fro previous stored statements. If these were Closed Collections, it removes them, no matter the new value or cardinality.
-* '''org.universAAL.context.che.database.impl.SesameBackendCrdClc2Cnf''': The same as the above but with confidence check.
+* '''org.universAAL.context.che.database.impl.RDF4JBackendCrd''': Adds cardinality check to the default engine of CHE. If a property  of a statement to be stored has maxCardinality=1 it will remove all previous values and store only the new one. Of course this does not check all possible values of cardinality, only if maxCardinality=1, which is the most useful and compliant with OWL Lite.
+* '''org.universAAL.context.che.database.impl.RDF4JBackendCrdCnf''': Adds confidence check to the above, just like RDF4JBackendWithConfidence in the default CHE.
+* '''org.universAAL.context.che.database.impl.RDF4JBackendCrdClc''': In addition to maxCardinality=1 check, it checks if the stored value is a multi-value closed collection. If so, it removes previous values and store only the new multi-value one.
+* '''org.universAAL.context.che.database.impl.RDF4JBackendCrdClcCnf''': Adds the confidence check to the above.
+* '''org.universAAL.context.che.database.impl.RDF4J''': An alternative that adds a check looking fro previous stored statements. If these were Closed Collections, it removes them, no matter the new value or cardinality.
+* '''org.universAAL.context.che.database.impl.RDF4JBackendCrdClc2Cnf''': The same as the above but with confidence check.
 
 The configuration values they use are the same than the default engines: STORE.LOCATION, STORE.PRELOAD and also STORE.CONFIDENCE if you choose a confidence implementation. In addition to this it also uses:
 
@@ -174,13 +174,13 @@ The configuration values they use are the same than the default engines: STORE.L
 |Boolean   
 |None (understood as false)
 |-
-| colspan="3" | sesame.uaal.store.keyfolder
+| colspan="3" | rdf4j.uaal.store.keyfolder
 |-
 |Set in system.properties. Specify which configuration folder the encryption key is in
 |Folder name
 |mw.bus.model.osgi
 |-
-| colspan="3" | sesame.uaal.store.cipher
+| colspan="3" | rdf4j.uaal.store.cipher
 |-
 |Set in system.properties. Specify the cipher transformation used in encryption. String formatted for use by javax.crypto.Cipher.getInstance(String transformation) according to [https://docs.oracle.com/javase/8/docs/technotes/guides/security/StandardNames.html#Cipher this document] . If the string is not properly formatted, the default is used.
 |Formatted String
@@ -275,6 +275,5 @@ __Links of interest__
 ** [http://forge.universaal.org/gf/project/uaal_context/forum/?action=ForumBrowse&forum_id=154]
 ** [http://forge.universaal.org/gf/project/uaal_context/forum/?action=ForumBrowse&forum_id=96]
 * The SPARQL Language specification: [http://www.w3.org/TR/rdf-sparql-query/]
-* The default context store uses OpenRDF Sesame: [http://www.openrdf.org/]
-* Additional store modules use Openlink Virtuoso: [http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/]
+* The default context store uses RDF4J: [http://rdf4j.org/]
 -->
