@@ -13,7 +13,7 @@ To get the Profiling server working currently you need to include the CHE first,
 *...Middleware bundles (with mw.data.serialization)...
 *(Ont) org.universAAL.ontology/ont.profile/x.y.z
 *(Ont) org.universAAL.ontology/ont.che/x.y.z
-*(CHE) org.openrdf.sesame/sesame-runtime-osgi/2.6.0
+*(CHE) org.universAAL.thirdparty/rdf4j-runtime-osgi-uaal/3.7.7
 *(CHE) org.universAAL.context/ctxt.che/x.y.z
 * org.universAAL.context/ctxt.prof.server/x.y.z
 
