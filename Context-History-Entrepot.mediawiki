@@ -24,7 +24,7 @@ To get the CHE working currently you only need to include the ctxt.che bundle in
 * ...Middleware bundles (with mw.data.serialization)...
 * org.universAAL.ontology/ont.che/x.y.z
 * org.universAAL.context/ctxt.che/x.y.z
-* org.universAAL.thirdparty/rdf4j-runtime-osgi-uaal/2.3.2 (a custom collection of RDF4J bundles, available in universAAL's third party [http://depot.universaal.org/nexus/content/repositories/thirdparty/ repository])
+* org.universAAL.thirdparty/rdf4j-runtime-osgi-uaal/3.7.7 (a custom collection of RDF4J bundles, RDF4J 3.7.7 being the last RDF4J release that runs on Java 8, available in universAAL's third party [http://depot.universaal.org/nexus/content/repositories/thirdparty/ repository])
 
 The version of uAAL bundles is not shown, as this changes with every release. Another way to include the CHE is to use its composite bundle (''scan-composite:mvn:org.universAAL.context/ctxt.che/x.y.0/composite'') or the CHe Karaf feature (''uAAL-ctxt.CHe'') from the Context features.
 
@@ -38,21 +38,39 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 |-
 | colspan="3" | RECYCLE.KEEP
 |-
-|Period of time from which context information is kept when auto-removing old events. A value of 2 means that only events older than 2 months will be removed when auto-removing
+|Period of time from which context information is kept when auto-removing old events. A value of 2 means that only events older than 2 months will be removed when auto-removing. Ignored if RECYCLE.KEEP_DAYS is set.
 |Months
 |2
 |-
 | colspan="3" | RECYCLE.DATE
 |-
-|Date at which auto-removal takes place. If the date has has passed when the CHE starts, it is scheduled at that day at the configured hour. When auto-removal happens, this property is automatically set to DATE+KEEP.
+|Date at which auto-removal takes place. If the date has has passed when the CHE starts, it is scheduled at that day at the configured hour (or done right away with RECYCLE.ON_STARTUP). When auto-removal happens, this property is automatically set to the time of removal + RECYCLE.INTERVAL_DAYS.
 |Unix Timestamp-Milliseconds
 |0
 |-
 | colspan="3" | RECYCLE.HOUR
 |-
-|Hour at which auto-removal takes place, when the DATE arrives. If DATE and HOUR have passed when CHE starts, it is scheduled for the next day.
+|Hour at which auto-removal takes place, when the DATE arrives. If DATE and HOUR have passed when CHE starts, it is scheduled for the next day. Not used with RECYCLE.ON_STARTUP.
 |PM Hour
 |22
+|-
+| colspan="3" | RECYCLE.KEEP_DAYS
+|-
+|Like RECYCLE.KEEP, but in days. Takes precedence over RECYCLE.KEEP if set.
+|Days
+|None
+|-
+| colspan="3" | RECYCLE.INTERVAL_DAYS
+|-
+|Time from one auto-removal to the next one: after a removal, RECYCLE.DATE is set to the time of removal + this interval.
+|Days
+|The time events are kept (RECYCLE.KEEP_DAYS or RECYCLE.KEEP)
+|-
+| colspan="3" | RECYCLE.ON_STARTUP
+|-
+|If true, auto-removal is only done when the CHE starts and RECYCLE.DATE has passed: the old events are removed before the store is opened and before the CHE bundle finishes starting, so bundles with a higher start level only start afterwards. If false, the CHE checks every 24 hours and removes at RECYCLE.HOUR on the open store, which is blocked meanwhile.
+|Boolean
+|False
 |-
 | colspan="3" | RECYCLE.DEBUG
 |-
@@ -103,6 +121,8 @@ CHE is configured through a properties file called '''CHe.properties''' placed i
 |True
 |}
 
+The auto-removal deletes the old context events together with the blank nodes described in them (e.g. situations or users), in batches of 1000 events, on the store opened without inferencer; the inferred statements are recomputed once at the end. It is logged in the file recycle.log next to the store folder (e.g. data/ctxt.che/recycle.log for the store data/ctxt.che/store); the file is not rotated.
+
 The STORE.IMPL parameter is the most important one as it can be used to select the implementation of the CHE and the store it uses (which we can call "the engine"). By default the CHe includes 2 implementations that can be selected, without having to add any new bundle. Each implementation may add new configuration parameters (shown below each one), and may require to install independent tools or engines. The default engines included with the CHe are:
 
 * '''org.universAAL.context.che.database.impl.RDF4JBackend''': This is the default. It uses RDF4J Native Store based on the filesystem to store all arriving events and their data as statement triples. It provides good performance but does not perform any kind of reasoning other than Forward-Chaining.
@@ -123,6 +143,18 @@ The STORE.IMPL parameter is the most important one as it can be used to select t
 |Iff present and true, this property enables the automatic preload of ontologies in CHE. Currently what it does is loading all OWL files in Turtle format placed in the configuration folder of CHE into the store. Notice that all registered ontologies are always converted to OWL files and placed there at the beginning, no matter what store implementation. '''WARNING!''' This [http://forge.universaal.org/gf/project/middleware/tracker/?action=TrackerItemEdit&tracker_item_id=146 must be enabled] for extended features to work, such as the Profiling server! For advanced users: the file preload.properties in the config folder lists the preloaded ontologies. Setting one to false forces the reload at restart.
 |Boolean 
 |None (understood as false) 
+|-
+| colspan="3" | STORE.INFERENCE
+|-
+|Use the RDFS forward-chaining inferencer. Without it, removing old events is much cheaper, as the inferencer recomputes all inferred statements after every removal.
+|Boolean
+|True
+|-
+| colspan="3" | STORE.FORCESYNC
+|-
+|Force the native store to sync every commit to disk: slower, but safer on power loss.
+|Boolean
+|False
 |-
 |}
 
@@ -146,13 +178,13 @@ You can add more implementations for CHe store that add new functionalities or d
 Its main goal is to add cardinality reasoning, as this feature is a rare find in most RDF stores out there. It only requires one extra library bundle to work: '''rdf4j.uaal.store''' in https://github.com/universAAL/context/tree/master/rdf4j.uaal.store, which by the way also enables encryption. So you need:
 * org.bouncycastle/jce.jdk13/144 (this is necessary also for rdf4j.uaal.store)
 * ...Middleware bundles...
-* org.universAAL.thirdparty/rdf4j-runtime-osgi-uaal/2.3.2
+* org.universAAL.thirdparty/rdf4j-runtime-osgi-uaal/3.7.7
 * org.universAAL.ontology/ont.che/x.y.z
 * '''org.universAAL.context/rdf4j.uaal.store/x.y.z'''
 * '''org.universAAL.context/ctxt.che.module.cardinality/x.y.z'''
 * org.universAAL.context/ctxt.che/x.y.z
 
-Just add those 2 extra bundles to your configuration and you can use it by choosing the right implementation in STORE.IMPL. Take into account that rdf4j.uaal.store is not a bundle but a jar, so you need to precede "wrap". The included implementations are:
+Just add those 2 extra bundles to your configuration and you can use it by choosing the right implementation in STORE.IMPL. rdf4j.uaal.store is an OSGi bundle (up to version 3.4.1 it was a plain jar that had to be installed with "wrap:"). The included implementations are:
 
 * '''org.universAAL.context.che.database.impl.RDF4JBackendCrd''': Adds cardinality check to the default engine of CHE. If a property  of a statement to be stored has maxCardinality=1 it will remove all previous values and store only the new one. Of course this does not check all possible values of cardinality, only if maxCardinality=1, which is the most useful and compliant with OWL Lite.
 * '''org.universAAL.context.che.database.impl.RDF4JBackendCrdCnf''': Adds confidence check to the above, just like RDF4JBackendWithConfidence in the default CHE.
